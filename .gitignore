@@ -1,0 +1,39 @@
+# Secretos y configuración local
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python
+.venv/
+.venv*/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Modelos y datos locales (nunca al repo). Anclados a la raíz: gatepilot/vault/ y gatepilot/audit/ son código.
+*.gguf
+*.onnx
+/models/
+/history/
+/data/
+/output/
+/logs/
+
+# Datos reales de prueba: si se usan, van fuera del repo o aquí
+eval/real/
+eval/*.private.*
+
+# Empaquetado
+dist/
+build/
+
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
