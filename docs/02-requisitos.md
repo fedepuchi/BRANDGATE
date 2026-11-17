@@ -1,6 +1,6 @@
 # Requisitos
 
-> **Estado:** borrador · 2026-11-17 · se prioriza y valida en [F0.1](../plan/fase-0-fundamentos.md#f01--validar-visión-alcance-y-principios)
+> **Estado:** **priorizado y validado por el dueño el 2026-11-17** ([F0.1](../plan/fase-0-fundamentos.md#f01--validar-visión-alcance-y-principios)); los umbrales numéricos siguen provisionales hasta F0.5
 > Prioridad: **M** = debe (v1.0) · **S** = debería · **C** = podría (Fase 7)
 
 ## Funcionales
@@ -15,7 +15,7 @@
 | RF-06 | Motor de políticas configurable con perfiles (Personal, Equilibrado, Estricto) y excepciones del usuario | M | F2.3 |
 | RF-07 | Mostrar siempre el texto exacto que se enviará y el motivo de cada cambio | M | F1.5, F6.1 |
 | RF-08 | Detectar y explicar problemas de calidad del prompt | M | F4.2 |
-| RF-09 | Preguntar lo esencial cuando falta, sin inventarlo | S | F4.3 |
+| RF-09 | Preguntar lo esencial cuando falta, sin inventarlo | M | F4.3 |
 | RF-10 | Proponer un prompt mejorado con diff, verificando que conserva el sentido y no agrega datos | M | F4.4, F4.5 |
 | RF-11 | Detectar temas legales y aplicar paquetes de reglas de la jurisdicción elegida | M | F5.1, F5.2 |
 | RF-12 | Endurecer la política según el plan del proveedor declarado por el usuario | M | F5.3 |
@@ -25,7 +25,7 @@
 | RF-16 | Registro de auditoría local sin valores crudos, exportable | M | F2.6, F5.6 |
 | RF-17 | Adaptador de proveedor intercambiable; Gemini primero | M | F1.4 |
 | RF-18 | Clave de API en el llavero del sistema | M | F1.4 |
-| RF-19 | Historial local de conversaciones, con borrado y cifrado opcional | S | F6.4 |
+| RF-19 | Historial local de conversaciones, con borrado y cifrado opcional | M | F6.4 |
 | RF-20 | Primer arranque guiado con descarga verificada del modelo | M | F6.5 |
 | RF-21 | Actualizaciones desde la app, con vuelta atrás | S | F6.7 |
 | RF-22 | Proxy local compatible con la API de Gemini/OpenAI | C | F7.1 |
@@ -55,4 +55,4 @@
 
 ## Fuera de alcance de la v1.0
 
-Ver los no-objetivos en [00-vision.md](00-vision.md#no-objetivos) y la [Fase 7](../plan/fase-7-extensiones.md).
+Ver los no-objetivos en [00-vision.md](00-vision.md#no-objetivos) y la [Fase 7](../plan/fase-7-extensiones.md). **Decidido en F0.1:** toda la Fase 7 queda fuera de la v1.0. Quedan como «deberían» (S) y se pueden recortar si hace falta tiempo: detección de inyección de instrucciones (RF-14) y actualizaciones desde la app (RF-21).

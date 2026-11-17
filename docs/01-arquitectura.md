@@ -112,7 +112,7 @@ Los valores originales **no** viajan en este objeto: solo posiciones y categorí
 
 | Si falla… | Entonces… |
 |---|---|
-| El motor LLM local | Se usan solo reglas; perfil Estricto: se avisa y se pide confirmar; perfil Personal: se avisa y se sigue con reglas |
+| El motor LLM local | **Decidido en F0.1:** solo reglas + aviso visible («IA local no disponible») + confirmación explícita en cada envío, en todos los perfiles |
 | Un analizador (excepción, JSON inválido) | Se registra, se descarta *esa* salida y se aplica la acción más restrictiva razonable |
 | El proveedor (red, cuota, error 5xx) | Reintentos con *backoff*; el texto no se pierde; la bóveda se conserva |
 | La bóveda (disco, clave) | No se envía con marcadores que no se podrían restituir |

@@ -41,6 +41,7 @@ Fuentes consultadas: [Gemini API Additional Terms of Service](https://ai.google.
 2. **Plan gratuito ⇒ perfil Estricto forzado** (sin datos personales ni confidenciales), con una explicación del motivo.
 3. **Recomendación explícita** en la primera ejecución: para usar GatePilot con datos reales, usar un plan de pago. A confirmar en F0.4.
 4. **Revisión periódica:** los términos cambian (hubo versiones en 2024, 2025 y 2026). El perfil de datos lleva fecha de verificación y la app recuerda revisarlo cada tres meses.
+5. **Situación del dueño (2026-11-17): plan gratuito.** Mientras sea así, el perfil efectivo es **Estricto** (se bloquean credenciales, datos personales y confidenciales; los nombres se ofuscan) y las pruebas con la API real se hacen **solo con datos sintéticos**. Para trabajar con datos reales hay que pasar a un plan de pago; la decisión de cuándo queda en F0.4.
 
 ## Otros proveedores (Fase 7)
 

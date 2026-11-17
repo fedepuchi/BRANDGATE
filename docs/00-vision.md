@@ -1,6 +1,6 @@
 # Visión
 
-> **Estado:** borrador · 2026-11-17 · se valida en [F0.1](../plan/fase-0-fundamentos.md#f01--validar-visión-alcance-y-principios)
+> **Estado:** **validado por el dueño el 2026-11-17** ([F0.1](../plan/fase-0-fundamentos.md#f01--validar-visión-alcance-y-principios)). Los cambios posteriores se anotan en «Decisiones de la validación», al final.
 
 ## El problema
 
@@ -24,8 +24,8 @@ Y el camino de vuelta: la respuesta de la API se revisa y los valores originales
 
 ## Para quién
 
-- **Usuario inicial:** el propio dueño del proyecto, que usa la API de Gemini y desarrolla en Mac y usa una PC con Windows y RTX 3060.
-- **Usuarios siguientes (a confirmar en F0.1):** profesionales y pequeños equipos que manejan datos de terceros (estudios contables y jurídicos, salud, RR. HH., consultoras) y quieren usar IA en la nube sin mandarle esos datos.
+- **Usuario inicial:** el propio dueño del proyecto, que usa la API de Gemini, desarrolla en Mac y usa una PC con Windows y RTX 3060. Hoy usa el **plan gratuito** de la API (ver «Decisiones de la validación»).
+- **Usuarios siguientes (decidido en F0.1: «yo primero, luego equipos»):** profesionales y pequeños equipos que manejan datos de terceros (estudios contables y jurídicos, salud, RR. HH., consultoras) y quieren usar IA en la nube sin mandarle esos datos. La v1.0 se diseña para que ese paso sea posible, pero no incluye todavía modo equipo, soporte ni distribución a terceros.
 
 ## Principios
 
@@ -68,3 +68,17 @@ El proyecto va bien si, medido con el corpus propio ([docs/11](11-evaluacion.md)
 - el usuario no desactiva la aduana por fastidio (pocos falsos positivos y baja latencia);
 - las respuestas con el prompt mejorado son mejores que sin mejora, **medido**, no supuesto;
 - los textos legales fueron revisados por un profesional.
+
+## Decisiones de la validación
+
+Registradas el 2026-11-17 al cerrar [F0.1](../plan/fase-0-fundamentos.md#f01--validar-visión-alcance-y-principios). Los **diez principios** y los **siete no-objetivos** de este documento quedan confirmados tal como están escritos.
+
+| Tema | Decisión | Consecuencia |
+|---|---|---|
+| Usuario inicial | El dueño primero; después profesionales y pequeños equipos | La v1.0 es de uso personal; el paso a equipos se prepara pero no se construye (F7.4) |
+| Plan de Gemini | **Gratuito por ahora** | Con ese plan se fuerza el perfil **Estricto**: se bloquean credenciales, datos personales y confidenciales, y los nombres se ofuscan. Hasta pasar a un plan de pago, las pruebas con la API se hacen **solo con datos sintéticos**; la protección de credenciales y la calidad de prompts se pueden usar igual |
+| Perfil por defecto | **Equilibrado** | Rige cuando se declare un plan de pago; con el plan gratuito, el perfil efectivo es Estricto |
+| Alcance de la v1.0 | Toda la [Fase 7](../plan/fase-7-extensiones.md) queda fuera (proxy local, más proveedores, navegador, modo equipo, modelo propio, imágenes) | Las imágenes se bloquean por defecto en la v1.0 |
+| Mejora de prompts | **Apagada por defecto** hasta que la evaluación F4.7 demuestre que mejora las respuestas | Los avisos y las preguntas de aclaración sí están activos |
+| Modelo local caído | **Solo reglas + aviso visible + confirmación explícita en cada envío** | Se mantiene el principio «cerrado ante el fallo» sin dejar la app inutilizable |
+| Prioridades | Pasan a imprescindibles (M): preguntas de aclaración (RF-09) e historial local (RF-19) | Ver [requisitos](02-requisitos.md) |

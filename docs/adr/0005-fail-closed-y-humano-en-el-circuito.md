@@ -1,6 +1,6 @@
 # ADR 0005 — Cerrado ante el fallo y humano en el circuito
 
-**Estado:** Propuesto · 2026-11-17
+**Estado:** Aceptado · 2026-11-17 (confirmado por el dueño en F0.1)
 
 ## Contexto
 
@@ -18,5 +18,5 @@ Una herramienta de protección que, al fallar, deja pasar todo, es peor que no t
 
 - (+) Un fallo interno se vuelve un bloqueo visible, no una fuga silenciosa.
 - (+) El usuario puede verificar y corregir.
-- (−) Un fallo del modelo local puede interrumpir el uso; se mitiga con el modo «solo reglas» y avisos claros.
+- (−) Un fallo del modelo local puede interrumpir el uso. **Decidido en F0.1:** con el modelo caído se aplican solo las reglas, se avisa de forma visible y **cada envío pide confirmación explícita**, en todos los perfiles.
 - (−) Más fricción en perfiles estrictos; se compensa con buenos perfiles y pocas interrupciones en el Equilibrado.

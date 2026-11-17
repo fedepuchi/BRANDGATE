@@ -1,6 +1,6 @@
 # ADR 0001 — Las reglas deciden; la IA aconseja
 
-**Estado:** Propuesto · 2026-11-17
+**Estado:** Aceptado · 2026-11-17 (confirmado por el dueño en F0.1)
 
 ## Contexto
 

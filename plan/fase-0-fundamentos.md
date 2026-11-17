@@ -16,14 +16,16 @@
 **Objetivo.** Que el dueño del proyecto lea la visión y los no-objetivos, y los corrija hasta que reflejen lo que realmente quiere construir.
 
 **Tareas.**
-- [ ] Leer `docs/00-vision.md` y `docs/02-requisitos.md` completos.
-- [ ] Decidir quién es el usuario inicial: ¿solo el dueño, o también equipos/clientes?
-- [ ] Confirmar o corregir los principios y los no-objetivos.
-- [ ] Priorizar los requisitos (Must / Should / Could) y mover los que sobren a la Fase 7.
+- [x] Leer `docs/00-vision.md` y `docs/02-requisitos.md` completos.
+- [x] Decidir quién es el usuario inicial: el dueño primero, luego equipos.
+- [x] Confirmar o corregir los principios y los no-objetivos: confirmados sin cambios.
+- [x] Priorizar los requisitos (Must / Should / Could) y mover los que sobren a la Fase 7: RF-09 y RF-19 pasan a Must; toda la Fase 7 queda fuera de la v1.0.
 
 **Entregables.** `docs/00-vision.md` y `docs/02-requisitos.md` con el estado «Validado» y la fecha.
 
 **Hecho cuando.** No quedan frases con «¿?» ni requisitos sin prioridad, y la lista de no-objetivos está firmada por el dueño.
+
+**Resultado (2026-11-17): hecho.** Validado por el dueño. Decisiones: usuario inicial = el dueño y luego equipos; plan gratuito de Gemini por ahora → perfil Estricto forzado y pruebas solo con datos sintéticos; perfil por defecto Equilibrado (rige con plan de pago); Fase 7 fuera de la v1.0; mejora de prompts apagada hasta el A/B de F4.7; con el modelo local caído, solo reglas + aviso + confirmación en cada envío; RF-09 y RF-19 pasan a imprescindibles. Detalle en `docs/00-vision.md` (sección «Decisiones de la validación»).
 
 ### F0.2 — Cerrar nombre, licencia y jurisdicción de partida
 
@@ -67,6 +69,7 @@
 - [ ] Completar la tabla de `docs/07-proveedores-api.md`: uso de los datos para mejorar productos, revisión humana, retención, región, diferencia gratuito/pago.
 - [ ] Decidir si se parte de la API de Gemini (clave de AI Studio) o de Vertex AI (Google Cloud), y qué se recomienda al usuario.
 - [ ] Decidir cómo sabe la app en qué plan está el usuario (la API no lo informa de forma fiable → declaración del usuario en la configuración).
+- [ ] Decidir **cuándo pasar a un plan de pago**: hoy el dueño usa el gratuito (F0.1), así que hasta entonces el perfil es Estricto y las pruebas con la API real usan solo datos sintéticos.
 
 **Entregables.** `docs/07-proveedores-api.md` con la tabla verificada y firmada con fecha; recomendación de plan.
 

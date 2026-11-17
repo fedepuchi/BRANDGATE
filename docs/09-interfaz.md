@@ -42,7 +42,7 @@ La interfaz usa la misma base que DATAPILOT: servidor local (solo `127.0.0.1`, t
 | 🟠 Confirmar | Hay una decisión que solo el usuario puede tomar | Explica y ofrece: ofuscar, conservar, editar |
 | 🔴 Bloqueado | Credenciales o reglas del perfil | Motivo, fragmento resaltado y salida («quitar el dato») |
 | ⚪ Analizando | Etapas en curso | Progreso por etapa; los resultados de las reglas aparecen primero |
-| ⚫ Sin IA local | El motor local no arrancó | Se aplican solo reglas y se avisa |
+| ⚫ Sin IA local | El motor local no arrancó | Se aplican solo reglas, se avisa y cada envío pide confirmación explícita |
 
 ## Vistas
 

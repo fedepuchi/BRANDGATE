@@ -25,20 +25,16 @@
 
 | Tema | Propuesta actual | Alternativas | Se decide en |
 |---|---|---|---|
-| Usuario objetivo | El dueño; luego profesionales y pequeños equipos | Solo uso personal | F0.1 |
 | Nombre | **GatePilot** (provisional) | PromptGate, Aduana, otros | F0.2 |
 | Licencia | Ninguna (todos los derechos reservados, repo privado) | Propietaria con términos; permisiva | F0.2 |
 | Jurisdicción de partida | Argentina (Ley 25.326) + UE (RGPD) | Solo Argentina | F0.2 |
 | Reutilización de DATAPILOT | Copiar y luego extraer una librería | Librería compartida desde el inicio; *monorepo* | F0.3 ([ADR 0003](adr/0003-reutilizar-datapilot-por-copia.md)) |
-| API de Gemini vs. Vertex AI | API de Gemini con clave de AI Studio, plan de pago recomendado | Vertex AI | F0.4 ([ADR 0004](adr/0004-proveedor-gemini-con-adaptador.md)) |
+| API de Gemini vs. Vertex AI | API de Gemini con clave de AI Studio; **hoy se usa el plan gratuito**, y se recomienda uno de pago para datos reales | Vertex AI | F0.4 ([ADR 0004](adr/0004-proveedor-gemini-con-adaptador.md)) |
 | Modelo local por defecto | Qwen2.5-7B-Instruct como referencia | Modelos de 3–4 B u otros de 2026 | F3.1 ([ADR 0006](adr/0006-modelo-local-llama-cpp.md)) |
 | NER | A comparar: Presidio+spaCy / clasificación de tokens / LLM | — | F3.2 |
 | Técnica de ofuscación | Marcadores | Valores sintéticos | F2.2 ([ADR 0002](adr/0002-seudonimizacion-con-marcadores.md)) |
 | Cifrado del historial y la bóveda | Opcional, con clave del llavero | Siempre; nunca guardar | F6.4 |
-| Mejora de prompts por defecto | Apagada hasta que el A/B la justifique | Encendida | F4.7 |
-| Perfil por defecto | Equilibrado | Estricto | F2.3 |
-| Imágenes | Bloqueadas en v1.0 | OCR local desde la v1.0 | F7.6 |
-| Proxy local | Fase 7 | Antes de la v1.0 | F7.1 |
+| Activar la mejora de prompts por defecto | Apagada hasta el resultado del A/B | Encendida si el A/B es claramente favorable | F4.7 |
 
 ## Decisiones tomadas
 
@@ -47,3 +43,12 @@
 | 2026-11-17 | Repositorio **separado** de DATAPILOT | Producto distinto, ciclo distinto, licencias y superficie de ataque distintas |
 | 2026-11-17 | Primero documentación y plan; sin código hasta cerrar la Fase 0 | Pedido del dueño |
 | 2026-11-17 | Repositorio privado | Pedido del dueño |
+| 2026-11-17 | **F0.1:** usuario inicial = el dueño, luego profesionales y equipos | Se construye primero para un usuario conocido; el paso a equipos se prepara sin construirlo |
+| 2026-11-17 | **F0.1:** el dueño usa hoy el plan gratuito de Gemini → perfil efectivo Estricto; pruebas con la API solo con datos sintéticos | Los términos del plan gratuito piden no enviar información sensible o personal y permiten usarla y revisarla |
+| 2026-11-17 | **F0.1:** perfil por defecto Equilibrado (rige con plan de pago) | Balance entre protección y fricción |
+| 2026-11-17 | **F0.1:** toda la Fase 7 fuera de la v1.0; imágenes bloqueadas | Acotar la v1.0 |
+| 2026-11-17 | **F0.1:** mejora de prompts apagada por defecto hasta el A/B de F4.7 | Medir antes de afirmar |
+| 2026-11-17 | **F0.1:** modelo local caído → solo reglas + aviso + confirmación en cada envío | Mantiene «cerrado ante el fallo» sin dejar la app inutilizable |
+| 2026-11-17 | **F0.1:** RF-09 (preguntas de aclaración) y RF-19 (historial local) son imprescindibles | Prioridad del dueño |
+| 2026-11-17 | **F0.1:** diez principios y siete no-objetivos confirmados sin cambios | Validación del dueño |
+| 2026-11-17 | ADR 0001 y ADR 0005 pasan a **Aceptados** | Confirmados en F0.1 |

@@ -23,6 +23,16 @@
 - **Cuotas de GitHub Actions:** repo privado con 2000 min/mes (macOS ×10, Windows ×2); CI en Linux por defecto.
 - **Medir antes de afirmar:** una pasada no es una tasa; ver `docs/11-evaluacion.md`.
 
+## Decisiones validadas por el dueño (F0.1, 2026-11-17)
+
+- Usuario inicial: el dueño; luego profesionales y equipos (no se construye modo equipo en la v1.0).
+- **El dueño usa hoy el plan gratuito de Gemini** → perfil efectivo **Estricto**; las pruebas con la API real, **solo con datos sintéticos**. El perfil por defecto es **Equilibrado** y rige con un plan de pago.
+- Toda la Fase 7 (proxy, otros proveedores, navegador, modo equipo, modelo propio, imágenes) queda **fuera de la v1.0**; las imágenes se bloquean.
+- Mejora de prompts **apagada por defecto** hasta que el A/B de F4.7 la justifique.
+- Modelo local caído: **solo reglas + aviso + confirmación explícita en cada envío**.
+- Prioridad M (imprescindible) además de lo ya marcado: preguntas de aclaración (RF-09) e historial local (RF-19).
+- Los 10 principios y los 7 no-objetivos de `docs/00-vision.md` están confirmados.
+
 ## Flujo de trabajo
 
 1. Elegir un paso (`F<n>.<m>`) cuyas dependencias estén cerradas.
