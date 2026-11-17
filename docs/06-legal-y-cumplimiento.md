@@ -42,6 +42,10 @@ Toda frase de la interfaz sobre temas legales sale de una **lista única de text
 | **Contenido ilícito o prohibido por el proveedor** | Usos que la política del proveedor veda | Bloquear o avisar |
 | **Menores** | Datos de menores de edad | Confirmar (Estricto: bloquear) |
 
+## Temas propios del marketing
+
+GatePilot se especializa en marketing ([docs/14](14-especializacion-marketing.md)), por lo que el módulo legal pone el foco en: uso de datos de contacto con fines publicitarios, comunicaciones comerciales no solicitadas, publicidad engañosa y afirmaciones comprobables, testimonios y reseñas, publicidad comparativa, influencers, propiedad intelectual de terceros, menores, rubros regulados, perfilamiento y cookies. La tabla con las normas de referencia (todas **a validar**) está en [14-especializacion-marketing.md](14-especializacion-marketing.md#temas-legales-propios-del-marketing).
+
 ## Paquetes de reglas por jurisdicción
 
 Un paquete es un archivo YAML versionado, con fuente y fecha de cada regla, que el motor de políticas combina con el perfil del usuario. Esbozo:
@@ -86,6 +90,10 @@ Lo que el proveedor hace con los datos cambia según el plan. Un plan que usa el
 6. Si la app se distribuye a terceros: licencia, términos de uso, política de privacidad y responsabilidad.
 7. ¿Qué cambia si el proveedor es Vertex AI con contrato empresarial en lugar de la API con clave personal?
 8. ¿Cómo afecta la reforma de la Ley 25.326 en trámite al diseño de los paquetes?
+9. En marketing: ¿qué se necesita para usar una base de clientes con fines publicitarios (consentimiento, baja, registros como «No llame») y qué debería advertir la app antes de enviar una lista de contactos a un proveedor en el extranjero?
+10. ¿Qué afirmaciones publicitarias («el mejor», «garantizado», promesas de resultados) deberían disparar un aviso y cuáles pueden ser engañosas?
+11. ¿Qué cuidados requieren los testimonios, las reseñas y los contenidos con influencers?
+12. ¿Qué cambia si las campañas se hacen en otros países además de la Argentina?
 
 ## Resultado de la consulta
 

@@ -35,7 +35,7 @@ Lo que no se mide no se puede prometer. Esta es la vara para decidir si una fase
 ## Corpus
 
 - **Sintético, siempre.** Generado con datos ficticios (p. ej. Faker en localización `es_AR` y plantillas propias). **Nunca se suben datos reales al repositorio**; si el dueño quiere probar con datos propios, se hace en local y fuera del repo (`.gitignore`).
-- **Tipos de texto:** correos, chats, contratos, logs, CSV, código, notas de RR. HH., fichas de salud ficticias, informes.
+- **Tipos de texto (de marketing):** briefs de campaña, listas de leads y exportaciones de CRM, copys de anuncios, newsletters, calendarios editoriales, métricas y exportaciones de plataformas, reseñas y respuestas a clientes, informes; y además correos, chats, logs, CSV y código.
 - **Casos difíciles:** separadores raros, números que parecen CUIT pero no lo son, datos en letras, mezcla de español e inglés, homoglifos, base64, texto partido en líneas.
 - **Negativos puros:** textos sin datos sensibles, para medir falsos positivos.
 - **Adversariales:** textos que intentan engañar a la aduana o a la respuesta (F3.4, F6.2).

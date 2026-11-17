@@ -1,6 +1,6 @@
 # GatePilot
 
-**Aduana local entre las personas y las IA en la nube.** Un modelo de IA que corre en tu propia computadora revisa, protege y mejora cada prompt **antes** de que llegue a una API como la de Gemini.
+**Aduana local entre las personas y las IA en la nube, especializada en marketing.** Un modelo de IA que corre en tu propia computadora revisa, protege y mejora cada prompt **antes** de que llegue a una API como la de Gemini.
 
 > **Estado: fase de planificación (Fase 0).** Este repositorio contiene solo documentación y el plan de trabajo. **Todavía no hay código.**
 > Repositorio privado. Nombre provisional ([F0.2](plan/fase-0-fundamentos.md#f02--cerrar-nombre-licencia-y-jurisdicción-de-partida)).
@@ -20,7 +20,7 @@ Persona ─► Interfaz local ─► ┌──────────── ADU
 | Función | Descripción |
 |---|---|
 | 🛡️ **Proteger** | Detecta datos personales, financieros, credenciales y secretos de negocio. Los ofusca con marcadores reversibles o bloquea el envío; la respuesta vuelve con los valores restituidos **en tu equipo** |
-| ✨ **Mejorar** | Detecta errores del prompt (ambigüedad, falta de contexto o de formato…), pregunta lo esencial y propone una versión mejor con un diff, **sin cambiar lo que quisiste decir** |
+| ✨ **Mejorar** | Detecta errores del prompt de marketing (falta de objetivo, audiencia, canal o tono de marca…), pregunta lo esencial y propone una versión mejor con un diff, **sin cambiar lo que quisiste decir** |
 | ⚖️ **Cumplir** | Avisa de temas legalmente delicados según la jurisdicción (Argentina y UE primero) y endurece la política según el plan del proveedor |
 
 ## Relación con DATAPILOT
@@ -39,7 +39,7 @@ Misma filosofía, problema distinto. **DATAPILOT** usa una IA local para *hacer 
 
 | Dónde | Qué |
 |---|---|
-| [`plan/`](plan/00-indice.md) | **El plan por pasos:** 8 fases, 50 pasos, cada uno con objetivo, tareas, entregables y criterio de «hecho» |
+| [`plan/`](plan/00-indice.md) | **El plan por pasos:** 8 fases, 51 pasos, cada uno con objetivo, tareas, entregables y criterio de «hecho» |
 | [`docs/`](docs/) | Documentación de diseño (visión, arquitectura, requisitos, pipeline, datos sensibles, calidad de prompts, legal, proveedores, modelo local, interfaz, seguridad, evaluación) |
 | [`docs/adr/`](docs/adr/README.md) | Decisiones de arquitectura registradas |
 | [`ROADMAP.md`](ROADMAP.md) | Versiones y qué trae cada una |
@@ -70,6 +70,7 @@ Misma filosofía, problema distinto. **DATAPILOT** usa una IA local para *hacer 
 | 11 | [Evaluación](docs/11-evaluacion.md) |
 | 12 | [Reutilización de DATAPILOT](docs/12-reutilizacion-de-datapilot.md) |
 | 13 | [Riesgos y decisiones abiertas](docs/13-riesgos-y-decisiones-abiertas.md) |
+| 14 | [Especialización en marketing](docs/14-especializacion-marketing.md) |
 | — | [Glosario](docs/glosario.md) |
 
 ## Aviso

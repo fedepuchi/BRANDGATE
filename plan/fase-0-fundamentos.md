@@ -104,3 +104,20 @@
 **Entregables.** Resumen de la consulta en `docs/06-legal-y-cumplimiento.md` (sin datos confidenciales) y lista de afirmaciones prohibidas para la app.
 
 **Hecho cuando.** Existe una lista escrita de lo que la app puede decir, validada por un profesional.
+
+### F0.7 — Definir los casos de uso de marketing
+
+**Tamaño:** S · **Área:** producto · **Depende de:** F0.1 · **Requiere:** —
+
+**Objetivo.** Convertir «GatePilot se especializa en marketing» en una lista concreta de tareas, datos y errores típicos que sirva de base para el corpus, las plantillas y las reglas legales.
+
+**Tareas.**
+- [ ] Listar 15–20 pedidos reales de marketing que el dueño hace a una IA (como equipo de marketing de una empresa y como freelancer o community manager), reescritos con datos ficticios.
+- [ ] Clasificarlos por tarea (copy de anuncios, correo, redes, SEO, métricas, briefs, informes…) y por canal (Meta, Google, correo, web, WhatsApp…).
+- [ ] Anotar qué datos manejan (listas de contactos, CRM, métricas, lanzamientos no públicos, datos de clientes) y qué errores de prompt se repiten.
+- [ ] Decidir idiomas y variantes (¿solo español rioplatense?) y mercados (¿solo Argentina?).
+- [ ] Confirmar o corregir el borrador de `docs/14-especializacion-marketing.md` (tareas, datos críticos, errores de prompt, temas legales).
+
+**Entregables.** `docs/14-especializacion-marketing.md` validado y `docs/casos-de-uso-marketing.md` con los casos ficticios.
+
+**Hecho cuando.** Hay al menos 15 casos de uso ficticios etiquetados, y las listas de tareas, datos críticos y temas legales de `docs/14` fueron confirmadas por el dueño.

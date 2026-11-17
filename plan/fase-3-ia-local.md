@@ -48,7 +48,7 @@
 **Objetivo.** Que el LLM local detecte lo que depende del contexto y devuelva siempre un JSON válido.
 
 **Tareas.**
-- [ ] Categorías: datos de salud, orientación sexual, religión, opiniones políticas, afiliación sindical, origen étnico, antecedentes penales, finanzas personales, datos de menores, secretos comerciales y código propietario, credenciales dichas en prosa.
+- [ ] Categorías: datos de salud, orientación sexual, religión, opiniones políticas, afiliación sindical, origen étnico, antecedentes penales, finanzas personales, datos de menores, secretos comerciales y código propietario, credenciales dichas en prosa; y las propias de marketing: lanzamientos, campañas y precios no públicos, presupuestos y tarifas, resultados internos de campañas, y segmentos de clientes que infieren características sensibles (p. ej. salud o situación económica). Ver `docs/14`.
 - [ ] Salida forzada por esquema/gramática (sin parseo frágil); cada hallazgo con fragmento exacto, categoría, confianza y motivo.
 - [ ] Prompts versionados en `prompts/` con pruebas; temperatura 0.
 - [ ] Troceado con solapamiento para textos largos; delimitadores que separan el texto del usuario de las instrucciones.

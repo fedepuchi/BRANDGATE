@@ -19,6 +19,7 @@
 - [ ] Financieros: tarjetas (Luhn + prefijos), **CBU** (dígitos verificadores), alias de CBU/CVU, IBAN.
 - [ ] Identificadores: **CUIT/CUIL** (módulo 11), **DNI** (formato + contexto), pasaporte, correo, teléfonos (Argentina e internacionales), direcciones IP, MAC.
 - [ ] Secretos: claves de API conocidas (Google `AIza…`, AWS, GitHub, Slack…), JWT, claves privadas PEM, cadenas de conexión, URL con usuario y clave, contraseñas en texto («clave: …»), detección por entropía como última capa.
+- [ ] **Marketing:** credenciales de plataformas (Meta, Google Ads, Mailchimp, HubSpot, SendGrid…), identificadores publicitarios (`gclid`, `fbclid`, IDFA/GAID) y parámetros de seguimiento (UTM) que lleven correos u otros datos personales.
 - [ ] Normalización previa: Unicode NFKC, quitar caracteres invisibles, tolerar separadores (espacios, puntos, guiones) conservando el mapa de posiciones.
 - [ ] Palabras de contexto en español para subir/bajar la confianza («DNI», «cuil», «transferir a»).
 
@@ -68,7 +69,7 @@
 **Objetivo.** Tener una vara de medir antes de afinar nada: textos etiquetados que permitan calcular precisión y recall por categoría.
 
 **Tareas.**
-- [ ] Generar textos **sintéticos** (nunca datos reales) en español rioplatense y en inglés: correos, chats, contratos, logs, CSV, código, notas de RR. HH.
+- [ ] Generar textos **sintéticos** (nunca datos reales) en español rioplatense y en inglés, **con foco en marketing**: briefs de campaña, listas de leads y exportaciones de CRM, copys de anuncios, newsletters, métricas de campañas, reseñas y respuestas a clientes; y también correos, chats, logs, CSV y código. Parten de los casos de F0.7.
 - [ ] Incluir casos difíciles (separadores raros, números que parecen CUIT pero no lo son, datos en letras, homoglifos, base64) y **negativos puros** (para medir falsos positivos).
 - [ ] Formato JSONL con posiciones y categoría; versionado.
 - [ ] Script de métricas (precisión, recall y F1 por categoría; lista de errores).
@@ -89,11 +90,12 @@
 - [ ] Extraer también lo oculto: comentarios, notas del orador, hojas ocultas, metadatos (autor, empresa, ruta) y texto invisible.
 - [ ] Decidir y documentar el alcance de v1: se envía **solo el texto extraído y saneado**, no el archivo original.
 - [ ] Imágenes: bloquear por defecto con un aviso claro (el soporte es de la Fase 7).
+- [ ] **Bases de contactos:** detectar CSV, Excel y tablas pegadas con columnas de correo, teléfono o nombre y muchas filas (también acumulando lo enviado en la conversación, por si se manda «de a partes»). Por defecto **no se envía la tabla cruda**: se ofrece enviar solo el esquema, una muestra ficticia o agregados (conteos, segmentos).
 - [ ] Límite de tamaño y de páginas; troceado de textos largos.
 
 **Entregables.** `gatepilot/attachments/` + pruebas con archivos de ejemplo que contengan canarios en lugares ocultos.
 
-**Hecho cuando.** Un `.docx` con datos sensibles en el cuerpo, en un comentario y en los metadatos sale saneado en los tres lugares.
+**Hecho cuando.** Un `.docx` con datos sensibles en el cuerpo, en un comentario y en los metadatos sale saneado en los tres lugares, y un CSV con 1.000 contactos ficticios no sale como tabla ni siquiera enviado en partes.
 
 ### F2.6 — Registro de auditoría local
 

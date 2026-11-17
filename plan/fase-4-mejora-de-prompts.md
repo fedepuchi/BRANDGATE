@@ -15,9 +15,9 @@
 **Objetivo.** Definir con ejemplos qué se considera un «error de prompt» y qué acción corresponde a cada uno.
 
 **Tareas.**
-- [ ] Completar y validar el catálogo de `docs/05-calidad-de-prompts.md` (ambigüedad, falta de contexto, falta de formato de salida, tareas múltiples, instrucciones contradictorias, sin criterio de éxito, audiencia o tono sin definir, idioma mezclado, pedido imposible o que invita a inventar, datos insuficientes).
+- [ ] Completar y validar el catálogo de `docs/05-calidad-de-prompts.md` y de `docs/14` **con foco en marketing**: falta de objetivo o KPI, de audiencia, de canal y formato, de tono o voz de marca, de propuesta de valor, de llamado a la acción y de restricciones; pedidos que invitan a inventar cifras, testimonios o estadísticas; ambigüedad, tareas múltiples, instrucciones contradictorias, idioma o variante sin definir, datos insuficientes.
 - [ ] Para cada problema: señal observable, ejemplo malo, ejemplo corregido, acción (avisar, preguntar o reescribir).
-- [ ] Escribir 60 prompts de ejemplo etiquetados (30 con problemas, 30 buenos) para evaluar el detector.
+- [ ] Escribir 60 prompts de marketing de ejemplo etiquetados (30 con problemas, 30 buenos; parten de los casos de F0.7) para evaluar el detector.
 
 **Entregables.** Catálogo cerrado y `eval/prompts/*.jsonl`.
 
@@ -46,7 +46,7 @@
 **Objetivo.** Cuando falta algo esencial, preguntar al usuario en lugar de que la aduana (o Gemini) lo invente.
 
 **Tareas.**
-- [ ] Generar como máximo 3 preguntas cortas y concretas, con opciones cuando se pueda.
+- [ ] Generar como máximo 3 preguntas cortas y concretas, con opciones cuando se pueda. Siguen los campos del brief de marketing (objetivo, audiencia, canal, tono, llamado a la acción, restricciones).
 - [ ] Incorporar las respuestas al prompt como texto del usuario (no como suposición de la IA).
 - [ ] Permitir «enviar igual» sin responder.
 
@@ -63,7 +63,7 @@
 **Tareas.**
 - [ ] Tres modos: **Corregir** (cambios mínimos), **Estructurar** (rol, contexto, tarea, formato, restricciones) y **Solo preguntar**.
 - [ ] El reescritor trabaja sobre el texto **ya seudonimizado** (con marcadores), de modo que su salida nunca contiene valores sensibles.
-- [ ] Mantener el idioma y el tono del usuario; no agregar hechos, cifras, nombres ni suposiciones.
+- [ ] Mantener el idioma y el tono del usuario; no agregar hechos, cifras, nombres ni suposiciones. Respetar la voz de marca y las restricciones del pedido (palabras prohibidas, promesas vedadas) y **no inventar cifras, testimonios, estadísticas ni precios**.
 - [ ] Devolver la propuesta con diff y con la razón de cada cambio.
 - [ ] Re-escaneo de la propuesta con los detectores deterministas antes de mostrarla.
 
@@ -87,29 +87,33 @@
 
 **Hecho cuando.** Las reescrituras trampa (que cambian una negación, borran un número o agregan un dato) son rechazadas el 100 % de las veces.
 
-### F4.6 — Biblioteca de plantillas por tipo de tarea
+### F4.6 — Prompt base, brief y plantillas de marketing
 
-**Tamaño:** M · **Área:** calidad-prompts · **Depende de:** F4.4 · **Requiere:** —
+**Tamaño:** L · **Área:** calidad-prompts · **Depende de:** F4.1, F4.4, F0.7 · **Requiere:** —
 
-**Objetivo.** Dar a la reescritura estructuras probadas según lo que el usuario quiere hacer.
+**Objetivo.** Especializar la mejora de prompts en marketing: un prompt base interno pensado para ese rubro, un brief de arranque que el usuario completa y plantillas probadas por tipo de pedido (`docs/14`).
 
 **Tareas.**
-- [ ] Clasificar el pedido: resumir, traducir, redactar, analizar datos, programar, extraer información, explicar, decidir entre opciones.
+- [ ] **Prompt base de marketing** (interno, versionado en `prompts/marketing-base.md`): instrucciones del analizador y del reescritor con criterio de marketing (objetivo, audiencia, canal, tono de marca, propuesta de valor, llamado a la acción, restricciones), qué no inventar y salida estructurada.
+- [ ] **Brief de arranque:** plantilla guiada que el usuario ve al empezar (objetivo, audiencia, producto o servicio, canal y formato, tono, llamado a la acción, restricciones, idioma y variante). Es opcional: se puede saltear y escribir libre. No pide datos personales.
+- [ ] Clasificar el pedido por tipo de tarea de marketing: copy de anuncios, correo y newsletter, redes sociales, SEO, brief de campaña, análisis de métricas e informes, segmentación, guiones, respuestas a clientes o reseñas, landing pages.
 - [ ] Una plantilla por tipo (inspirada en `recipes.py` de DATAPILOT) con los campos que casi siempre faltan.
 - [ ] Permitir plantillas propias del usuario.
+- [ ] **Decidir** si además se envía a Gemini una instrucción de sistema de marketing (propuesta: sí, opcional, estática, sin datos del usuario y visible en «Qué se enviará»).
+- [ ] **Decidir** si entra el perfil de marca local (voz, glosario, palabras prohibidas): hoy es «podría».
 
-**Entregables.** `templates/*.md` y selector de plantilla.
+**Entregables.** `prompts/marketing-base.md`, `templates/marketing/*.md`, selector de plantilla, formulario del brief y la decisión sobre la instrucción de sistema en `docs/14`.
 
-**Hecho cuando.** Cada tipo de tarea tiene su plantilla y la selección automática acierta en el conjunto de prueba.
+**Hecho cuando.** Cada tipo de tarea de `docs/14` tiene su plantilla, el brief se traduce a un prompt coherente y la clasificación del tipo de pedido acierta en el conjunto de prueba de marketing.
 
 ### F4.7 — Evaluación A/B: ¿la mejora mejora?
 
-**Tamaño:** L · **Área:** evaluación · **Depende de:** F4.4, F4.5, F1.4 · **Requiere:** —
+**Tamaño:** L · **Área:** evaluación · **Depende de:** F4.4, F4.5, F4.6, F1.4 · **Requiere:** —
 
 **Objetivo.** Comprobar con datos si responder al prompt mejorado da mejores respuestas que responder al original, y decidir si la mejora se activa por defecto.
 
 **Tareas.**
-- [ ] 50 prompts **no sensibles** (sintéticos o públicos) con problemas variados.
+- [ ] 50 prompts **de marketing no sensibles** (sintéticos o públicos) con problemas variados, de los distintos tipos de tarea de `docs/14`; también con y sin brief y con y sin el prompt base.
 - [ ] Para cada uno, la respuesta de Gemini al original y a la versión mejorada, sin que el evaluador sepa cuál es cuál.
 - [ ] Evaluación con un modelo juez y con revisión humana de una muestra.
 - [ ] Registrar costo en tokens (la mejora no debe encarecer sin beneficio).

@@ -1,6 +1,6 @@
 # Roadmap de GatePilot
 
-Estado al 17-nov-2026: **planificación. Sin código.** El detalle paso a paso está en [`plan/`](plan/00-indice.md); el seguimiento, en los [milestones](https://github.com/fedepuchi/GATEPILOT/milestones) de GitHub.
+Estado al 17-nov-2026: **planificación. Sin código.** Producto **especializado en marketing** ([docs/14](docs/14-especializacion-marketing.md)). El detalle paso a paso está en [`plan/`](plan/00-indice.md); el seguimiento, en los [milestones](https://github.com/fedepuchi/GATEPILOT/milestones) de GitHub.
 
 ## Versiones
 
@@ -8,7 +8,7 @@ Estado al 17-nov-2026: **planificación. Sin código.** El detalle paso a paso e
 |---|---|---|---|---|
 | — | Fundamentos | [F0](plan/fase-0-fundamentos.md) | Visión validada, decisiones cerradas, términos del proveedor verificados, consulta legal | Nada (documentación) |
 | **v0.1** | **Barrera** | [F1](plan/fase-1-esqueleto-tecnico.md) + [F2](plan/fase-2-barrera-de-datos.md) | Camino completo prompt → aduana → Gemini → respuesta; detectores con validadores; ofuscación reversible; políticas; adjuntos; auditoría | Uso propio con datos de formato fijo protegidos (sin IA local aún) |
-| **v0.2** | **IA local** | [F3](plan/fase-3-ia-local.md) + [F4](plan/fase-4-mejora-de-prompts.md) | Detección contextual (nombres, salud, secretos), inyección, calidad del prompt, preguntas y reescritura verificada | Uso propio diario |
+| **v0.2** | **IA local** | [F3](plan/fase-3-ia-local.md) + [F4](plan/fase-4-mejora-de-prompts.md) | Detección contextual (nombres, datos de clientes, lanzamientos, secretos), inyección, calidad del prompt de marketing, prompt base, brief de arranque y plantillas, preguntas y reescritura verificada | Uso propio diario |
 | **v0.3** | **Legal** | [F5](plan/fase-5-legal-y-cumplimiento.md) | Paquetes por jurisdicción, temas legales, perfil por plan del proveedor, avisos revisados, informe | Uso con datos de terceros, con las reservas del caso |
 | **v1.0** | **Producto** | [F6](plan/fase-6-producto-instalable.md) | Interfaz completa, revisión de respuestas, configuración, historial, primer arranque, auditoría de red, instaladores y actualizador | Instalar y usar en Windows y Mac |
 | v1.x | Extensiones | [F7](plan/fase-7-extensiones.md) | Proxy local, más proveedores, navegador, equipos, modelo propio, imágenes | Backlog |

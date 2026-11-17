@@ -19,6 +19,12 @@ La taxonomía es un árbol de categorías (`familia.tipo`) que usan los hallazgo
 
 > **Datos «sensibles» en la normativa argentina:** la Ley 25.326 define como datos sensibles los que revelan origen racial y étnico, opiniones políticas, convicciones religiosas, filosóficas o morales, afiliación sindical e información referente a la salud o a la vida sexual. El RGPD agrega, entre otros, los datos genéticos y biométricos. Se valida en [F5.1](../plan/fase-5-legal-y-cumplimiento.md#f51--marco-normativo-por-jurisdicción-y-paquetes-de-reglas).
 
+## Datos propios de marketing
+
+El rubro agrega una familia de categorías (`marketing.*`) a la taxonomía: **bases de contactos y exportaciones de CRM**, identificadores publicitarios (`gclid`, `fbclid`, IDFA/GAID), credenciales de plataformas (Meta, Google Ads, Mailchimp, HubSpot, SendGrid…), lanzamientos y precios no públicos, presupuestos, métricas internas, segmentos que infieren datos sensibles, público menor de edad y testimonios con nombre. El detalle, la forma de detección y la acción por defecto de cada una están en [14-especializacion-marketing.md](14-especializacion-marketing.md#datos-críticos-propios-de-marketing).
+
+La regla más importante: **una tabla con muchos contactos no se envía cruda.** Se ofrece enviar el esquema, una muestra sintética o resultados agregados.
+
 ## Detectores deterministas (Fase 2)
 
 | Detector | Validación | Palabras de contexto (español) |

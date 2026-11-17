@@ -29,3 +29,9 @@
 | **Streaming** | Respuesta que llega por fragmentos a medida que se genera |
 | **ADR** | Registro de una decisión de arquitectura, con su contexto y consecuencias |
 | **Walking skeleton (esqueleto andante)** | Versión mínima que recorre todo el camino de punta a punta, antes de profundizar en cada pieza |
+| **Brief** | Plantilla guiada de marketing (objetivo, audiencia, canal, tono, llamado a la acción…) con la que el usuario puede empezar un pedido |
+| **Prompt base** | Instrucciones fijas de la IA local, orientadas a marketing, con las que analiza y reescribe prompts |
+| **Perfil de marca** | Voz, glosario y palabras prohibidas de una marca, guardados en local para reutilizarlos (a confirmar) |
+| **Base de contactos** | Tabla con correos, teléfonos o nombres de muchas personas; nunca se envía cruda |
+| **Claim** | Afirmación publicitaria comprobable («el más rápido», «sin efectos secundarios») |
+| **KPI** | Indicador con el que se mide si una acción de marketing funcionó |

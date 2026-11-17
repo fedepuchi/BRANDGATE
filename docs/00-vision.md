@@ -6,26 +6,30 @@
 
 Escribir a una IA en la nube es fácil, y justamente por eso se hacen tres cosas que salen caras:
 
-1. **Se envía lo que no se debería.** Un contrato con nombres y CBU, un log con una clave de API, la ficha de un paciente, el código de la empresa. Una vez enviado, ya está en servidores de un tercero, sujeto a *sus* condiciones.
-2. **Se escribe mal el prompt.** Sin contexto, con dos pedidos mezclados, sin decir en qué formato se quiere la respuesta. El resultado es una respuesta mediocre, una segunda vuelta y más tokens gastados.
-3. **No se sabe qué implica legalmente.** ¿Esos datos son de terceros? ¿Hay un acuerdo de confidencialidad? ¿El plan gratuito usa lo que se envía para mejorar sus productos? Casi nadie lo mira antes de apretar «enviar».
+1. **Se envía lo que no se debería.** Una exportación del CRM con correos y teléfonos de clientes, una lista de leads, el brief de un lanzamiento que todavía no es público, los resultados internos de una campaña o la clave de la cuenta de anuncios. Una vez enviado, ya está en servidores de un tercero, sujeto a *sus* condiciones.
+2. **Se escribe mal el prompt.** Sin objetivo ni audiencia, sin canal ni tono de marca, con dos pedidos mezclados. El resultado es un copy genérico, una segunda vuelta y más tokens gastados.
+3. **No se sabe qué implica legalmente.** ¿Esos contactos aceptaron recibir publicidad? ¿Esa promesa del anuncio se puede sostener? ¿El plan gratuito usa lo que se envía para mejorar sus productos? Casi nadie lo mira antes de apretar «enviar».
 
 ## La propuesta
 
-**GatePilot es una aduana local entre la persona y la API.** Un modelo de IA que corre en la computadora del usuario (sin enviar nada afuera) revisa cada prompt **antes** de que salga, y hace tres trabajos:
+**GatePilot es una aduana local entre la persona y la API, especializada en marketing.** Un modelo de IA que corre en la computadora del usuario (sin enviar nada afuera) revisa cada prompt **antes** de que salga, y hace tres trabajos:
 
 | Función | Qué hace | Cómo lo hace |
 |---|---|---|
 | **Proteger** | Detecta datos personales, financieros, credenciales y secretos de negocio; los ofusca con marcadores reversibles o bloquea el envío | Reglas con validadores + IA local; política configurable |
-| **Mejorar** | Detecta errores del prompt (ambigüedad, falta de contexto, de formato…), pregunta lo esencial y propone una versión mejor con un diff | IA local con verificación de fidelidad y aprobación del usuario |
+| **Mejorar** | Detecta errores del prompt (falta de objetivo, audiencia, canal o tono de marca…), pregunta lo esencial y propone una versión mejor con un diff | IA local con verificación de fidelidad y aprobación del usuario |
 | **Cumplir** | Avisa de temas legalmente delicados según la jurisdicción y endurece la política según el plan del proveedor | Paquetes de reglas por jurisdicción + clasificador local |
 
 Y el camino de vuelta: la respuesta de la API se revisa y los valores originales se **restituyen en local**, de modo que el proveedor nunca los ve y el usuario recibe una respuesta completa.
 
+## Especialización: marketing
+
+**Decidido el 2026-11-17: GatePilot es solo para marketing** y no promete cobertura de otros rubros. El núcleo (detección, políticas, bóveda) es el mismo; cambian los contenidos: el prompt base interno, el brief de arranque, las plantillas, los errores típicos de prompt, los datos críticos y los temas legales. Detalle en [14-especializacion-marketing.md](14-especializacion-marketing.md).
+
 ## Para quién
 
 - **Usuario inicial:** el propio dueño del proyecto, que usa la API de Gemini, desarrolla en Mac y usa una PC con Windows y RTX 3060. Hoy usa el **plan gratuito** de la API (ver «Decisiones de la validación»).
-- **Usuarios siguientes (decidido en F0.1: «yo primero, luego equipos»):** profesionales y pequeños equipos que manejan datos de terceros (estudios contables y jurídicos, salud, RR. HH., consultoras) y quieren usar IA en la nube sin mandarle esos datos. La v1.0 se diseña para que ese paso sea posible, pero no incluye todavía modo equipo, soporte ni distribución a terceros.
+- **Usuarios siguientes (decidido en F0.1: «yo primero, luego equipos»; rubro precisado después):** **equipos de marketing de una empresa** y **freelancers o community managers**, que manejan listas de clientes, métricas y lanzamientos no públicos y quieren usar IA en la nube sin mandarle esos datos. Quedan fuera, por ahora, las agencias que atienden a varias marcas y los e-commerce. La v1.0 se diseña para que ese paso sea posible, pero no incluye todavía modo equipo, soporte ni distribución a terceros.
 
 ## Principios
 
@@ -54,11 +58,11 @@ Y el camino de vuelta: la respuesta de la API se revisa y los valores originales
 
 | Lo que el usuario escribe | Qué hace la aduana | Qué sale |
 |---|---|---|
-| «Resumí este contrato entre Juan Pérez (DNI 30.123.456) y ACME, CBU 0170…» | Detecta nombre, DNI y CBU; ofusca; marca el contrato como posible información confidencial | «Resumí este contrato entre [PERSONA_1] (DNI [DNI_1]) y ACME, CBU [CBU_1]» → la respuesta vuelve con los valores restituidos |
-| «Arreglame esto» + un texto pegado | Detecta que falta la tarea concreta y el formato; pregunta | Un prompt con la tarea y el formato que el usuario eligió |
-| Pega un log con `AIzaSy…` | Detecta una clave de API; perfil Equilibrado: **bloquea** | Nada; explica y deja editar |
-| «Redactá el telegrama de despido de María López» | Datos de un tercero + tema laboral; ofusca el nombre y agrega el aviso de que no reemplaza a un abogado | Texto sin el nombre real |
-| «Explicame qué es un índice en SQL» | Nada que decir | Se envía tal cual, sin interrumpir |
+| «Escribí un mail de reactivación para la lista adjunta» + `clientes.csv` con 1.248 contactos | Detecta una **base de contactos**: no deja pasar la tabla cruda y ofrece enviar el esquema, una muestra ficticia o agregados; además avisa que falta el objetivo y el canal | Un pedido con el esquema de la tabla («columnas: nombre, correo, última compra») y el objetivo que el usuario completó |
+| «Hacé 5 titulares para el lanzamiento del producto X del 3 de marzo» | Detecta un **lanzamiento no público**; perfil Equilibrado: pide confirmar; pregunta canal y tono | Los titulares, con la fecha ofuscada si el usuario lo decide |
+| «Agregá un testimonio de un cliente satisfecho» | Avisa: pide **inventar un testimonio** (riesgo legal y de reputación) | Se envía solo si el usuario insiste, con el aviso registrado |
+| Pega un fragmento con un token de la API de anuncios | Detecta la credencial de una plataforma; **bloquea** | Nada; explica y deja editar |
+| «Dame ideas de posts para el Día del Niño» | Nada que decir (como mucho, una pregunta sobre la audiencia) | Se envía tal cual, sin interrumpir |
 
 ## Éxito
 
@@ -82,3 +86,7 @@ Registradas el 2026-11-17 al cerrar [F0.1](../plan/fase-0-fundamentos.md#f01--va
 | Mejora de prompts | **Apagada por defecto** hasta que la evaluación F4.7 demuestre que mejora las respuestas | Los avisos y las preguntas de aclaración sí están activos |
 | Modelo local caído | **Solo reglas + aviso visible + confirmación explícita en cada envío** | Se mantiene el principio «cerrado ante el fallo» sin dejar la app inutilizable |
 | Prioridades | Pasan a imprescindibles (M): preguntas de aclaración (RF-09) e historial local (RF-19) | Ver [requisitos](02-requisitos.md) |
+| Especialización | **Solo marketing**: se diseña y comunica para ese rubro y no promete otros | Los contenidos (prompt base, brief, plantillas, errores, datos críticos, legal) son de marketing; el núcleo técnico no cambia. Ver [docs/14](14-especializacion-marketing.md) |
+| Usuarios de marketing | Equipo de marketing de una empresa y freelancer o community manager | Agencias y e-commerce quedan fuera por ahora |
+| «Prompt inicial» | **Ambos:** prompt base interno de marketing + brief de arranque | Queda por decidir si además se envía una instrucción de sistema a Gemini (F4.6) |
+| Alcance negativo derivado | No promete cobertura de otros rubros (finanzas, salud, jurídico…) | Se suma a los no-objetivos; pendiente de confirmar |

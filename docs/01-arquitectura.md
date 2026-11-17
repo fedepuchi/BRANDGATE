@@ -135,8 +135,8 @@ gatepilot/
   web/           servidor local e interfaz
 packs/           paquetes de reglas por jurisdicción (YAML)
 policies/        perfiles de política (YAML)
-prompts/         prompts del modelo local, versionados
-templates/       plantillas de prompt por tipo de tarea
+prompts/         prompts del modelo local, versionados (incluye marketing-base.md)
+templates/       plantillas de prompt por tipo de pedido de marketing (templates/marketing/)
 eval/            corpus y scripts de evaluación
 tests/
 ```

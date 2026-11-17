@@ -25,6 +25,10 @@ Un problema que, con alta probabilidad, hará que la respuesta sea peor de lo ne
 
 El catálogo se completa y se valida con ejemplos en F4.1.
 
+## Especialización en marketing
+
+El catálogo se especializa en marketing: la falta de **objetivo o KPI, audiencia, canal y formato, tono de marca, propuesta de valor, llamado a la acción y restricciones**, y los pedidos que invitan a **inventar cifras, testimonios o estadísticas**. La tabla completa está en [14-especializacion-marketing.md](14-especializacion-marketing.md#errores-típicos-de-los-prompts-de-marketing); en la práctica sustituye a las filas genéricas de arriba (que siguen valiendo como base). El prompt base interno, el brief de arranque y las plantillas se describen en [la sección «Prompt inicial»](14-especializacion-marketing.md#prompt-inicial-de-marketing).
+
 ## Cómo se actúa
 
 | Modo | Qué hace | Cuándo |
@@ -74,4 +78,4 @@ La reescritura no se activa por defecto hasta que [F4.7](../plan/fase-4-mejora-d
 
 ## Plantillas por tipo de tarea
 
-Resumir · traducir · redactar · analizar datos · programar · extraer información · explicar · decidir entre opciones. Cada una lista los campos que casi siempre faltan. Se inspiran en las recetas de DATAPILOT (`recipes.py`). Ver [F4.6](../plan/fase-4-mejora-de-prompts.md#f46--biblioteca-de-plantillas-por-tipo-de-tarea).
+Copy de anuncios · correo y newsletter · redes sociales y calendario editorial · SEO y contenido · brief de campaña · análisis de métricas e informes · segmentación y buyer personas · guiones · respuestas a clientes y reseñas · landing pages. Cada plantilla lista los campos que casi siempre faltan y se completa con el brief de arranque. Se inspiran en las recetas de DATAPILOT (`recipes.py`). Ver [F4.6](../plan/fase-4-mejora-de-prompts.md#f46--prompt-base-brief-y-plantillas-de-marketing).

@@ -18,6 +18,7 @@
 **Tareas.**
 - [ ] Argentina: Ley 25.326 y su decreto reglamentario, categorías de datos sensibles, transferencia internacional y normativa de la autoridad de aplicación. Hay proyectos de reforma en trámite (a revisar al empezar el paso): los paquetes llevan versión y fecha.
 - [ ] UE/EEE: RGPD (categorías especiales, transferencias, seudonimización como dato personal).
+- [ ] **Marketing:** datos con fines publicitarios (consentimiento, baja, registros «No llame»), comunicaciones comerciales, publicidad engañosa, testimonios, publicidad comparativa y propiedad intelectual (ver `docs/14`).
 - [ ] Definir el formato de un «paquete» (YAML): categorías afectadas, cuándo exige aviso o consentimiento, qué acción sugiere, fuente y fecha.
 - [ ] Mecanismo para elegir y combinar paquetes, y para actualizarlos sin cambiar el código.
 - [ ] Dejar documentado qué **no** cubre cada paquete.
@@ -34,6 +35,7 @@
 
 **Tareas.**
 - [ ] Datos personales de terceros (empleados, clientes, pacientes, menores).
+- [ ] **Marketing y publicidad:** uso de datos de contacto con fines publicitarios, mensajes comerciales no solicitados, afirmaciones que pueden ser publicidad engañosa («garantizado», «el mejor», promesas de resultados), testimonios o reseñas inventados, publicidad comparativa, influencers, marcas y obras de terceros, publicidad dirigida a menores y rubros regulados (salud, finanzas, alcohol, juegos de azar).
 - [ ] Confidencialidad: secreto profesional, acuerdos de confidencialidad, información privilegiada, secretos comerciales.
 - [ ] Propiedad intelectual: obras protegidas pegadas completas o pedidos de reproducción íntegra.
 - [ ] Asesoramiento regulado (legal, médico, financiero) y decisiones automatizadas sobre personas.

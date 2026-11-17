@@ -16,20 +16,20 @@ La interfaz usa la misma base que DATAPILOT: servidor local (solo `127.0.0.1`, t
 
 ```
 +--------------------------------------------------------------------------------+
-| GatePilot        Perfil: Equilibrado v     Gemini - plan de pago          (cfg)|
+| GatePilot        Perfil: Estricto (plan gratuito)   Gemini            (cfg)    |
 +-----------------------------------------------+--------------------------------+
 |  Conversacion                                 |  Aduana                        |
 |                                               |                                |
-|  Vos:  Resumi este contrato entre Juan Perez  |  [AMBAR] Se ofuscaran 3 datos  |
-|        (DNI 30.123.456) y ACME, CBU 0170...   |   - Nombre   -> [PERSONA_1]    |
-|                                               |   - DNI      -> [DNI_1]        |
-|  +-----------------------------------------+  |   - CBU      -> [CBU_1]        |
-|  | Escribi tu pedido...                    |  |                                |
-|  |                                         |  |  [i] Parece un contrato:       |
-|  +-----------------------------------------+  |      puede ser confidencial.   |
-|  [adjuntar]                                   |                                |
-|  [Ver lo que se enviara]   [Enviar Ctrl+Enter]|  [!] Falta el formato de salida|
-|                                               |      [Proponer mejora]         |
+|  Vos:  Escribi un mail de reactivacion para   |  [ROJO] Base de contactos      |
+|        la lista adjunta (clientes.csv)        |   - clientes.csv: 1.248 correos|
+|                                               |   - No se envia la tabla cruda |
+|  +-----------------------------------------+  |   - Opciones: enviar solo el   |
+|  | Escribi tu pedido...                    |  |     esquema / una muestra      |
+|  |                                         |  |     ficticia / agregados       |
+|  +-----------------------------------------+  |                                |
+|  [adjuntar]  [Brief]                          |  [!] Falta el objetivo y el    |
+|  [Ver lo que se enviara]   [Enviar Ctrl+Enter]|      canal del mail            |
+|                                               |      [Completar brief]         |
 +-----------------------------------------------+--------------------------------+
 ```
 

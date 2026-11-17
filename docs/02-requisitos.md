@@ -32,6 +32,14 @@
 | RF-23 | Más proveedores | C | F7.2 |
 | RF-24 | Detección en imágenes (OCR, rostros, documentos) | C | F7.6 |
 | RF-25 | Modo equipo con políticas compartidas | C | F7.4 |
+| RF-26 | **Prompt base interno de marketing** para el analizador y el reescritor (versionado y con pruebas) | M | F4.6 |
+| RF-27 | **Brief de arranque de marketing** (opcional) y selector del tipo de pedido | M | F4.6, F6.1 |
+| RF-28 | Plantillas por tipo de pedido de marketing (anuncios, correo, redes, SEO, brief, métricas, informes…) | M | F4.6 |
+| RF-29 | Detectar **bases de contactos** y datos de CRM; no enviar tablas crudas | M | F2.5 |
+| RF-30 | Detectar credenciales de plataformas de marketing e identificadores publicitarios | M | F2.1 |
+| RF-31 | Avisar de riesgos legales propios de marketing (consentimiento, publicidad engañosa, testimonios, menores, rubros regulados) | M | F5.2 |
+| RF-32 | Perfil de marca local (voz, glosario, palabras prohibidas) | C | F4.6 |
+| RF-33 | Instrucción de sistema de marketing hacia el proveedor (opcional y visible); **pendiente de decidir** | C | F4.6 |
 
 ## No funcionales
 

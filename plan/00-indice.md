@@ -1,6 +1,6 @@
 # Plan de trabajo
 
-> **Estado:** borrador · 2026-11-17 · **50 pasos en 8 fases.**
+> **Estado:** borrador · 2026-11-17 · **51 pasos en 8 fases.**
 > Este índice se arma a partir de los archivos `fase-N-*.md`. **Esos archivos son la fuente de verdad;** los [issues](https://github.com/fedepuchi/GATEPILOT/issues) y [milestones](https://github.com/fedepuchi/GATEPILOT/milestones) de GitHub son su seguimiento.
 
 ## Cómo se usa
@@ -30,15 +30,15 @@ flowchart LR
 
 | Fase | Versión | Pasos | Esfuerzo orientativo | Meta |
 |---|---|---|---|---|
-| [F0 — Fundamentos y decisiones](fase-0-fundamentos.md) | — | 6 | ≈ 10 días | cerrar qué se va a construir, para quién y con qué límites, antes de escribir código. |
+| [F0 — Fundamentos y decisiones](fase-0-fundamentos.md) | — | 7 | ≈ 11 días | cerrar qué se va a construir, para quién y con qué límites, antes de escribir código. |
 | [F1 — Esqueleto técnico](fase-1-esqueleto-tecnico.md) | v0.1 «Barrera» | 6 | ≈ 16 días | que un prompt recorra el camino completo (interfaz → aduana simulada → Gemini → respuesta) con todas las piezas de infraestructura en su lugar, aunque la aduana todavía no detecte nada. |
 | [F2 — Barrera de datos sensibles (sin IA)](fase-2-barrera-de-datos.md) | v0.1 «Barrera» | 6 | ≈ 24 días | que lo más grave deje de salir de la computadora usando solo reglas, validadores y una política, sin depender de ningún modelo. |
 | [F3 — IA local: detección contextual](fase-3-ia-local.md) | v0.2 «IA local» | 6 | ≈ 24 días | sumar a las reglas lo que las reglas no ven: nombres, direcciones, datos sensibles en prosa, secretos de negocio e instrucciones ocultas en textos pegados. |
-| [F4 — Calidad y mejora de prompts](fase-4-mejora-de-prompts.md) | v0.2 «IA local» | 7 | ≈ 31 días | detectar los errores de un prompt, explicarlos y proponer una versión mejor **sin cambiar lo que el usuario quiso decir**. |
+| [F4 — Calidad y mejora de prompts](fase-4-mejora-de-prompts.md) | v0.2 «IA local» | 7 | ≈ 35 días | detectar los errores de un prompt, explicarlos y proponer una versión mejor **sin cambiar lo que el usuario quiso decir**. |
 | [F5 — Legal y cumplimiento](fase-5-legal-y-cumplimiento.md) | v0.3 «Legal» | 6 | ≈ 26 días | que la aduana avise de los riesgos legales más comunes al usar una IA en la nube y aplique las reglas de la jurisdicción elegida, sin prometer lo que no puede prometer. |
 | [F6 — Producto instalable (v1.0)](fase-6-producto-instalable.md) | v1.0 «Producto» | 7 | ≈ 29 días | convertir el motor de la aduana en una aplicación que una persona pueda instalar, configurar y usar todos los días. |
 | [F7 — Extensiones (después de la v1.0)](fase-7-extensiones.md) | v1.x (backlog) | 6 | ≈ 38 días | ampliar el alcance cuando la v1.0 esté en uso y haya datos reales de qué hace falta. |
-| **Total** | | **50** | **≈ 198 días** | |
+| **Total** | | **51** | **≈ 203 días** | |
 
 > El esfuerzo total sirve para dimensionar el proyecto, no para prometer una fecha. Con asistencia de IA y trabajo en paralelo (por ejemplo F5 con F4) puede ser bastante menor; las esperas externas (consulta con un abogado, builds en Windows) no se miden en días de trabajo.
 
@@ -54,6 +54,7 @@ cerrar qué se va a construir, para quién y con qué límites, antes de escribi
 | **F0.4** | [Verificar las condiciones del proveedor (Gemini)](fase-0-fundamentos.md#f04--verificar-las-condiciones-del-proveedor-gemini) | M | proveedores | — | — | [#4](https://github.com/fedepuchi/GATEPILOT/issues/4) |
 | **F0.5** | [Definir las métricas de éxito y el presupuesto de latencia](fase-0-fundamentos.md#f05--definir-las-métricas-de-éxito-y-el-presupuesto-de-latencia) | S | evaluación | F0.1 | — | [#5](https://github.com/fedepuchi/GATEPILOT/issues/5) |
 | **F0.6** | [Consultar a un abogado sobre el alcance legal de la app](fase-0-fundamentos.md#f06--consultar-a-un-abogado-sobre-el-alcance-legal-de-la-app) | M | legal | F0.2 | abogado | [#6](https://github.com/fedepuchi/GATEPILOT/issues/6) |
+| **F0.7** | [Definir los casos de uso de marketing](fase-0-fundamentos.md#f07--definir-los-casos-de-uso-de-marketing) | S | producto | F0.1 | — | [#51](https://github.com/fedepuchi/GATEPILOT/issues/51) |
 
 ## F1 — Esqueleto técnico
 
@@ -105,8 +106,8 @@ detectar los errores de un prompt, explicarlos y proponer una versión mejor **s
 | **F4.3** | [Preguntas de aclaración](fase-4-mejora-de-prompts.md#f43--preguntas-de-aclaración) | S | calidad-prompts | F4.2 | — | [#27](https://github.com/fedepuchi/GATEPILOT/issues/27) |
 | **F4.4** | [Reescritor con preservación de intención](fase-4-mejora-de-prompts.md#f44--reescritor-con-preservación-de-intención) | L | calidad-prompts | F4.2, F2.2 | — | [#28](https://github.com/fedepuchi/GATEPILOT/issues/28) |
 | **F4.5** | [Verificador de fidelidad](fase-4-mejora-de-prompts.md#f45--verificador-de-fidelidad) | M | calidad-prompts | F4.4 | — | [#29](https://github.com/fedepuchi/GATEPILOT/issues/29) |
-| **F4.6** | [Biblioteca de plantillas por tipo de tarea](fase-4-mejora-de-prompts.md#f46--biblioteca-de-plantillas-por-tipo-de-tarea) | M | calidad-prompts | F4.4 | — | [#30](https://github.com/fedepuchi/GATEPILOT/issues/30) |
-| **F4.7** | [Evaluación A/B: ¿la mejora mejora?](fase-4-mejora-de-prompts.md#f47--evaluación-ab-la-mejora-mejora) | L | evaluación | F4.4, F4.5, F1.4 | — | [#31](https://github.com/fedepuchi/GATEPILOT/issues/31) |
+| **F4.6** | [Prompt base, brief y plantillas de marketing](fase-4-mejora-de-prompts.md#f46--prompt-base-brief-y-plantillas-de-marketing) | L | calidad-prompts | F4.1, F4.4, F0.7 | — | [#30](https://github.com/fedepuchi/GATEPILOT/issues/30) |
+| **F4.7** | [Evaluación A/B: ¿la mejora mejora?](fase-4-mejora-de-prompts.md#f47--evaluación-ab-la-mejora-mejora) | L | evaluación | F4.4, F4.5, F4.6, F1.4 | — | [#31](https://github.com/fedepuchi/GATEPILOT/issues/31) |
 
 ## F5 — Legal y cumplimiento
 

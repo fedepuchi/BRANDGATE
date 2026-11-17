@@ -1,12 +1,12 @@
 # GatePilot — guía para sesiones de Claude Code
 
-**Qué es:** aduana local entre las personas y las IA en la nube (Gemini primero). Un modelo local revisa cada prompt antes de enviarlo: protege datos sensibles, mejora el prompt y avisa de temas legales. Misma filosofía que DATAPILOT (`fedepuchi/DATAPILOT`, privado), problema distinto.
+**Qué es:** aduana local entre las personas y las IA en la nube (Gemini primero). Un modelo local revisa cada prompt antes de enviarlo: protege datos sensibles, mejora el prompt y avisa de temas legales. Misma filosofía que DATAPILOT (`fedepuchi/DATAPILOT`, privado), problema distinto. **Especializado en marketing** (ver `docs/14`).
 
 **Estado:** planificación. **No hay código.** No empezar a programar sin que el usuario lo pida: primero se cierra la Fase 0.
 
 ## Dónde está todo
 
-- `plan/00-indice.md` — el plan: 8 fases, 50 pasos (`F<fase>.<paso>`).
+- `plan/00-indice.md` — el plan: 8 fases, 51 pasos (`F<fase>.<paso>`).
 - `plan/fase-N-*.md` — cada paso con objetivo, tareas, entregables y «hecho cuando». **Es la fuente de verdad;** los issues de GitHub se generan a partir de estos archivos.
 - `docs/` — diseño. `docs/adr/` — decisiones.
 - `ROADMAP.md` — versiones.
@@ -32,6 +32,14 @@
 - Modelo local caído: **solo reglas + aviso + confirmación explícita en cada envío**.
 - Prioridad M (imprescindible) además de lo ya marcado: preguntas de aclaración (RF-09) e historial local (RF-19).
 - Los 10 principios y los 7 no-objetivos de `docs/00-vision.md` están confirmados.
+
+## Especialización en marketing (decidida el 2026-11-17)
+
+- **GatePilot es solo para marketing**: no prometer ni diseñar cobertura de otros rubros. El núcleo técnico es el mismo; cambian los contenidos (prompt base, brief, plantillas, errores de prompt, datos críticos, temas legales). Detalle en `docs/14-especializacion-marketing.md`.
+- Usuarios: equipo de marketing de una empresa y freelancer o community manager. Agencias y e-commerce, fuera por ahora.
+- «Prompt inicial» = **prompt base interno** (analizador y reescritor) + **brief de arranque** opcional. Pendiente: instrucción de sistema hacia Gemini (F4.6).
+- Una **base de contactos** (CSV/Excel/tabla con correos y teléfonos) nunca se envía cruda.
+- Nunca inventar cifras, testimonios ni estadísticas al reescribir un prompt.
 
 ## Flujo de trabajo
 

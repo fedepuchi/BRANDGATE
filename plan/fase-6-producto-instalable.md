@@ -21,6 +21,7 @@
 - [ ] Estados: verde (sin cambios), ámbar (se ofuscó o se sugiere algo), rojo (bloqueado con motivo y salida).
 - [ ] Accesibilidad (teclado, lector de pantalla, contraste) y atajos (`Ctrl+Enter` enviar).
 - [ ] Textos en español rioplatense, cortos, sin jerga.
+- [ ] Pantalla de inicio con el **brief de marketing** (opcional, se puede saltear) y selector del tipo de pedido, de F4.6.
 
 **Entregables.** `gatepilot/web/static/` según `docs/09-interfaz.md`.
 
