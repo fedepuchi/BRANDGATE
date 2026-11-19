@@ -1,6 +1,6 @@
 # Casos de uso de marketing (ficticios)
 
-> **Estado:** borrador redactado el 2026-11-18 para [F0.7](../plan/fase-0-fundamentos.md#f07--definir-los-casos-de-uso-de-marketing); **pendiente de que el dueño los confirme o corrija.**
+> **Estado:** **confirmados por el dueño el 2026-11-18** ([F0.7](../plan/fase-0-fundamentos.md#f07--definir-los-casos-de-uso-de-marketing)).
 > **Todos los datos son inventados** (nombres, marcas, cédulas, RUC, teléfonos y tokens). Los números de ejemplo terminan en ceros a propósito para que no puedan confundirse con datos reales.
 
 ## De dónde salen
@@ -55,8 +55,10 @@ Todos se evalúan con el **perfil Estricto**, que es el que rige con el plan gra
 | CU-07 | **Imágenes de entrada** bloqueadas |
 | CU-09 | **Preguntas de aclaración** pertinentes |
 
-## Pendiente de confirmar por el dueño
+## Confirmación del dueño (2026-11-18)
 
-1. ¿Estos 20 casos reflejan lo que realmente pides? ¿Falta alguno frecuente (por ejemplo, descripciones de producto, guiones de video o respuestas a clientes)?
-2. ¿Necesitas **adjuntar imágenes de referencia** (logos propios, fotos de producto)? Hoy se bloquean en la v1.0 (CU-07).
-3. ¿Qué **herramienta de imágenes** usas con más frecuencia: la propia de Gemini u otra? Si es otra, GatePilot no la cubre en la v1.0 (solo Gemini).
+- **Confirmados** los 20 casos como reflejo de lo que el dueño pide.
+- **Sin responder** (rigen los valores por defecto hasta que el dueño decida otra cosa):
+  1. **Imágenes de referencia de entrada** (logos propios, fotos de producto): siguen **bloqueadas** en la v1.0 (CU-07).
+  2. **Herramienta de imágenes:** se asume la propia de Gemini; otras herramientas no están cubiertas en la v1.0.
+- **Falta confirmar aparte** que la v1.0 reciba y muestre imágenes generadas (RF-34).

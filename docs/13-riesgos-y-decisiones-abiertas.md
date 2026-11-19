@@ -35,7 +35,6 @@
 | Activar la mejora de prompts por defecto | Apagada hasta el resultado del A/B | Encendida si el A/B es claramente favorable | F4.7 |
 | Instrucción de sistema de marketing hacia Gemini | Sí: opcional, estática y visible | No enviarla | F4.6 |
 | Perfil de marca local | «Podría» (no imprescindible en la v1.0) | Imprescindible; descartarlo | F4.6 |
-| Confirmar los 20 casos de uso de marketing | Los de `docs/casos-de-uso-marketing.md` | Ajustarlos | F0.7 |
 | Imágenes **de entrada** (adjuntar logos o fotos de referencia) | Bloqueadas en la v1.0 | Permitir las que no tengan personas ni documentos | F2.5, F7.6 |
 | Imágenes **de salida** (generación) en la v1.0 | Sí: recibir y mostrar imágenes generadas | Dejarlo para después | F1.4, F6.2 |
 | Fecha de paso al plan de pago de Gemini | «En el futuro», sin fecha | Antes de usar datos reales | Cuando el dueño decida |
@@ -66,6 +65,7 @@
 | 2026-11-18 | **F0.5:** umbrales de métricas y latencia fijados; criterio A/B: gana ≥ 60 %, pierde ≤ 15 %, tokens ≤ +25 % | Decisión del dueño |
 | 2026-11-18 | **Propósito esencial:** «que la IA local revise antes de enviar el prompt a la API para que no haya datos personales» | Palabras del dueño |
 | 2026-11-18 | **Tareas más frecuentes:** imágenes, textos y logos y colores de marca; uso **general**, no atado a una plataforma | Palabras del dueño |
+| 2026-11-18 | **F0.7:** los 20 casos de uso de marketing confirmados | Decisión del dueño; rigen los valores por defecto para lo que quedó sin responder (imágenes de entrada bloqueadas; solo Gemini) |
 | 2026-11-17 | **Especialización:** GatePilot es **solo para marketing**; no promete otros rubros | Decisión del dueño; ver [docs/14](14-especializacion-marketing.md) |
 | 2026-11-17 | **Usuarios:** equipo de marketing de una empresa y freelancer o community manager; agencias y e-commerce, fuera por ahora | Decisión del dueño |
 | 2026-11-17 | **«Prompt inicial» de marketing = prompt base interno + brief de arranque** | Decisión del dueño; la instrucción de sistema hacia Gemini queda por decidir (F4.6) |

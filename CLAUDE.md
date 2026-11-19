@@ -37,7 +37,7 @@
 - **Licencia:** todos los derechos reservados (sin archivo de licencia).
 - **Propósito esencial (palabras del dueño):** «que la IA local revise antes de enviar el prompt a la API para que no haya datos personales». Con el plan gratuito de Gemini (el que se usa ahora; el de pago, «en el futuro») el perfil es Estricto.
 - **Tareas más frecuentes:** imágenes, textos y logos y colores de marca; uso **general**, no atado a una plataforma. La v1.0 recibe y muestra imágenes generadas (a confirmar); las imágenes de entrada se bloquean.
-- Estado de F0 (2026-11-18): F0.1 a F0.5 cerradas; F0.6 (abogado) preparada, falta un profesional; F0.7 con casos redactados, falta la confirmación del dueño.
+- Estado de F0 (2026-11-18): F0.1 a F0.5 y F0.7 cerradas (los 20 casos de `docs/casos-de-uso-marketing.md` están confirmados). Solo queda F0.6 (abogado): consulta preparada, falta un profesional. Sin decidir aún: que la v1.0 reciba imágenes generadas (RF-34).
 
 ## Especialización en marketing (decidida el 2026-11-17)
 

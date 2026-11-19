@@ -1,6 +1,6 @@
 # Especialización en marketing
 
-> **Estado:** borrador · 2026-11-17 · decidido por el dueño ese día; el detalle (tareas, datos críticos, temas legales) se valida en [F0.7](../plan/fase-0-fundamentos.md#f07--definir-los-casos-de-uso-de-marketing).
+> **Estado:** borrador · 2026-11-17 · decidido por el dueño ese día. Los 20 [casos de uso](casos-de-uso-marketing.md) que cubren sus tareas, datos críticos, errores de prompt y temas legales fueron **confirmados el 2026-11-18** ([F0.7](../plan/fase-0-fundamentos.md#f07--definir-los-casos-de-uso-de-marketing)); lo que esta página lista y los casos no cubren (segmentación, guiones, SEO) se revisa al construir F4 y F5.
 > Las referencias normativas de este documento provienen de conocimiento general y **no están verificadas**; no es asesoramiento legal (ver [docs/06](06-legal-y-cumplimiento.md)).
 
 ## Decisión

@@ -126,10 +126,10 @@
 - [x] Clasificados por tarea (imágenes, textos, identidad de marca). Canal: el uso es **general, no atado a una plataforma** (decisión del dueño).
 - [x] Datos y errores de prompt anotados en cada caso y en `docs/14`.
 - [x] Idiomas y mercados: decididos en F0.2 (español neutro e inglés; solo Panamá).
-- [ ] Confirmar o corregir el borrador de `docs/14-especializacion-marketing.md` (tareas, datos críticos, errores de prompt, temas legales).
+- [x] Los 20 casos, que cubren las tareas, los datos críticos, los errores de prompt y los temas legales de `docs/14-especializacion-marketing.md`, fueron confirmados por el dueño el 2026-11-18.
 
 **Entregables.** `docs/14-especializacion-marketing.md` validado y `docs/casos-de-uso-marketing.md` con los casos ficticios.
 
 **Hecho cuando.** Hay al menos 15 casos de uso ficticios etiquetados, y las listas de tareas, datos críticos y temas legales de `docs/14` fueron confirmadas por el dueño.
 
-**Estado (2026-11-18): casos redactados; falta que el dueño los confirme o corrija** (ver el final de `docs/casos-de-uso-marketing.md`).
+**Resultado (2026-11-18): hecho.** El dueño confirmó los 20 casos. Lo que `docs/14` lista y los casos no cubren (segmentación, guiones, SEO) se revisa al construir F4 y F5. Quedaron sin responder dos preguntas (imágenes de entrada y herramienta de imágenes): rigen los valores por defecto (imágenes de entrada bloqueadas; solo Gemini). Falta confirmar aparte que la v1.0 reciba y muestre imágenes generadas (RF-34).
