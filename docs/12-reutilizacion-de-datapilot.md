@@ -1,6 +1,6 @@
 # Reutilización de DATAPILOT
 
-> **Estado:** borrador · 2026-11-17 · se confirma en [F0.3](../plan/fase-0-fundamentos.md#f03--decidir-cómo-se-reutiliza-datapilot) contra el código vigente de DATAPILOT
+> **Estado:** **confirmado el 2026-11-18** ([F0.3](../plan/fase-0-fundamentos.md#f03--decidir-cómo-se-reutiliza-datapilot)) contra el código de DATAPILOT en el commit `527fb06` (2026-10-31, v0.3.0). Decisión: copiar ([ADR 0003](adr/0003-reutilizar-datapilot-por-copia.md), aceptado)
 > Referencia: repositorio privado `fedepuchi/DATAPILOT`.
 
 ## Qué comparten y qué no
@@ -37,9 +37,29 @@
 | Recetas de Office para el agente | Específicas de DATAPILOT |
 | Datos de ejemplo de ventas | No aplican |
 
+## Inventario verificado (DATAPILOT `527fb06`)
+
+Todos los módulos de la tabla existen. Tamaño de lo que se copia, en líneas de código:
+
+| Módulo | Líneas | Módulo | Líneas |
+|---|---|---|---|
+| `engine.py` | 159 | `history.py` | 243 |
+| `engine_server.py` | 58 | `sources.py` | 482 |
+| `llm_server.py` | 198 | `prepare.py` | 370 |
+| `llm.py` | 53 | `recipes.py` | 166 |
+| `orchestrator.py` | 149 | `updater.py` | 602 |
+| `model_download.py` | 282 | `_overlay.py` | 229 |
+| `selftest.py` | 157 | `web/app.py` | 348 |
+| `instance.py` | 40 | `web/controller.py` | 739 |
+| `config.py` | 116 | `web/launcher.py` | 133 |
+
+**Lo que no se trae** (por no ejecutar código del modelo): `agent.py` (442), `guard.py` (201), `pyrunner.py` y `worker.py`.
+
+Notas: `web/controller.py` (739 líneas) mezcla lógica propia de DATAPILOT (agente, aprobación de código), por eso se **adapta** y no se copia entero. Cada módulo copiado anota en su encabezado el commit de origen.
+
 ## Decisión: copiar o compartir
 
-**Propuesta ([ADR 0003](adr/0003-reutilizar-datapilot-por-copia.md)):** copiar los módulos al empezar. Una librería compartida obliga a coordinar versiones entre dos repos privados que todavía cambian mucho. Cuando el motor, la descarga del modelo y el actualizador estén estables en ambos, extraer un paquete común (`localllm-core` o similar).
+**Decidido el 2026-11-18 ([ADR 0003](adr/0003-reutilizar-datapilot-por-copia.md), aceptado):** copiar los módulos al empezar. Una librería compartida obliga a coordinar versiones entre dos repos privados que todavía cambian mucho. Cuando el motor, la descarga del modelo y el actualizador estén estables en ambos, extraer un paquete común (`localllm-core` o similar).
 
 ## Lecciones de DATAPILOT que se aplican desde el día uno
 

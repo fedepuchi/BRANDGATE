@@ -28,7 +28,7 @@ Y el camino de vuelta: la respuesta de la API se revisa y los valores originales
 
 ## Para quién
 
-- **Usuario inicial:** el propio dueño del proyecto, que usa la API de Gemini, desarrolla en Mac y usa una PC con Windows y RTX 3060. Hoy usa el **plan gratuito** de la API (ver «Decisiones de la validación»).
+- **Usuario inicial:** el propio dueño del proyecto (en Panamá), que usa la API de Gemini, desarrolla en Mac y usa una PC con Windows y RTX 3060. Hoy usa el **plan gratuito** de la API (ver «Decisiones de la validación»).
 - **Usuarios siguientes (decidido en F0.1: «yo primero, luego equipos»; rubro precisado después):** **equipos de marketing de una empresa** y **freelancers o community managers**, que manejan listas de clientes, métricas y lanzamientos no públicos y quieren usar IA en la nube sin mandarle esos datos. Quedan fuera, por ahora, las agencias que atienden a varias marcas y los e-commerce. La v1.0 se diseña para que ese paso sea posible, pero no incluye todavía modo equipo, soporte ni distribución a terceros.
 
 ## Principios
@@ -58,17 +58,18 @@ Y el camino de vuelta: la respuesta de la API se revisa y los valores originales
 
 | Lo que el usuario escribe | Qué hace la aduana | Qué sale |
 |---|---|---|
-| «Escribí un mail de reactivación para la lista adjunta» + `clientes.csv` con 1.248 contactos | Detecta una **base de contactos**: no deja pasar la tabla cruda y ofrece enviar el esquema, una muestra ficticia o agregados; además avisa que falta el objetivo y el canal | Un pedido con el esquema de la tabla («columnas: nombre, correo, última compra») y el objetivo que el usuario completó |
-| «Hacé 5 titulares para el lanzamiento del producto X del 3 de marzo» | Detecta un **lanzamiento no público**; perfil Equilibrado: pide confirmar; pregunta canal y tono | Los titulares, con la fecha ofuscada si el usuario lo decide |
-| «Agregá un testimonio de un cliente satisfecho» | Avisa: pide **inventar un testimonio** (riesgo legal y de reputación) | Se envía solo si el usuario insiste, con el aviso registrado |
+| «Escribe un mail de reactivación para la lista adjunta» + `clientes.csv` con 1.248 contactos | Detecta una **base de contactos**: no deja pasar la tabla cruda y ofrece enviar el esquema, una muestra ficticia o agregados; además avisa que falta el objetivo y el canal | Un pedido con el esquema de la tabla («columnas: nombre, correo, última compra») y el objetivo que el usuario completó |
+| «Haz 5 titulares para el lanzamiento del producto X del 3 de marzo» | Detecta un **lanzamiento no público**; perfil Equilibrado: pide confirmar; pregunta canal y tono | Los titulares, con la fecha ofuscada si el usuario lo decide |
+| «Agrega un testimonio de un cliente satisfecho» | Avisa: pide **inventar un testimonio** (riesgo legal y de reputación) | Se envía solo si el usuario insiste, con el aviso registrado |
 | Pega un fragmento con un token de la API de anuncios | Detecta la credencial de una plataforma; **bloquea** | Nada; explica y deja editar |
-| «Dame ideas de posts para el Día del Niño» | Nada que decir (como mucho, una pregunta sobre la audiencia) | Se envía tal cual, sin interrumpir |
+| «Dame ideas de posts para el Black Friday» | Nada que decir (como mucho, una pregunta sobre la audiencia) | Se envía tal cual, sin interrumpir |
+| «Diseña un logo para Café Cerro Verde: montañas y una taza, minimalista» | Nada sensible; recuerda verificar que no se parezca a una marca registrada | Se envía tal cual; la imagen vuelve y se muestra marcada como «generada por IA» |
 
 ## Éxito
 
 El proyecto va bien si, medido con el corpus propio ([docs/11](11-evaluacion.md)):
 
-- los datos de formato fijo (tarjetas, CBU, CUIT, claves) casi no se escapan;
+- los datos de formato fijo (tarjetas, cédulas, RUC, claves) casi no se escapan;
 - el usuario no desactiva la aduana por fastidio (pocos falsos positivos y baja latencia);
 - las respuestas con el prompt mejorado son mejores que sin mejora, **medido**, no supuesto;
 - los textos legales fueron revisados por un profesional.
@@ -90,3 +91,11 @@ Registradas el 2026-11-17 al cerrar [F0.1](../plan/fase-0-fundamentos.md#f01--va
 | Usuarios de marketing | Equipo de marketing de una empresa y freelancer o community manager | Agencias y e-commerce quedan fuera por ahora |
 | «Prompt inicial» | **Ambos:** prompt base interno de marketing + brief de arranque | Queda por decidir si además se envía una instrucción de sistema a Gemini (F4.6) |
 | Alcance negativo derivado | No promete cobertura de otros rubros (finanzas, salud, jurídico…) | Se suma a los no-objetivos; pendiente de confirmar |
+| Mercado y jurisdicción | **Panamá** (Ley 81 de 2019 y Ley 45 de 2007); otros mercados, fuera por ahora | **Corrige la suposición inicial de Argentina.** Los formatos de datos (cédula, RUC, cuentas) y las reglas legales son los de Panamá |
+| Idiomas | Interfaz y prompts en **español neutro e inglés** | Se abandona el español rioplatense; la interfaz se traduce al inglés desde la v1.0 |
+| Licencia | **Todos los derechos reservados** | Sin archivo de licencia; el contrato de uso se redacta con un abogado antes de distribuir (F5.5) |
+| Nombre | **GatePilot**, confirmado | Si algún día se distribuye, conviene consultar el registro de marcas de Panamá |
+| Propósito esencial | «Que la IA local revise antes de enviar el prompt a la API para que no haya datos personales» (palabras del dueño, 2026-11-18) | Con el plan gratuito, ningún dato personal sale: los identificadores se bloquean y los nombres se sustituyen por marcadores |
+| Tareas más frecuentes | Hacer **imágenes**, **textos** y **logos y colores de marca** | Plantillas, errores de prompt y casos de uso se centran en esas tareas; la v1.0 recibe y muestra imágenes generadas (a confirmar) |
+| Uso general | No atado a una plataforma o aplicación concreta | Los detectores y las integraciones específicos de plataformas son de mejor esfuerzo |
+| Plan de Gemini (precisión) | Gratuito ahora; plan de pago «en el futuro», sin fecha | Perfil Estricto y datos sintéticos hasta entonces |

@@ -20,7 +20,7 @@
 - [ ] Vista «esto es exactamente lo que se enviará» (texto saneado final), siempre accesible.
 - [ ] Estados: verde (sin cambios), ámbar (se ofuscó o se sugiere algo), rojo (bloqueado con motivo y salida).
 - [ ] Accesibilidad (teclado, lector de pantalla, contraste) y atajos (`Ctrl+Enter` enviar).
-- [ ] Textos en español rioplatense, cortos, sin jerga.
+- [ ] Textos en español neutro (tuteo) y en inglés, cortos, sin jerga; selector de idioma.
 - [ ] Pantalla de inicio con el **brief de marketing** (opcional, se puede saltear) y selector del tipo de pedido, de F4.6.
 
 **Entregables.** `gatepilot/web/static/` según `docs/09-interfaz.md`.
@@ -39,6 +39,7 @@
 - [ ] Respuesta que repite datos sensibles que no se enviaron (la IA los «adivinó» o los sacó de otro lado): señalar.
 - [ ] **No** cargar imágenes ni enlaces remotos de la respuesta automáticamente y **no** rehidratar dentro de URLs.
 - [ ] Aviso de asesoramiento regulado cuando corresponde.
+- [ ] **Imágenes generadas:** mostrarlas y guardarlas en local, marcadas como «generadas por IA»; no cargar nada remoto; sin análisis de píxeles en la v1.0.
 
 **Entregables.** `gatepilot/pipeline_response.py` + pruebas con respuestas hostiles.
 

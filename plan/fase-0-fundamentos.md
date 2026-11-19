@@ -34,14 +34,16 @@
 **Objetivo.** Dejar fijadas tres decisiones que condicionan todo lo demás: cómo se llama, bajo qué licencia vive y qué marco legal se implementa primero.
 
 **Tareas.**
-- [ ] Confirmar el nombre (hoy: **GatePilot**, provisional) y renombrar el repo si cambia.
-- [ ] Decidir la licencia del código (hoy: ninguna → todos los derechos reservados, repo privado) y revisar que las dependencias previstas sean compatibles (ver `THIRD_PARTY_LICENSES.md` de DATAPILOT).
-- [ ] Confirmar la jurisdicción de partida (propuesta: **Argentina — Ley 25.326** y **UE — RGPD**) y el orden de las demás.
-- [ ] Decidir el idioma de la interfaz (propuesta: español rioplatense primero, inglés después).
+- [x] Confirmar el nombre: **GatePilot** (una búsqueda rápida no encontró ningún producto con ese nombre; no es una búsqueda de marcas registradas).
+- [x] Decidir la licencia del código: **todos los derechos reservados** (sin archivo de licencia); el contrato de uso se redacta antes de distribuir (F5.5). La compatibilidad de las licencias de las dependencias se revisa al incorporarlas (ver `THIRD_PARTY_LICENSES.md` de DATAPILOT).
+- [x] Confirmar la jurisdicción de partida: **Panamá** (Ley 81 de 2019); otros mercados, fuera por ahora.
+- [x] Decidir el idioma: interfaz y prompts en **español neutro e inglés**.
 
 **Entregables.** Sección «Decisiones tomadas» en `docs/13-riesgos-y-decisiones-abiertas.md` actualizada.
 
 **Hecho cuando.** Las cuatro decisiones están escritas con su fecha y no aparecen más como «abiertas».
+
+**Resultado (2026-11-18): hecho.** Nombre: GatePilot. Licencia: todos los derechos reservados. Jurisdicción de partida: **Panamá** (corrige la suposición inicial de Argentina). Idiomas: interfaz y prompts en español neutro e inglés. Registrado en `docs/13`.
 
 ### F0.3 — Decidir cómo se reutiliza DATAPILOT
 
@@ -50,13 +52,15 @@
 **Objetivo.** Elegir entre copiar módulos de DATAPILOT al repo nuevo o extraer una librería compartida, y fijar la lista de lo que se trae.
 
 **Tareas.**
-- [ ] Revisar `docs/12-reutilizacion-de-datapilot.md` contra el código actual de DATAPILOT (el repo sigue cambiando).
-- [ ] Confirmar la decisión del ADR 0003 (propuesta: copiar ahora, extraer una librería cuando haya dos consumidores estables).
-- [ ] Marcar los módulos que **no** se traen (agente, intérprete, filtro de código).
+- [x] Revisado `docs/12-reutilizacion-de-datapilot.md` contra DATAPILOT en el commit `527fb06` (2026-10-31, v0.3.0): todos los módulos listados existen.
+- [x] ADR 0003 aceptado: copiar ahora y extraer una librería cuando haya dos consumidores estables.
+- [x] Módulos que no se traen: agente, intérprete y filtro de código.
 
 **Entregables.** ADR 0003 con estado «Aceptado» y la tabla de reutilización cerrada.
 
 **Hecho cuando.** Para cada módulo de DATAPILOT hay una decisión escrita: copiar, adaptar, inspirarse o descartar.
+
+**Resultado (2026-11-18): hecho.** ADR 0003 aceptado y tabla de `docs/12` cerrada, con el inventario de módulos y su tamaño.
 
 ### F0.4 — Verificar las condiciones del proveedor (Gemini)
 
@@ -65,15 +69,17 @@
 **Objetivo.** Saber, con la fuente oficial a la vista y con fecha, qué hace Google con los datos que recibe por la API, según el plan (gratuito o de pago) y la región.
 
 **Tareas.**
-- [ ] Leer los *Gemini API Additional Terms of Service* vigentes y la página de precios; guardar la fecha de consulta y el enlace.
-- [ ] Completar la tabla de `docs/07-proveedores-api.md`: uso de los datos para mejorar productos, revisión humana, retención, región, diferencia gratuito/pago.
-- [ ] Decidir si se parte de la API de Gemini (clave de AI Studio) o de Vertex AI (Google Cloud), y qué se recomienda al usuario.
-- [ ] Decidir cómo sabe la app en qué plan está el usuario (la API no lo informa de forma fiable → declaración del usuario en la configuración).
-- [ ] Decidir **cuándo pasar a un plan de pago**: hoy el dueño usa el gratuito (F0.1), así que hasta entonces el perfil es Estricto y las pruebas con la API real usan solo datos sintéticos.
+- [x] Leídos los *Gemini API Additional Terms of Service* (versión efectiva 23-mar-2026), la política de registros, los precios (leídos solo en parte) y la gobernanza de datos de Vertex AI, el 2026-11-18.
+- [x] Tabla de `docs/07-proveedores-api.md` completada: uso de los datos, revisión humana, retención, registros, diferencia gratuito/pago.
+- [x] Se parte de la **API de Gemini** (clave de AI Studio); Vertex AI queda para la Fase 7 (F7.2).
+- [x] La app sabe el plan porque **lo declara el usuario** en la configuración (la API no lo informa de forma fiable).
+- [x] **Plan de pago:** «en el futuro», sin fecha. Hasta entonces: plan gratuito, perfil Estricto y datos sintéticos.
 
 **Entregables.** `docs/07-proveedores-api.md` con la tabla verificada y firmada con fecha; recomendación de plan.
 
 **Hecho cuando.** Cada afirmación sobre datos del proveedor tiene fuente y fecha, y queda claro qué perfil de política se fuerza con el plan gratuito.
+
+**Resultado (2026-11-18): hecho.** Tabla verificada en `docs/07`. Plan gratuito ahora (perfil Estricto: ningún dato personal sale); plan de pago en el futuro. Con un plan de pago hay que configurar la retención mínima de registros y no compartir datasets.
 
 ### F0.5 — Definir las métricas de éxito y el presupuesto de latencia
 
@@ -82,13 +88,15 @@
 **Objetivo.** Convertir «que detecte bien» y «que no moleste» en números que se puedan medir y que decidan si una fase está terminada.
 
 **Tareas.**
-- [ ] Fijar umbrales de recall y precisión por categoría (los de `docs/11-evaluacion.md` son provisionales).
-- [ ] Fijar el presupuesto de latencia en los dos equipos de referencia (Mac Apple Silicon y PC con RTX 3060).
-- [ ] Fijar el criterio para activar la mejora de prompts por defecto (resultado del A/B de F4.7).
+- [x] Umbrales de recall y precisión fijados el 2026-11-18, sin cambios respecto de los provisionales (`docs/11-evaluacion.md`).
+- [x] Presupuesto de latencia fijado: reglas < 0,5 s; análisis completo < 8 s (RTX 3060) y < 15 s (Mac de 16 GB).
+- [x] Criterio para activar la mejora de prompts por defecto: en el A/B ciego, gana en al menos el 60 % de los casos, pierde en no más del 15 % y no aumenta los tokens en más del 25 %.
 
 **Entregables.** Tabla de umbrales definitiva en `docs/11-evaluacion.md`.
 
 **Hecho cuando.** Cada paso de las Fases 2 a 4 que tiene un criterio numérico lo toma de esa tabla.
+
+**Resultado (2026-11-18): hecho.** Tabla fijada en `docs/11`. Tres umbrales (acuerdo del detector de prompts, precisión y recall legales) los propuse yo y están marcados «propuesto»: se confirman al llegar a F4.2 y F5.2.
 
 ### F0.6 — Consultar a un abogado sobre el alcance legal de la app
 
@@ -97,13 +105,15 @@
 **Objetivo.** Saber qué puede afirmar y qué no puede afirmar la aplicación en materia legal, antes de construir el módulo de la Fase 5.
 
 **Tareas.**
-- [ ] Preparar la consulta con las preguntas de `docs/06-legal-y-cumplimiento.md` (sección «Preguntas para el abogado»).
+- [x] Consulta preparada: [`docs/consulta-legal-panama.md`](../docs/consulta-legal-panama.md), con el contexto del proyecto, los términos de Google, las normas identificadas y 15 preguntas.
 - [ ] Consultar con un profesional de protección de datos de la jurisdicción de partida.
 - [ ] Registrar las respuestas y los límites (qué textos de aviso se pueden mostrar, qué no).
 
 **Entregables.** Resumen de la consulta en `docs/06-legal-y-cumplimiento.md` (sin datos confidenciales) y lista de afirmaciones prohibidas para la app.
 
 **Hecho cuando.** Existe una lista escrita de lo que la app puede decir, validada por un profesional.
+
+**Estado (2026-11-18): preparada, esperando a un profesional.** El documento está listo para enviar; la respuesta solo la puede dar un abogado panameño de protección de datos y publicidad. No bloquea las Fases 1 a 4; sí bloquea F5.1 y F5.5.
 
 ### F0.7 — Definir los casos de uso de marketing
 
@@ -112,12 +122,14 @@
 **Objetivo.** Convertir «GatePilot se especializa en marketing» en una lista concreta de tareas, datos y errores típicos que sirva de base para el corpus, las plantillas y las reglas legales.
 
 **Tareas.**
-- [ ] Listar 15–20 pedidos reales de marketing que el dueño hace a una IA (como equipo de marketing de una empresa y como freelancer o community manager), reescritos con datos ficticios.
-- [ ] Clasificarlos por tarea (copy de anuncios, correo, redes, SEO, métricas, briefs, informes…) y por canal (Meta, Google, correo, web, WhatsApp…).
-- [ ] Anotar qué datos manejan (listas de contactos, CRM, métricas, lanzamientos no públicos, datos de clientes) y qué errores de prompt se repiten.
-- [ ] Decidir idiomas y variantes (¿solo español rioplatense?) y mercados (¿solo Argentina?).
+- [x] 20 casos de uso ficticios redactados (`docs/casos-de-uso-marketing.md`) a partir de las tareas que indicó el dueño: **imágenes, textos y logos y colores de marca**.
+- [x] Clasificados por tarea (imágenes, textos, identidad de marca). Canal: el uso es **general, no atado a una plataforma** (decisión del dueño).
+- [x] Datos y errores de prompt anotados en cada caso y en `docs/14`.
+- [x] Idiomas y mercados: decididos en F0.2 (español neutro e inglés; solo Panamá).
 - [ ] Confirmar o corregir el borrador de `docs/14-especializacion-marketing.md` (tareas, datos críticos, errores de prompt, temas legales).
 
 **Entregables.** `docs/14-especializacion-marketing.md` validado y `docs/casos-de-uso-marketing.md` con los casos ficticios.
 
 **Hecho cuando.** Hay al menos 15 casos de uso ficticios etiquetados, y las listas de tareas, datos críticos y temas legales de `docs/14` fueron confirmadas por el dueño.
+
+**Estado (2026-11-18): casos redactados; falta que el dueño los confirme o corrija** (ver el final de `docs/casos-de-uso-marketing.md`).

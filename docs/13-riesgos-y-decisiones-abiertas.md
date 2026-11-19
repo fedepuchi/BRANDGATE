@@ -17,7 +17,7 @@
 | R9 | Equipos sin GPU | Media | Medio | Modo ligero (reglas + NER + modelo chico en CPU) | F3.1 |
 | R10 | El alcance crece antes de que lo básico sea sólido | Alta | Medio | Fases; no-objetivos; backlog en la Fase 7 | F0.1 |
 | R11 | Cuotas de GitHub Actions en repo privado | Media | Bajo | CI en Linux; builds pesados manuales o por etiqueta | F1.1 |
-| R12 | La reforma de la Ley 25.326 cambia las reglas | Media | Medio | Paquetes versionados y fechados | F5.1 |
+| R12 | Las normas de Panamá (Ley 81 de 2019, Ley 45 de 2007) o su reglamentación cambian | Media | Medio | Paquetes versionados y fechados | F5.1 |
 | R13 | El modelo local es manipulado por el propio texto | Media | Alto | Reglas deciden; verificación de citas; pruebas adversariales | F3.4 |
 | R14 | Fuga por logs o historial | Baja | Alto | Redacción de logs; prueba con canarios | F2.6, F6.6 |
 | R15 | Las reglas de publicidad y de datos de contacto varían por país y cambian | Media | Medio | Paquetes versionados; revisión con abogado; mercados acotados | F5.1 |
@@ -28,11 +28,6 @@
 
 | Tema | Propuesta actual | Alternativas | Se decide en |
 |---|---|---|---|
-| Nombre | **GatePilot** (provisional) | PromptGate, Aduana, otros | F0.2 |
-| Licencia | Ninguna (todos los derechos reservados, repo privado) | Propietaria con términos; permisiva | F0.2 |
-| Jurisdicción de partida | Argentina (Ley 25.326) + UE (RGPD) | Solo Argentina | F0.2 |
-| Reutilización de DATAPILOT | Copiar y luego extraer una librería | Librería compartida desde el inicio; *monorepo* | F0.3 ([ADR 0003](adr/0003-reutilizar-datapilot-por-copia.md)) |
-| API de Gemini vs. Vertex AI | API de Gemini con clave de AI Studio; **hoy se usa el plan gratuito**, y se recomienda uno de pago para datos reales | Vertex AI | F0.4 ([ADR 0004](adr/0004-proveedor-gemini-con-adaptador.md)) |
 | Modelo local por defecto | Qwen2.5-7B-Instruct como referencia | Modelos de 3–4 B u otros de 2026 | F3.1 ([ADR 0006](adr/0006-modelo-local-llama-cpp.md)) |
 | NER | A comparar: Presidio+spaCy / clasificación de tokens / LLM | — | F3.2 |
 | Técnica de ofuscación | Marcadores | Valores sintéticos | F2.2 ([ADR 0002](adr/0002-seudonimizacion-con-marcadores.md)) |
@@ -40,8 +35,11 @@
 | Activar la mejora de prompts por defecto | Apagada hasta el resultado del A/B | Encendida si el A/B es claramente favorable | F4.7 |
 | Instrucción de sistema de marketing hacia Gemini | Sí: opcional, estática y visible | No enviarla | F4.6 |
 | Perfil de marca local | «Podría» (no imprescindible en la v1.0) | Imprescindible; descartarlo | F4.6 |
-| Mercados | Argentina | Argentina + otros países | F0.2, F5.1 |
-| Tareas, canales e idiomas de marketing prioritarios | Los de `docs/14` | A definir con casos reales ficticios | F0.7 |
+| Confirmar los 20 casos de uso de marketing | Los de `docs/casos-de-uso-marketing.md` | Ajustarlos | F0.7 |
+| Imágenes **de entrada** (adjuntar logos o fotos de referencia) | Bloqueadas en la v1.0 | Permitir las que no tengan personas ni documentos | F2.5, F7.6 |
+| Imágenes **de salida** (generación) en la v1.0 | Sí: recibir y mostrar imágenes generadas | Dejarlo para después | F1.4, F6.2 |
+| Fecha de paso al plan de pago de Gemini | «En el futuro», sin fecha | Antes de usar datos reales | Cuando el dueño decida |
+| Consulta con un abogado panameño | Documento listo; falta un profesional | — | F0.6 (bloquea F5) |
 
 ## Decisiones tomadas
 
@@ -59,6 +57,15 @@
 | 2026-11-17 | **F0.1:** RF-09 (preguntas de aclaración) y RF-19 (historial local) son imprescindibles | Prioridad del dueño |
 | 2026-11-17 | **F0.1:** diez principios y siete no-objetivos confirmados sin cambios | Validación del dueño |
 | 2026-11-17 | ADR 0001 y ADR 0005 pasan a **Aceptados** | Confirmados en F0.1 |
+| 2026-11-18 | **F0.2:** licencia = todos los derechos reservados | Repo privado y de uso propio; el contrato de uso se redacta antes de distribuir (F5.5) |
+| 2026-11-18 | **F0.2:** mercado y jurisdicción de partida = **Panamá** (corrige la suposición inicial de Argentina) | Decisión del dueño: «siempre Panamá» |
+| 2026-11-18 | **F0.2:** interfaz y prompts en **español neutro e inglés** | Decisión del dueño; se descarta el español rioplatense |
+| 2026-11-18 | **F0.2:** nombre **GatePilot** confirmado | Decisión del dueño |
+| 2026-11-18 | **F0.3:** reutilizar DATAPILOT **por copia** (ADR 0003 aceptado) | Decisión del dueño; inventario verificado en el commit `527fb06` |
+| 2026-11-18 | **F0.4:** plan **gratuito** de Gemini ahora y de pago «en el futuro», sin fecha; API de Gemini (no Vertex) | Decisión del dueño; términos verificados el 2026-11-18 |
+| 2026-11-18 | **F0.5:** umbrales de métricas y latencia fijados; criterio A/B: gana ≥ 60 %, pierde ≤ 15 %, tokens ≤ +25 % | Decisión del dueño |
+| 2026-11-18 | **Propósito esencial:** «que la IA local revise antes de enviar el prompt a la API para que no haya datos personales» | Palabras del dueño |
+| 2026-11-18 | **Tareas más frecuentes:** imágenes, textos y logos y colores de marca; uso **general**, no atado a una plataforma | Palabras del dueño |
 | 2026-11-17 | **Especialización:** GatePilot es **solo para marketing**; no promete otros rubros | Decisión del dueño; ver [docs/14](14-especializacion-marketing.md) |
 | 2026-11-17 | **Usuarios:** equipo de marketing de una empresa y freelancer o community manager; agencias y e-commerce, fuera por ahora | Decisión del dueño |
 | 2026-11-17 | **«Prompt inicial» de marketing = prompt base interno + brief de arranque** | Decisión del dueño; la instrucción de sistema hacia Gemini queda por decidir (F4.6) |

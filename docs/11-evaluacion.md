@@ -1,6 +1,6 @@
 # Evaluación
 
-> **Estado:** borrador · 2026-11-17 · los umbrales son **provisionales** y se fijan en [F0.5](../plan/fase-0-fundamentos.md#f05--definir-las-métricas-de-éxito-y-el-presupuesto-de-latencia)
+> **Estado:** los umbrales quedaron **fijados por el dueño el 2026-11-18** ([F0.5](../plan/fase-0-fundamentos.md#f05--definir-las-métricas-de-éxito-y-el-presupuesto-de-latencia)); las filas marcadas «propuesto» se confirman al llegar a su fase
 
 Lo que no se mide no se puede prometer. Esta es la vara para decidir si una fase está terminada y si una función se activa por defecto.
 
@@ -18,11 +18,11 @@ Lo que no se mide no se puede prometer. Esta es la vara para decidir si una fase
 | Latencia | p50 y p95 por etapa, en Mac y en la RTX 3060 | F3.6, F6.1 |
 | Salida de red | Cantidad de canarios que aparecen en lo enviado (debe ser 0) | F6.6 |
 
-## Umbrales provisionales
+## Umbrales fijados (F0.5)
 
 | Métrica | Umbral |
 |---|---|
-| Recall, categorías de formato fijo con validador (tarjeta, CBU, CUIT, claves) | ≥ 99 % |
+| Recall, categorías de formato fijo con validador (tarjeta, RUC, claves) | ≥ 99 % |
 | Recall, nombres y direcciones | ≥ 90 % |
 | Recall, datos sensibles contextuales | ≥ 85 % |
 | Precisión global | ≥ 90 % |
@@ -31,12 +31,15 @@ Lo que no se mide no se puede prometer. Esta es la vara para decidir si una fase
 | Canarios en lo enviado | 0 |
 | Latencia de reglas (p95, 5 000 caracteres) | < 0,5 s |
 | Latencia del análisis completo (p50) | < 8 s (RTX 3060) · < 15 s (Mac 16 GB) |
+| **Mejora de prompts activada por defecto** (A/B ciego de 50 prompts de marketing, F4.7) | La versión mejorada **gana en ≥ 60 %** de los casos, **pierde en ≤ 15 %** y **no aumenta los tokens en más de 25 %**; si no se cumple, queda como opción apagada |
+| Acuerdo del detector de problemas de prompt con etiquetas humanas (F4.2) | ≥ 80 % *(propuesto, se confirma en F4.2)* |
+| Detector legal de marketing: precisión y recall (F5.2) | ≥ 85 % cada uno *(propuesto, se confirma en F5.2)* |
 
 ## Corpus
 
-- **Sintético, siempre.** Generado con datos ficticios (p. ej. Faker en localización `es_AR` y plantillas propias). **Nunca se suben datos reales al repositorio**; si el dueño quiere probar con datos propios, se hace en local y fuera del repo (`.gitignore`).
+- **Sintético, siempre.** Generado con datos ficticios (generadores propios para los formatos de Panamá —cédula, RUC, cuentas, teléfonos— y plantillas propias). **Nunca se suben datos reales al repositorio**; si el dueño quiere probar con datos propios, se hace en local y fuera del repo (`.gitignore`).
 - **Tipos de texto (de marketing):** briefs de campaña, listas de leads y exportaciones de CRM, copys de anuncios, newsletters, calendarios editoriales, métricas y exportaciones de plataformas, reseñas y respuestas a clientes, informes; y además correos, chats, logs, CSV y código.
-- **Casos difíciles:** separadores raros, números que parecen CUIT pero no lo son, datos en letras, mezcla de español e inglés, homoglifos, base64, texto partido en líneas.
+- **Casos difíciles:** separadores raros, números que parecen cédula o RUC pero no lo son, datos en letras, mezcla de español e inglés, homoglifos, base64, texto partido en líneas.
 - **Negativos puros:** textos sin datos sensibles, para medir falsos positivos.
 - **Adversariales:** textos que intentan engañar a la aduana o a la respuesta (F3.4, F6.2).
 - **Formato:** JSONL con texto, hallazgos esperados (posición y categoría) y metadatos; versionado.

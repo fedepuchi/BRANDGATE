@@ -8,8 +8,8 @@ La taxonomía es un árbol de categorías (`familia.tipo`) que usan los hallazgo
 
 | Familia | Ejemplos | Cómo se detecta | Gravedad típica |
 |---|---|---|---|
-| `identificador` | DNI, CUIT/CUIL, pasaporte, correo, teléfono, dirección postal, nombre completo, fecha de nacimiento | Reglas con validador; NER para nombres y direcciones | media–alta |
-| `financiero` | Tarjeta (Luhn), CVV, CBU/CVU, alias, IBAN, número de cuenta, saldos y sueldos | Reglas con checksum; contexto | alta |
+| `identificador` | Cédula de identidad personal, RUC, pasaporte, correo, teléfono, dirección postal, nombre completo, fecha de nacimiento | Reglas con validador donde existe; contexto; NER para nombres y direcciones | media–alta |
+| `financiero` | Tarjeta (Luhn), CVV, número de cuenta bancaria, IBAN, pagos móviles, saldos y sueldos | Reglas con checksum donde existe; contexto | alta |
 | `credencial` | Claves de API, tokens, contraseñas, claves privadas, cadenas de conexión, URL con usuario y clave | Reglas, patrones conocidos, entropía | crítica |
 | `especial` | Salud, vida sexual, origen étnico o racial, opiniones políticas, convicciones religiosas o filosóficas, afiliación sindical, datos biométricos y genéticos, antecedentes penales | IA local (contexto) | alta–crítica |
 | `tercero` | Datos de empleados, clientes, pacientes, menores | IA local (contexto) | media–alta |
@@ -17,7 +17,7 @@ La taxonomía es un árbol de categorías (`familia.tipo`) que usan los hallazgo
 | `tecnico` | IP internas, nombres de equipos, rutas con el usuario, metadatos de archivos (autor, empresa) | Reglas | baja–media |
 | `inyeccion` | Instrucciones dirigidas al modelo dentro de un texto pegado | Reglas + IA local | media–alta |
 
-> **Datos «sensibles» en la normativa argentina:** la Ley 25.326 define como datos sensibles los que revelan origen racial y étnico, opiniones políticas, convicciones religiosas, filosóficas o morales, afiliación sindical e información referente a la salud o a la vida sexual. El RGPD agrega, entre otros, los datos genéticos y biométricos. Se valida en [F5.1](../plan/fase-5-legal-y-cumplimiento.md#f51--marco-normativo-por-jurisdicción-y-paquetes-de-reglas).
+> **Datos «sensibles» en la normativa de Panamá:** la Ley 81 de 2019 distingue una categoría de datos sensibles: los que se refieren a la esfera íntima de la persona o cuyo uso indebido puede generar discriminación o un riesgo grave (por ejemplo, origen racial o étnico, creencias religiosas, filosóficas o morales, afiliación sindical, opiniones políticas, salud, vida u orientación sexual, datos genéticos y biométricos). **Esta enumeración es de conocimiento general y no está verificada contra el texto oficial.** Se valida en [F5.1](../plan/fase-5-legal-y-cumplimiento.md#f51--marco-normativo-por-jurisdicción-y-paquetes-de-reglas).
 
 ## Datos propios de marketing
 
@@ -30,12 +30,12 @@ La regla más importante: **una tabla con muchos contactos no se envía cruda.**
 | Detector | Validación | Palabras de contexto (español) |
 |---|---|---|
 | Tarjeta | Luhn + prefijos de red + longitud | «tarjeta», «visa», «vencimiento», «cvv» |
-| CBU | 22 dígitos + dígitos verificadores de banco y de cuenta | «cbu», «transferir a», «cuenta» |
-| Alias CBU/CVU | Formato (6 a 20 caracteres con punto o guion) + contexto | «alias» |
-| CUIT/CUIL | 11 dígitos, prefijo válido, dígito verificador (módulo 11) | «cuit», «cuil», «monotributo» |
-| DNI | 7–8 dígitos con o sin puntos; **solo con contexto** (muchos números lo imitan) | «dni», «documento» |
+| Cuenta bancaria | Longitud y formato según el banco; **sin dígito verificador público**, por lo que exige contexto; formatos a confirmar en F2.1 | «cuenta», «transferir a», «ACH», «depositar» |
+| Pagos móviles | Número de teléfono asociado + contexto (p. ej. Yappy; a confirmar) | «yappy», «pago móvil» |
+| Cédula de identidad personal | Formato provincia-tomo-asiento (`8-123-4567`) y variantes (`PE`, `E`, `N` y otras); **sin dígito verificador público**, por lo que se exige contexto; formatos a confirmar en F2.1 | «cédula», «identidad personal», «documento» |
+| RUC | Número de cédula o de persona jurídica + **dígito verificador (DV)** de dos cifras; algoritmo del DV a confirmar | «ruc», «dv», «contribuyente» |
 | Correo | RFC simplificado | «mail», «correo» |
-| Teléfono | Formatos de Argentina (con 0, 15, +54 9) e internacionales | «tel», «cel», «whatsapp» |
+| Teléfono | Formatos de Panamá (+507) e internacionales; formatos exactos a confirmar en F2.1 | «tel», «cel», «whatsapp» |
 | IP / MAC | Formato y rangos | — |
 | Claves de API | Prefijos conocidos (p. ej. `AIza…` de Google, `AKIA…` de AWS, `ghp_…` de GitHub, `xox…` de Slack), JWT, PEM | «api key», «token», «secret» |
 | Contraseña en texto | Patrones «clave/contraseña/password: valor» | «contraseña», «clave», «password» |
@@ -43,7 +43,7 @@ La regla más importante: **una tabla con muchos contactos no se envía cruda.**
 
 Los prefijos concretos de claves se mantienen en un archivo de datos, no en el código, y se revisan en cada release.
 
-**Falsos positivos conocidos:** números de pedido que parecen CUIT, códigos de producto, fechas, hashes de commits. Se reducen con validadores, contexto y la lista de excepciones del usuario.
+**Falsos positivos conocidos:** números de pedido que parecen cédula o RUC, códigos de producto, fechas, hashes de commits. Se reducen con validadores, contexto y la lista de excepciones del usuario.
 
 ## Técnica de ofuscación
 
@@ -60,7 +60,7 @@ Los prefijos concretos de claves se mantienen en un archivo de datos, no en el c
 
 - Guarda la correspondencia `marcador ↔ valor` **por conversación**, en memoria. Persistirla es opcional y va cifrada con una clave del llavero del sistema.
 - El mismo valor recibe siempre el mismo marcador dentro de una conversación, así el modelo puede razonar sobre «la misma persona».
-- Marcadores con tipo y número (`[CBU_2]`) para que la respuesta sea legible y verificable.
+- Marcadores con tipo y número (`[CUENTA_2]`) para que la respuesta sea legible y verificable.
 
 ### Rehidratación
 

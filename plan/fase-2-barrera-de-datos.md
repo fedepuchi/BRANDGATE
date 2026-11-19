@@ -2,7 +2,7 @@
 
 **Meta:** que lo más grave deje de salir de la computadora usando solo reglas, validadores y una política, sin depender de ningún modelo.
 **Release:** v0.1 «Barrera» (cierre).
-**Al terminar:** un prompt con una tarjeta, un CUIT, un CBU o una clave de API se ofusca o se bloquea según el perfil; la respuesta de Gemini vuelve con los valores originales restituidos en local; todo queda anotado en un registro de auditoría sin datos crudos.
+**Al terminar:** un prompt con una tarjeta, una cédula, un RUC, un número de cuenta o una clave de API se ofusca o se bloquea según el perfil; la respuesta de Gemini vuelve con los valores originales restituidos en local; todo queda anotado en un registro de auditoría sin datos crudos.
 **Por qué primero las reglas:** son rápidas (milisegundos), explicables, no alucinan y se pueden probar con exactitud. La IA local de la Fase 3 **suma** cobertura; no reemplaza esta capa.
 **Riesgo principal:** confiar en que las reglas «alcanzan». No alcanzan para nombres, direcciones ni contexto; eso es la Fase 3 y hay que decirlo en la interfaz.
 
@@ -16,12 +16,12 @@
 
 **Tareas.**
 - [ ] Interfaz común `Detector` (entrada: texto normalizado; salida: lista de `Finding` con posición, categoría y confianza).
-- [ ] Financieros: tarjetas (Luhn + prefijos), **CBU** (dígitos verificadores), alias de CBU/CVU, IBAN.
-- [ ] Identificadores: **CUIT/CUIL** (módulo 11), **DNI** (formato + contexto), pasaporte, correo, teléfonos (Argentina e internacionales), direcciones IP, MAC.
+- [ ] Financieros: tarjetas (Luhn + prefijos), CVV, **números de cuenta bancaria** (formatos de los bancos de Panamá, por contexto: no tienen dígito verificador público), IBAN de clientes del exterior y pagos móviles locales (p. ej. Yappy; a confirmar).
+- [ ] Identificadores: **cédula de identidad personal** (formato provincia-tomo-asiento y variantes `PE`, `E`, `N`…; sin dígito verificador, por lo que se exige contexto), **RUC con dígito verificador (DV)**, pasaporte, correo, teléfonos de Panamá (+507) e internacionales, direcciones IP, MAC. Los formatos exactos se confirman en este paso.
 - [ ] Secretos: claves de API conocidas (Google `AIza…`, AWS, GitHub, Slack…), JWT, claves privadas PEM, cadenas de conexión, URL con usuario y clave, contraseñas en texto («clave: …»), detección por entropía como última capa.
 - [ ] **Marketing:** credenciales de plataformas (Meta, Google Ads, Mailchimp, HubSpot, SendGrid…), identificadores publicitarios (`gclid`, `fbclid`, IDFA/GAID) y parámetros de seguimiento (UTM) que lleven correos u otros datos personales.
 - [ ] Normalización previa: Unicode NFKC, quitar caracteres invisibles, tolerar separadores (espacios, puntos, guiones) conservando el mapa de posiciones.
-- [ ] Palabras de contexto en español para subir/bajar la confianza («DNI», «cuil», «transferir a»).
+- [ ] Palabras de contexto en español para subir/bajar la confianza («cédula», «ruc», «cuenta», «transferir a»).
 
 **Entregables.** `gatepilot/detectors/` con una prueba por detector y por caso límite.
 
@@ -34,7 +34,7 @@
 **Objetivo.** Sustituir cada dato por un marcador consistente antes de enviar y restituirlo en local al recibir la respuesta (ADR 0002).
 
 **Tareas.**
-- [ ] Marcadores estables por conversación (`[PERSONA_1]`, `[CBU_1]`): el mismo valor siempre recibe el mismo marcador.
+- [ ] Marcadores estables por conversación (`[PERSONA_1]`, `[CUENTA_1]`): el mismo valor siempre recibe el mismo marcador.
 - [ ] Bóveda en memoria por conversación (valor ↔ marcador); persistencia cifrada solo si el usuario la activa.
 - [ ] Rehidratación de la respuesta, incluso en *streaming* (un marcador puede llegar partido en dos fragmentos).
 - [ ] Tolerancia a que el modelo altere el marcador (mayúsculas, plural, traducción) y manejo del marcador desconocido.
@@ -69,8 +69,8 @@
 **Objetivo.** Tener una vara de medir antes de afinar nada: textos etiquetados que permitan calcular precisión y recall por categoría.
 
 **Tareas.**
-- [ ] Generar textos **sintéticos** (nunca datos reales) en español rioplatense y en inglés, **con foco en marketing**: briefs de campaña, listas de leads y exportaciones de CRM, copys de anuncios, newsletters, métricas de campañas, reseñas y respuestas a clientes; y también correos, chats, logs, CSV y código. Parten de los casos de F0.7.
-- [ ] Incluir casos difíciles (separadores raros, números que parecen CUIT pero no lo son, datos en letras, homoglifos, base64) y **negativos puros** (para medir falsos positivos).
+- [ ] Generar textos **sintéticos** (nunca datos reales) en español neutro y en inglés, **con foco en marketing**: briefs de campaña, listas de leads y exportaciones de CRM, copys de anuncios, newsletters, métricas de campañas, reseñas y respuestas a clientes; y también correos, chats, logs, CSV y código. Parten de los casos de F0.7.
+- [ ] Incluir casos difíciles (separadores raros, números que parecen cédula o RUC pero no lo son, datos en letras, homoglifos, base64) y **negativos puros** (para medir falsos positivos).
 - [ ] Formato JSONL con posiciones y categoría; versionado.
 - [ ] Script de métricas (precisión, recall y F1 por categoría; lista de errores).
 - [ ] Datos de prueba con **canarios** únicos para las pruebas de fuga.
@@ -89,7 +89,7 @@
 - [ ] Reutilizar `sources.py` de DATAPILOT para Word, PowerPoint, Excel y CSV; sumar PDF.
 - [ ] Extraer también lo oculto: comentarios, notas del orador, hojas ocultas, metadatos (autor, empresa, ruta) y texto invisible.
 - [ ] Decidir y documentar el alcance de v1: se envía **solo el texto extraído y saneado**, no el archivo original.
-- [ ] Imágenes: bloquear por defecto con un aviso claro (el soporte es de la Fase 7).
+- [ ] Imágenes **de entrada**: bloquear por defecto con un aviso claro (las caras, los documentos y los datos dentro de la imagen no se analizan hasta F7.6). La **salida** (imágenes generadas por el proveedor) sí se admite: ver F6.2.
 - [ ] **Bases de contactos:** detectar CSV, Excel y tablas pegadas con columnas de correo, teléfono o nombre y muchas filas (también acumulando lo enviado en la conversación, por si se manda «de a partes»). Por defecto **no se envía la tabla cruda**: se ofrece enviar solo el esquema, una muestra ficticia o agregados (conteos, segmentos).
 - [ ] Límite de tamaño y de páginas; troceado de textos largos.
 

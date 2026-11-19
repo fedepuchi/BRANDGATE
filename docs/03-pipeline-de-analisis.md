@@ -54,7 +54,7 @@ Precedencia: `bloquear` > `confirmar` > `ofuscar` > `permitir`. Ante un error o 
 |---|---|---|---|
 | Claves y secretos | bloquear | bloquear | bloquear |
 | Tarjeta con CVV | bloquear | bloquear | bloquear |
-| Identificadores y financieros (DNI, CBU, tarjeta) | ofuscar | ofuscar | bloquear |
+| Identificadores y financieros (cédula, RUC, cuenta bancaria, tarjeta) | ofuscar | ofuscar | bloquear |
 | Nombres, direcciones, teléfonos | permitir (aviso) | ofuscar | ofuscar |
 | Categorías especiales (salud, religión, etc.) | confirmar | confirmar | bloquear |
 | Confidencial / secreto de negocio | confirmar | confirmar | bloquear |

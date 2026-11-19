@@ -46,7 +46,7 @@
 | **Interfaz** | Ventana nativa con servidor local; caja de prompt, hallazgos, diff, vista previa, respuesta, configuración | Base de DATAPILOT (`web/`) |
 | **Orquestador del pipeline** | Ejecuta las etapas en orden, en paralelo cuando se puede; aplica *fail-closed* | Nuevo |
 | **Normalización y extracción** | Unicode, caracteres invisibles, texto de adjuntos con mapa de posiciones | `sources.py` de DATAPILOT + nuevo |
-| **Detectores deterministas** | Regex + validadores (Luhn, CUIT, CBU…), secretos, entropía | Nuevo |
+| **Detectores deterministas** | Regex + validadores (Luhn, RUC…), secretos, entropía | Nuevo |
 | **Analizadores con IA local** | NER, clasificación contextual, calidad del prompt, legal, inyección; salida JSON por esquema | Nuevo |
 | **Fusión** | Combina y deduplica hallazgos de distintos orígenes | Nuevo |
 | **Motor de políticas** | Hallazgos → acción, según perfil, plan del proveedor y paquete de jurisdicción | Nuevo |
@@ -80,12 +80,12 @@
   "findings": [
     {
       "id": "f1",
-      "category": "financiero.cbu",        // taxonomía en docs/04
+      "category": "identificador.cedula",   // taxonomía en docs/04
       "span": {"start": 61, "end": 83},    // posiciones en el texto normalizado
       "confidence": 0.99,
       "source": "regla",                   // regla | ner | llm
       "severity": "alta",                  // baja | media | alta | critica
-      "reason": "22 dígitos con dígitos verificadores de CBU válidos"
+      "reason": "formato de cédula panameña con la palabra de contexto «cédula»"
     }
   ],
   "decision": {

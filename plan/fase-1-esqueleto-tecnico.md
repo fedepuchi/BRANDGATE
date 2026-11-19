@@ -68,6 +68,7 @@
 - [ ] Manejo de errores: 429 con *backoff*, tiempos de espera, respuesta bloqueada por seguridad, cuota agotada.
 - [ ] Servidor Gemini falso para las pruebas (como `fake_llm.py` en DATAPILOT), con canarios para comprobar qué recibe.
 - [ ] El modelo no se fija en el código: se lista desde la API y se elige en la configuración.
+- [ ] **Salida de imágenes:** soportar los modelos de generación de imágenes de Gemini (el dueño genera imágenes y logos con frecuencia). Verificar su disponibilidad y su cuota en el plan gratuito, que **no se confirmaron**.
 
 **Entregables.** `gatepilot/providers/` + `tests/fake_gemini.py`.
 

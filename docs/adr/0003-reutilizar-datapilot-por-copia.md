@@ -1,6 +1,6 @@
 # ADR 0003 — Reutilizar DATAPILOT por copia
 
-**Estado:** Propuesto · 2026-11-17
+**Estado:** Aceptado · 2026-11-18 (confirmado por el dueño en F0.3)
 
 ## Contexto
 

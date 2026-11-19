@@ -1,6 +1,6 @@
 # Requisitos
 
-> **Estado:** **priorizado y validado por el dueño el 2026-11-17** ([F0.1](../plan/fase-0-fundamentos.md#f01--validar-visión-alcance-y-principios)); los umbrales numéricos siguen provisionales hasta F0.5
+> **Estado:** **priorizado y validado por el dueño el 2026-11-17** ([F0.1](../plan/fase-0-fundamentos.md#f01--validar-visión-alcance-y-principios)); los umbrales numéricos quedaron fijados el 2026-11-18 (F0.5)
 > Prioridad: **M** = debe (v1.0) · **S** = debería · **C** = podría (Fase 7)
 
 ## Funcionales
@@ -8,7 +8,7 @@
 | ID | Requisito | Prio. | Paso |
 |---|---|---|---|
 | RF-01 | Todo prompt pasa por la aduana antes de salir; no existe un camino de envío que la evite | M | F1.5 |
-| RF-02 | Detectar con reglas validadas: tarjetas, CBU/CVU, CUIT/CUIL, DNI, correo, teléfono, IP, claves de API, tokens, claves privadas, contraseñas | M | F2.1 |
+| RF-02 | Detectar con reglas validadas: tarjetas, cuentas bancarias, cédula, RUC, correo, teléfono, IP, claves de API, tokens, claves privadas, contraseñas | M | F2.1 |
 | RF-03 | Detectar con IA local datos sensibles contextuales (salud, creencias, finanzas personales, menores, secretos de negocio) | M | F3.3 |
 | RF-04 | Detectar nombres y direcciones (NER) | M | F3.2 |
 | RF-05 | Ofuscar con marcadores consistentes y restituir los valores en la respuesta | M | F2.2, F6.2 |
@@ -40,14 +40,18 @@
 | RF-31 | Avisar de riesgos legales propios de marketing (consentimiento, publicidad engañosa, testimonios, menores, rubros regulados) | M | F5.2 |
 | RF-32 | Perfil de marca local (voz, glosario, palabras prohibidas) | C | F4.6 |
 | RF-33 | Instrucción de sistema de marketing hacia el proveedor (opcional y visible); **pendiente de decidir** | C | F4.6 |
+| RF-34 | Recibir y mostrar **imágenes generadas** por el proveedor (marcadas como «generadas por IA»), sin análisis de píxeles; **a confirmar por el dueño** | M | F1.4, F6.2 |
+| RF-35 | Imágenes **de entrada** bloqueadas por defecto en la v1.0 | M | F2.5 |
+| RF-36 | Prompts de imagen e identidad de marca (logo, paleta de colores): detección de problemas y plantillas propias | M | F4.1, F4.6 |
+| RF-37 | Avisos legales sobre marcas y logos, imagen de personas reales y titularidad del contenido generado | M | F5.2 |
 
 ## No funcionales
 
-| ID | Requisito | Objetivo provisional (se fija en F0.5) |
+| ID | Requisito | Objetivo (fijado en F0.5, 2026-11-18) |
 |---|---|---|
 | RNF-01 | **Privacidad:** el análisis es 100 % local; solo sale el texto saneado hacia el proveedor elegido; sin telemetría | Verificado por prueba automática de salida de red (F6.6) |
 | RNF-02 | **Cerrado ante el fallo:** un error interno nunca resulta en un envío sin análisis | 0 caminos de envío sin aduana |
-| RNF-03 | **Recall** en datos de formato fijo con validador (tarjeta, CBU, CUIT, claves) | ≥ 99 % sobre el corpus |
+| RNF-03 | **Recall** en datos de formato fijo con validador (tarjeta, RUC, claves) | ≥ 99 % sobre el corpus |
 | RNF-04 | **Recall** en nombres, direcciones y datos contextuales | ≥ 90 % (nombres/direcciones), ≥ 85 % (contextuales) |
 | RNF-05 | **Precisión** global (poco ruido) | ≥ 90 %; avisos innecesarios en textos limpios ≤ 5 % |
 | RNF-06 | **Latencia de reglas** | p95 < 0,5 s para prompts de hasta 5 000 caracteres |
@@ -55,7 +59,7 @@
 | RNF-08 | **Fidelidad de la reescritura** | 100 % de las reescrituras «trampa» rechazadas; 0 datos nuevos |
 | RNF-09 | **Explicabilidad:** cada hallazgo y cada cambio tiene un motivo legible | 100 % |
 | RNF-10 | **Plataformas:** Windows 10/11 de 64 bits con NVIDIA de 6 GB o más; macOS con Apple Silicon | Como DATAPILOT |
-| RNF-11 | **Idiomas:** español rioplatense y neutro primero; inglés después | Corpus en ambos |
+| RNF-11 | **Idiomas:** interfaz y prompts en español neutro e inglés | Corpus en ambos |
 | RNF-12 | **Pruebas sin GPU ni red** (modelo y proveedor falsos); evaluaciones con modelo real, manuales | CI < 3 minutos |
 | RNF-13 | **Licencias** de dependencias y modelos permisivas | Inventario `THIRD_PARTY_LICENSES.md` |
 | RNF-14 | **Accesibilidad** de la interfaz (teclado, contraste, lector de pantalla) | Revisión en F6.1 |

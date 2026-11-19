@@ -32,8 +32,8 @@
 **Objetivo.** Encontrar nombres de personas, organizaciones y direcciones, que las reglas no pueden validar.
 
 **Tareas.**
-- [ ] Comparar tres caminos con el corpus: Presidio + spaCy en español (con reconocedores propios para Argentina), un modelo de clasificación de tokens (ONNX) y el LLM local.
-- [ ] Reconocedores propios en español: Presidio trae algunos identificadores de España (NIF/NIE) pero no los argentinos, y las palabras de contexto no son independientes del idioma.
+- [ ] Comparar tres caminos con el corpus: Presidio + spaCy en español (con reconocedores propios para Panamá), un modelo de clasificación de tokens (ONNX) y el LLM local.
+- [ ] Reconocedores propios en español: Presidio trae algunos identificadores de España (NIF/NIE) pero no los panameños, y las palabras de contexto no son independientes del idioma.
 - [ ] Fusionar con los hallazgos de F2.1 (prioridad, solapamientos, confianza combinada).
 - [ ] Medir la latencia: el NER debe poder correr en CPU y en decenas de milisegundos para prompts típicos.
 

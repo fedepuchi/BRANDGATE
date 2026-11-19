@@ -8,7 +8,7 @@
 | **Decisión** | La acción que resulta de aplicar la política a los hallazgos: permitir, ofuscar, confirmar o bloquear |
 | **Política** | Reglas que convierten hallazgos en acciones; se elige por **perfil** |
 | **Perfil** | Conjunto de ajustes de la política: Personal, Equilibrado o Estricto |
-| **Paquete** (*pack*) | Archivo versionado con las reglas de una jurisdicción (p. ej. Ley 25.326, RGPD) |
+| **Paquete** (*pack*) | Archivo versionado con las reglas de una jurisdicción (p. ej. la Ley 81 de 2019 de Panamá) |
 | **Seudonimización** | Sustituir datos por marcadores de modo que solo quien tiene la bóveda pueda restituirlos. No es anonimización |
 | **Anonimización** | Hacer imposible identificar a la persona; mucho más exigente y casi nunca alcanzable con solo ocultar campos |
 | **Marcador** | Etiqueta que reemplaza a un dato (`[PERSONA_1]`) |

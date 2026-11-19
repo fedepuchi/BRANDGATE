@@ -16,9 +16,9 @@
 **Objetivo.** Traducir las normas de la jurisdicción de partida a reglas que el motor de políticas pueda aplicar.
 
 **Tareas.**
-- [ ] Argentina: Ley 25.326 y su decreto reglamentario, categorías de datos sensibles, transferencia internacional y normativa de la autoridad de aplicación. Hay proyectos de reforma en trámite (a revisar al empezar el paso): los paquetes llevan versión y fecha.
-- [ ] UE/EEE: RGPD (categorías especiales, transferencias, seudonimización como dato personal).
-- [ ] **Marketing:** datos con fines publicitarios (consentimiento, baja, registros «No llame»), comunicaciones comerciales, publicidad engañosa, testimonios, publicidad comparativa y propiedad intelectual (ver `docs/14`).
+- [ ] **Panamá:** Ley 81 de 2019 y Decreto Ejecutivo 285 de 2021 (autoridad: ANTAI): consentimiento previo, datos sensibles, derechos de las personas y transferencias transfronterizas; Ley 45 de 2007 (publicidad, arts. 58 a 64) y su reglamentación (ACODECO). Las normas pueden cambiar (hay un anteproyecto de reforma sobre comercio electrónico): los paquetes llevan versión y fecha.
+- [ ] Otros mercados (UE, otros países): **fuera de la v1.0**; solo se deja el formato de paquete listo para sumarlos después.
+- [ ] **Marketing:** datos con fines publicitarios (consentimiento, baja, registros de exclusión publicitaria, si existen), comunicaciones comerciales, publicidad engañosa, testimonios, publicidad comparativa y propiedad intelectual (ver `docs/14`).
 - [ ] Definir el formato de un «paquete» (YAML): categorías afectadas, cuándo exige aviso o consentimiento, qué acción sugiere, fuente y fecha.
 - [ ] Mecanismo para elegir y combinar paquetes, y para actualizarlos sin cambiar el código.
 - [ ] Dejar documentado qué **no** cubre cada paquete.
@@ -40,6 +40,7 @@
 - [ ] Propiedad intelectual: obras protegidas pegadas completas o pedidos de reproducción íntegra.
 - [ ] Asesoramiento regulado (legal, médico, financiero) y decisiones automatizadas sobre personas.
 - [ ] Contenido ilícito o usos que el proveedor prohíbe.
+- [ ] **Imágenes y marcas:** logos parecidos a marcas registradas, imitación de marcas o estilos ajenos, imagen y nombre de personas reales o menores, y titularidad del contenido generado con IA.
 - [ ] Reglas + clasificador local, con evaluación sobre un conjunto de prueba propio.
 
 **Entregables.** `gatepilot/analyzers/legal.py` + conjunto de prueba.
@@ -69,8 +70,8 @@
 **Objetivo.** Ayudar al usuario a enviar el mínimo necesario y a entender el riesgo que corre.
 
 **Tareas.**
-- [ ] Sugerir quitar los datos que la tarea no necesita («para resumir el contrato no hace falta el DNI»).
-- [ ] Redactar los avisos (corto + «saber más») con lenguaje claro; nunca dictaminan legalidad.
+- [ ] Sugerir quitar los datos que la tarea no necesita («para resumir el contrato no hace falta la cédula»).
+- [ ] Redactar los avisos (corto + «saber más») con lenguaje claro; nunca dictaminan legalidad. Cada aviso se redacta en español neutro y en inglés.
 - [ ] Aviso en la respuesta cuando toca asesoramiento regulado («esto no reemplaza a un profesional»).
 - [ ] Confirmación explícita cuando hay datos de terceros que van a salir del país.
 

@@ -41,7 +41,7 @@ Son tareas de **clasificación, extracción y reescritura breve**, no de razonam
 | Modelos de 3–8 B publicados durante 2026 | Pueden ser mejores y más chicos | Soporte en llama.cpp y licencia |
 | Modelo de clasificación de tokens (ONNX) para NER | Rapidísimo y en CPU | Solo extrae entidades, no entiende contexto |
 
-**Criterios de elección:** recall en el corpus, tasa de JSON válido, latencia p50/p95 en los dos equipos, memoria, licencia, calidad en español rioplatense, estabilidad ante textos adversariales.
+**Criterios de elección:** recall en el corpus, tasa de JSON válido, latencia p50/p95 en los dos equipos, memoria, licencia, calidad en español neutro e inglés, estabilidad ante textos adversariales.
 
 ## Estrategia de latencia en capas
 

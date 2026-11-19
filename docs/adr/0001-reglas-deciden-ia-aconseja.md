@@ -13,7 +13,7 @@ El modelo local **solo propone hallazgos**. La decisión (permitir, ofuscar, con
 1. El análisis con IA puede **agregar** hallazgos o **subir** la gravedad; nunca bajarla ni anular un `bloquear` de las reglas.
 2. Los hallazgos de la IA se verifican: el fragmento citado debe existir literalmente en el texto.
 3. Toda salida de la IA se fuerza a un esquema JSON; lo que no cumple se descarta.
-4. Las categorías con formato verificable (tarjetas, CBU, CUIT, credenciales) las cubren reglas con validadores; la IA es una capa adicional, no la única.
+4. Las categorías con formato verificable (tarjetas, RUC, credenciales) las cubren reglas con validadores; la IA es una capa adicional, no la única.
 
 ## Consecuencias
 

@@ -4,7 +4,7 @@
 
 ## Contexto
 
-DATAPILOT ya integra llama.cpp mediante `llama-cpp-python` con un servidor propio (`llm_server.py`), con Metal en Mac y CUDA en Windows, y usa Qwen2.5-7B-Instruct. Las tareas de GatePilot (clasificar, extraer, reescribir en JSON) son más acotadas que las de DATAPILOT, por lo que un modelo más chico podría bastar. Hay modelos más nuevos que Qwen2.5 y no se sabe cuál rinde mejor en español rioplatense.
+DATAPILOT ya integra llama.cpp mediante `llama-cpp-python` con un servidor propio (`llm_server.py`), con Metal en Mac y CUDA en Windows, y usa Qwen2.5-7B-Instruct. Las tareas de GatePilot (clasificar, extraer, reescribir en JSON) son más acotadas que las de DATAPILOT, por lo que un modelo más chico podría bastar. Hay modelos más nuevos que Qwen2.5 y no se sabe cuál rinde mejor en español neutro y en inglés.
 
 ## Decisión
 

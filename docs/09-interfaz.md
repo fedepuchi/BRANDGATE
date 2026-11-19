@@ -10,7 +10,7 @@
 4. **Claridad:** sin jerga. Cada aviso dice *qué* se encontró, *por qué* importa y *qué se hizo*.
 5. **Accesible:** teclado completo, contraste, lector de pantalla.
 
-La interfaz usa la misma base que DATAPILOT: servidor local (solo `127.0.0.1`, token por sesión, validación de `Host` y `Origin`, CSP estricta) y ventana nativa con `pywebview`; con `--browser` abre en el navegador. Los textos de la app van en español rioplatense («Revisá», «Confirmá»).
+La interfaz usa la misma base que DATAPILOT: servidor local (solo `127.0.0.1`, token por sesión, validación de `Host` y `Origin`, CSP estricta) y ventana nativa con `pywebview`; con `--browser` abre en el navegador. Los textos de la app van en español neutro (tuteo) y en inglés («Revisa», «Confirma»).
 
 ## Pantalla principal
 
@@ -20,7 +20,7 @@ La interfaz usa la misma base que DATAPILOT: servidor local (solo `127.0.0.1`, t
 +-----------------------------------------------+--------------------------------+
 |  Conversacion                                 |  Aduana                        |
 |                                               |                                |
-|  Vos:  Escribi un mail de reactivacion para   |  [ROJO] Base de contactos      |
+|  Yo:   Escribe un mail de reactivacion para   |  [ROJO] Base de contactos      |
 |        la lista adjunta (clientes.csv)        |   - clientes.csv: 1.248 correos|
 |                                               |   - No se envia la tabla cruda |
 |  +-----------------------------------------+  |   - Opciones: enviar solo el   |
@@ -69,7 +69,7 @@ La interfaz usa la misma base que DATAPILOT: servidor local (solo `127.0.0.1`, t
 
 ## Textos y tono
 
-- Español rioplatense, cortos, en segunda persona; sin amenazas ni tecnicismos («detectamos…» → «Encontré…»).
+- Español neutro (tuteo) e inglés, cortos, en segunda persona; sin amenazas ni tecnicismos («detectamos…» → «Encontré…»).
 - Todo aviso legal sale de la lista aprobada (F5.4 → F5.5); nunca promete cumplimiento.
 - Siempre visible, en un lugar discreto: *«GatePilot reduce riesgos pero no es infalible ni asesoramiento legal.»*
 

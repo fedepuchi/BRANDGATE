@@ -9,6 +9,9 @@ GatePilot **se especializa en marketing**. Se diseña, se nombra y se comunica p
 
 - **Qué cambia:** el *contenido* de la aduana. El prompt base, el brief de arranque, las plantillas, el catálogo de errores de prompt, las categorías de datos críticos y los temas legales son los de marketing.
 - **Qué no cambia:** el núcleo técnico (detección, políticas, bóveda, adaptador de proveedor) ni los principios y no-objetivos de [00-vision.md](00-vision.md). Los datos personales, las credenciales y las categorías especiales siguen protegiéndose igual.
+- **Mercado e idiomas (decididos el 2026-11-18):** Panamá; interfaz y prompts en español neutro e inglés.
+- **Uso general (decidido el 2026-11-18):** GatePilot no se ata a una plataforma ni a una aplicación concreta; los detectores específicos de plataformas son de mejor esfuerzo.
+- **Tareas más frecuentes (2026-11-18):** imágenes, textos, y logos y colores de marca.
 - **Cómo se organiza:** los contenidos de marketing viven en carpetas propias (`prompts/marketing-base.md`, `templates/marketing/`, paquetes legales en `packs/`). **No** se construye un sistema de «especialidades» intercambiables: no hace falta mientras el producto sea solo de marketing.
 
 ## Usuarios
@@ -22,18 +25,22 @@ GatePilot **se especializa en marketing**. Se diseña, se nombra y se comunica p
 
 ## Tareas típicas (se valida en F0.7)
 
+El dueño indicó el 2026-11-18 que lo que más pide a una IA es **hacer imágenes, hacer textos y hacer logos y colores para una marca**, y que el uso es **general, no atado a una plataforma**. Los 20 casos de ejemplo están en [casos-de-uso-marketing.md](casos-de-uso-marketing.md).
+
 | Tarea | Ejemplo de pedido | Datos que suele rondar | Riesgo principal |
 |---|---|---|---|
-| Copy de anuncios (Meta, Google, TikTok…) | «Escribí 5 variantes de titular para esta promo» | Producto, precios, promoción | Afirmaciones que no se pueden sostener; falta de canal y límites |
-| Correo y newsletter | «Redactá un mail de reactivación para esta lista» | **Listas de contactos**, segmentos | Datos personales; consentimiento |
-| Redes sociales y calendario editorial | «Armá el calendario de junio» | Marca, lanzamientos | Lanzamientos no públicos |
-| SEO y contenido | «Optimizá este artículo para estas palabras clave» | Palabras clave, URL, analítica | Bajo |
-| Brief de campaña y estrategia | «Armá el brief de la campaña de otoño» | Objetivos, presupuesto, KPI | Confidencialidad |
-| Análisis de métricas e informes | «Resumí los resultados de esta campaña» (CSV) | **Exportaciones de plataformas y CRM**, métricas internas | Datos personales y confidenciales |
-| Segmentación y buyer personas | «Definí 3 segmentos a partir de estos clientes» | Datos de clientes | Inferencias sensibles (salud, situación económica) |
-| Guiones y creatividades | «Escribí el guion de un video de 30 segundos» | Marca | Derechos de autor |
-| Respuestas a clientes y reseñas | «Respondé esta reseña negativa» | Nombres, reclamos | Datos personales de terceros |
-| Landing pages y textos de producto | «Escribí la landing de este servicio» | Producto, precios | Afirmaciones comprobables |
+| **Imágenes** (posts, anuncios, producto) | «Genera una imagen de una taza de café sobre una mesa de madera, para un post» | Descripciones de producto, a veces personas o lanzamientos no públicos | Imagen de personas reales; imitar otra marca; ofertas sin vigencia en la imagen |
+| **Identidad de marca** (logo, paleta, tipografías) | «Diseña un logo minimalista con montañas y una taza; propón 5 colores en hexadecimal» | Nombre de la marca; a veces datos de un cliente | Logos parecidos a marcas registradas; titularidad del diseño |
+| Copy de anuncios (Meta, Google, TikTok…) | «Escribe 5 variantes de titular para esta promo» | Producto, precios, promoción | Afirmaciones que no se pueden sostener; falta de canal y límites |
+| Correo y newsletter | «Redacta un mail de reactivación para esta lista» | **Listas de contactos**, segmentos | Datos personales; consentimiento |
+| Redes sociales y calendario editorial | «Arma el calendario de junio» | Marca, lanzamientos | Lanzamientos no públicos |
+| SEO y contenido | «Optimiza este artículo para estas palabras clave» | Palabras clave, URL, analítica | Bajo |
+| Brief de campaña y estrategia | «Arma el brief de la campaña de otoño» | Objetivos, presupuesto, KPI | Confidencialidad |
+| Análisis de métricas e informes | «Resume los resultados de esta campaña» (CSV) | **Exportaciones de plataformas y CRM**, métricas internas | Datos personales y confidenciales |
+| Segmentación y buyer personas | «Define 3 segmentos a partir de estos clientes» | Datos de clientes | Inferencias sensibles (salud, situación económica) |
+| Guiones y creatividades | «Escribe el guion de un video de 30 segundos» | Marca | Derechos de autor |
+| Respuestas a clientes y reseñas | «Responde esta reseña negativa» | Nombres, reclamos | Datos personales de terceros |
+| Landing pages y textos de producto | «Escribe la landing de este servicio» | Producto, precios | Afirmaciones comprobables |
 
 ## «Prompt inicial» de marketing
 
@@ -49,16 +56,18 @@ Una plantilla guiada que el usuario ve al empezar. **Es opcional**: se puede sal
 
 | Campo | Pregunta | Ejemplo |
 |---|---|---|
-| Objetivo | ¿Qué querés lograr y cómo se mide? | «Reactivar clientes inactivos; meta: 5 % de respuesta» |
-| Audiencia | ¿A quién le hablás? | «Clientes que no compran hace 6 meses» (sin listas ni datos personales) |
+| Objetivo | ¿Qué se quiere lograr y cómo se mide? | «Reactivar clientes inactivos; meta: 5 % de respuesta» |
+| Audiencia | ¿A quién se dirige el mensaje? | «Clientes que no compran hace 6 meses» (sin listas ni datos personales) |
 | Producto o servicio | ¿Qué se ofrece y qué lo diferencia? | «Plan anual con 20 % de descuento» |
 | Canal y formato | ¿Dónde se publica y con qué límites? | «Correo, asunto de hasta 50 caracteres» |
 | Tono y voz | ¿Cómo suena la marca? | «Cercano, sin tecnicismos» |
-| Llamado a la acción | ¿Qué querés que hagan? | «Reservar una demo» |
+| Llamado a la acción | ¿Qué se quiere que hagan? | «Reservar una demo» |
 | Restricciones | ¿Qué no se puede decir o usar? | «Sin palabras de urgencia falsa; sin comparar con competidores» |
-| Idioma y variante | ¿Qué español o qué idioma? | «Rioplatense» |
+| Idioma y variante | ¿En qué idioma se escribe? | «Español neutro» o «inglés» |
 
 El brief **nunca pide datos personales**; si el usuario pega una lista de contactos, la aduana lo detecta como cualquier otro texto.
+
+**Brief de imagen y de identidad de marca.** Para las tareas más frecuentes del dueño, el brief tiene campos propios: sujeto, estilo, composición, relación de aspecto, **texto exacto** que debe aparecer dentro de la imagen, **colores en hexadecimal**, uso previsto y restricciones (sin personas reales, sin marcas de terceros). Para un logo: nombre de la marca, concepto, sector, estilo y colores.
 
 ### 3. Instrucción de sistema hacia Gemini (**pendiente de decidir**)
 
@@ -84,6 +93,8 @@ Se suman a la [taxonomía general](04-datos-sensibles.md#taxonomía) como famili
 | `marketing.segmento_sensible` | Segmentos que infieren salud, situación económica, orientación u otras categorías especiales | IA local | Confirmar o bloquear |
 | `marketing.menores` | Campañas o datos de público menor de edad | IA local | Confirmar |
 | `marketing.testimonio` | Reseñas y testimonios con nombre | NER | Ofuscar |
+| `marketing.persona_real_en_imagen` | Pedidos de imágenes con el nombre o los rasgos de una persona real, o fotos de personas | IA local | Confirmar (Estricto: bloquear) |
+| `marketing.marca_ajena` | Pedidos de copiar o imitar logos, estilos o campañas de otra marca | IA local | Aviso (confirmar si pide imitar un logo) |
 
 Con el **plan gratuito** de Gemini el perfil efectivo es Estricto: se bloquean además los datos personales y confidenciales ([docs/07](07-proveedores-api.md)).
 
@@ -93,18 +104,22 @@ Alimentan el catálogo de [docs/05](05-calidad-de-prompts.md).
 
 | Problema | Señal | Acción |
 |---|---|---|
-| Sin objetivo ni KPI | «Escribí un post» | Preguntar qué se busca lograr |
+| Sin objetivo ni KPI | «Escribe un post» | Preguntar qué se busca lograr |
 | Sin audiencia | «Para nuestros clientes» | Preguntar a quién (buyer persona) |
 | Sin canal ni formato | «Un texto para el anuncio» sin plataforma ni límite | Sugerir canal y límite de caracteres |
 | Tono o voz sin definir | Sin indicación de estilo | Preguntar |
 | Sin propuesta de valor ni diferenciales | «Vendé este producto» sin datos | Preguntar |
 | Sin llamado a la acción | Pedido de copy sin acción deseada | Sugerir |
 | Restricciones omitidas | Sin palabras prohibidas ni promesas vedadas | Preguntar |
-| **Pide inventar** cifras, testimonios, estadísticas o precios | «Agregá un testimonio de un cliente» | **Avisar** del riesgo legal y de reputación |
+| **Pide inventar** cifras, testimonios, estadísticas o precios | «Agrega un testimonio de un cliente» | **Avisar** del riesgo legal y de reputación |
 | Pide copiar o imitar a la competencia | «Hacelo igual que la marca X» | Avisar (propiedad intelectual y competencia) |
 | Variante de idioma sin definir | Mezcla de registros o idiomas | Preguntar |
 | Muchas variantes sin criterio | «Dame 20 titulares» | Sugerir un criterio de comparación (prueba A/B) |
 | Datos de una lista pegados en el prompt | Correos o teléfonos en el texto | La aduana lo trata como dato personal |
+| **Imagen sin sujeto, estilo o formato** | «Hazme una imagen para el post» | Preguntar sujeto, estilo y relación de aspecto |
+| **Texto dentro de la imagen sin darlo exacto** | «Que diga algo sobre la oferta» | Pedir el texto literal (los modelos de imagen fallan con textos largos) |
+| **Colores sin códigos** | «Con los colores de la marca» | Pedir los códigos hexadecimales |
+| **Logo sin concepto ni sector** | «Hazme un logo» | Preguntar nombre, concepto, sector y estilo |
 
 ## Temas legales propios del marketing
 
@@ -112,17 +127,21 @@ Alimentan el catálogo de [docs/05](05-calidad-de-prompts.md).
 
 | Tema | Qué se busca | Acción por defecto | Normas de referencia (a validar) |
 |---|---|---|---|
-| Uso de datos de contacto con fines publicitarios | Listas de clientes, bases de leads | Confirmar o bloquear | Ley 25.326 (bancos de datos con fines de publicidad); RGPD (base legal, consentimiento, oposición) |
-| Comunicaciones comerciales no solicitadas | Pedidos de envío masivo | Aviso | Normas sobre mensajes comerciales; registro «No llame» (Ley 26.951) |
-| Publicidad engañosa y afirmaciones comprobables | «El mejor», «100 % garantizado», «sin riesgo», promesas de resultados | Aviso | Lealtad Comercial (Ley 22.802); Defensa del Consumidor (Ley 24.240) |
+| Uso de datos de contacto con fines publicitarios | Listas de clientes, bases de leads | Confirmar o bloquear | Ley 81 de 2019 y Decreto Ejecutivo 285 de 2021 (consentimiento previo, expreso e informado; oposición) |
+| Comunicaciones comerciales no solicitadas | Pedidos de envío masivo | Aviso | Normas sobre mensajes comerciales y posible registro de exclusión publicitaria: **por identificar con el abogado** |
+| Publicidad engañosa y afirmaciones comprobables | «El mejor», «100 % garantizado», «sin riesgo», promesas de resultados | Aviso | Ley 45 de 2007, arts. 58 a 64 (veracidad de la publicidad); ACODECO |
+| Ofertas y promociones | Ofertas sin duración o sin unidades mínimas; anuncios que siguen publicados con el stock agotado; condiciones que no coinciden con la oferta | Aviso | Ley 45 de 2007, art. 64 y Decreto Ejecutivo 46 de 2009, art. 33 (a validar) |
 | Testimonios y reseñas | Inventarlos o editarlos | Aviso | Prácticas comerciales desleales |
-| Publicidad comparativa | Mencionar a competidores | Aviso | Lealtad Comercial |
+| Publicidad comparativa | Mencionar a competidores | Aviso | Ley 45 de 2007 (a validar) |
 | Influencers y divulgación de publicidad | Contenido pago sin aclararlo | Aviso | Normas de publicidad y guías de plataformas |
-| Propiedad intelectual de terceros | Marcas, imágenes, música, textos | Aviso | Ley 11.723; marcas (Ley 22.362) |
+| Propiedad intelectual de terceros | Marcas, imágenes, música, textos | Aviso | Derecho de autor y propiedad industrial de Panamá (normas por identificar) |
+| Marcas y logos | Logos parecidos a marcas registradas; uso de marcas ajenas en el prompt o en la imagen | Aviso (confirmar si pide imitar un logo) | Propiedad industrial de Panamá, registro de marcas (normas por identificar) |
+| Imagen y nombre de personas reales | Imágenes de personas identificables, famosos o menores | Confirmar (Estricto: bloquear) | Ley 81 de 2019 (imagen y datos biométricos) y normas sobre el derecho a la propia imagen (por identificar) |
+| Titularidad del contenido generado | Quién tiene los derechos de un logo o una imagen creados con IA | Aviso informativo | Derecho de autor de Panamá y términos del proveedor (por identificar) |
 | Menores | Publicidad dirigida a menores | Confirmar | Normas de protección de menores |
 | Rubros regulados | Salud y medicamentos, finanzas, alcohol, tabaco, juegos de azar | Aviso reforzado | Normas sectoriales |
-| Perfilamiento y decisiones automatizadas | Segmentación que infiere datos de personas | Aviso | RGPD (art. 22 y categorías especiales) |
-| Cookies y seguimiento | Medición, píxeles | Aviso | Normas de ePrivacy (UE) |
+| Perfilamiento y decisiones automatizadas | Segmentación que infiere datos de personas | Aviso | Ley 81 de 2019 (a validar); el RGPD solo como referencia |
+| Cookies y seguimiento | Medición, píxeles | Aviso | Ley 81 de 2019 (consentimiento para el seguimiento; a validar) |
 | Políticas de las plataformas de anuncios | Meta, Google y otras | Aviso informativo | Políticas de cada plataforma (cambian) |
 
 ## Cómo afecta al plan
@@ -139,11 +158,17 @@ Alimentan el catálogo de [docs/05](05-calidad-de-prompts.md).
 | F4.7 | La evaluación A/B usa prompts de marketing |
 | F5.1 / F5.2 | Reglas y detector legal de marketing |
 | F6.1 | Pantalla de inicio con el brief |
+| F1.4 / F6.2 | El adaptador y la interfaz reciben y muestran **imágenes generadas** |
+| F2.5 | Las imágenes **de entrada** siguen bloqueadas por defecto en la v1.0 |
+| F4.1 / F4.6 | Catálogo y plantillas para prompts de **imagen** e **identidad de marca** |
+| F5.2 | Avisos de marcas, logos, imagen de personas y titularidad del contenido generado |
 
 ## Preguntas abiertas
 
 1. **¿Se envía una instrucción de sistema de marketing a Gemini?** (propuesta: sí, opcional y visible) → F4.6.
 2. **¿Entra el perfil de marca local en la v1.0?** (propuesta: «podría») → F4.6.
 3. **Tareas y canales prioritarios**, con casos reales ficticios → F0.7.
-4. **Idiomas y variantes:** ¿solo español rioplatense, o también neutro e inglés? → F0.7.
-5. **Mercados:** ¿solo Argentina o también otros países? Cambia las reglas legales → F0.2 y F5.1.
+4. **Idiomas y variantes:** *decidido el 2026-11-18:* **español neutro e inglés**; no se asume el español rioplatense.
+5. **Mercados:** *decidido el 2026-11-18:* **solo Panamá**. La UE y otros países quedan fuera por ahora.
+6. **Imágenes de entrada:** ¿se necesita adjuntar imágenes de referencia (logos propios, fotos de producto)? Hoy se bloquean en la v1.0 (riesgo de caras, documentos y datos dentro de la imagen) → F2.5 / F7.6.
+7. **Imágenes de salida:** *propuesta:* la v1.0 recibe y muestra imágenes generadas por Gemini, sin analizar los píxeles → F1.4, F6.2. A confirmar.

@@ -15,7 +15,7 @@
 **Objetivo.** Definir con ejemplos qué se considera un «error de prompt» y qué acción corresponde a cada uno.
 
 **Tareas.**
-- [ ] Completar y validar el catálogo de `docs/05-calidad-de-prompts.md` y de `docs/14` **con foco en marketing**: falta de objetivo o KPI, de audiencia, de canal y formato, de tono o voz de marca, de propuesta de valor, de llamado a la acción y de restricciones; pedidos que invitan a inventar cifras, testimonios o estadísticas; ambigüedad, tareas múltiples, instrucciones contradictorias, idioma o variante sin definir, datos insuficientes.
+- [ ] Completar y validar el catálogo de `docs/05-calidad-de-prompts.md` y de `docs/14` **con foco en marketing**: falta de objetivo o KPI, de audiencia, de canal y formato, de tono o voz de marca, de propuesta de valor, de llamado a la acción y de restricciones; pedidos que invitan a inventar cifras, testimonios o estadísticas; ambigüedad, tareas múltiples, instrucciones contradictorias, idioma o variante sin definir, datos insuficientes; y, para **imágenes y marcas**, falta de sujeto, estilo, composición, formato, texto exacto dentro de la imagen, códigos de color, concepto y sector del logo.
 - [ ] Para cada problema: señal observable, ejemplo malo, ejemplo corregido, acción (avisar, preguntar o reescribir).
 - [ ] Escribir 60 prompts de marketing de ejemplo etiquetados (30 con problemas, 30 buenos; parten de los casos de F0.7) para evaluar el detector.
 
@@ -96,8 +96,9 @@
 **Tareas.**
 - [ ] **Prompt base de marketing** (interno, versionado en `prompts/marketing-base.md`): instrucciones del analizador y del reescritor con criterio de marketing (objetivo, audiencia, canal, tono de marca, propuesta de valor, llamado a la acción, restricciones), qué no inventar y salida estructurada.
 - [ ] **Brief de arranque:** plantilla guiada que el usuario ve al empezar (objetivo, audiencia, producto o servicio, canal y formato, tono, llamado a la acción, restricciones, idioma y variante). Es opcional: se puede saltear y escribir libre. No pide datos personales.
-- [ ] Clasificar el pedido por tipo de tarea de marketing: copy de anuncios, correo y newsletter, redes sociales, SEO, brief de campaña, análisis de métricas e informes, segmentación, guiones, respuestas a clientes o reseñas, landing pages.
+- [ ] Clasificar el pedido por tipo de tarea de marketing (prioridad del dueño: **imágenes, textos e identidad de marca —logo y paleta de colores—**): copy de anuncios, correo y newsletter, redes sociales, SEO, brief de campaña, análisis de métricas e informes, segmentación, guiones, respuestas a clientes o reseñas, landing pages.
 - [ ] Una plantilla por tipo (inspirada en `recipes.py` de DATAPILOT) con los campos que casi siempre faltan.
+- [ ] Plantillas de **imagen** (sujeto, estilo, composición, relación de aspecto, texto exacto dentro de la imagen, colores en hexadecimal, restricciones: sin personas reales ni marcas de terceros) y de **identidad de marca** (nombre, concepto, sector, estilo, paleta, tipografías, tono).
 - [ ] Permitir plantillas propias del usuario.
 - [ ] **Decidir** si además se envía a Gemini una instrucción de sistema de marketing (propuesta: sí, opcional, estática, sin datos del usuario y visible en «Qué se enviará»).
 - [ ] **Decidir** si entra el perfil de marca local (voz, glosario, palabras prohibidas): hoy es «podría».
@@ -117,7 +118,7 @@
 - [ ] Para cada uno, la respuesta de Gemini al original y a la versión mejorada, sin que el evaluador sepa cuál es cuál.
 - [ ] Evaluación con un modelo juez y con revisión humana de una muestra.
 - [ ] Registrar costo en tokens (la mejora no debe encarecer sin beneficio).
-- [ ] Decisión documentada: activar por defecto, dejar como opción o descartar por tipo de problema.
+- [ ] Decisión documentada con el criterio fijado en F0.5: se activa por defecto solo si la versión mejorada **gana en al menos el 60 %** de los casos, **pierde en no más del 15 %** y **no aumenta los tokens en más del 25 %**; si no, queda como opción apagada (por tipo de problema).
 
 **Entregables.** Informe en `docs/evaluaciones/` y decisión en `docs/05`.
 

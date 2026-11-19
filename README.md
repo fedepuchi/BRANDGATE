@@ -21,7 +21,7 @@ Persona ─► Interfaz local ─► ┌──────────── ADU
 |---|---|
 | 🛡️ **Proteger** | Detecta datos personales, financieros, credenciales y secretos de negocio. Los ofusca con marcadores reversibles o bloquea el envío; la respuesta vuelve con los valores restituidos **en tu equipo** |
 | ✨ **Mejorar** | Detecta errores del prompt de marketing (falta de objetivo, audiencia, canal o tono de marca…), pregunta lo esencial y propone una versión mejor con un diff, **sin cambiar lo que quisiste decir** |
-| ⚖️ **Cumplir** | Avisa de temas legalmente delicados según la jurisdicción (Argentina y UE primero) y endurece la política según el plan del proveedor |
+| ⚖️ **Cumplir** | Avisa de temas legalmente delicados según la jurisdicción (Panamá primero) y endurece la política según el plan del proveedor |
 
 ## Relación con DATAPILOT
 
@@ -71,6 +71,8 @@ Misma filosofía, problema distinto. **DATAPILOT** usa una IA local para *hacer 
 | 12 | [Reutilización de DATAPILOT](docs/12-reutilizacion-de-datapilot.md) |
 | 13 | [Riesgos y decisiones abiertas](docs/13-riesgos-y-decisiones-abiertas.md) |
 | 14 | [Especialización en marketing](docs/14-especializacion-marketing.md) |
+| — | [Casos de uso de marketing](docs/casos-de-uso-marketing.md) |
+| — | [Consulta legal para un abogado de Panamá](docs/consulta-legal-panama.md) |
 | — | [Glosario](docs/glosario.md) |
 
 ## Aviso

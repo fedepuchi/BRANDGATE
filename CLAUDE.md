@@ -13,7 +13,7 @@
 
 ## Reglas del proyecto
 
-- **Idioma:** español. En los documentos, español neutro. Los textos de la interfaz de la app, en español rioplatense (voseo: «Revisá», «Confirmá»).
+- **Idioma:** español. En los documentos, español neutro. **El dueño está en Panamá**: no asumir Argentina ni español rioplatense. La interfaz y los prompts de GatePilot van en **español neutro (tuteo) e inglés**.
 - **Las reglas deciden, la IA aconseja** (ADR 0001). Nada en el diseño debe permitir que la salida de un modelo relaje una decisión de las reglas.
 - **Cerrado ante el fallo** (ADR 0005). Nunca agregar un camino de envío que no pase por la aduana.
 - **Nunca datos reales** en el repo, ni en pruebas, ni en ejemplos. Solo datos sintéticos y canarios.
@@ -32,6 +32,12 @@
 - Modelo local caído: **solo reglas + aviso + confirmación explícita en cada envío**.
 - Prioridad M (imprescindible) además de lo ya marcado: preguntas de aclaración (RF-09) e historial local (RF-19).
 - Los 10 principios y los 7 no-objetivos de `docs/00-vision.md` están confirmados.
+- **Mercado: Panamá** (corrige una suposición inicial errónea de Argentina). Normas de referencia, aún sin validar por un abogado: Ley 81 de 2019 (datos personales, autoridad ANTAI) y Ley 45 de 2007 (publicidad, ACODECO). Datos de formato local: cédula de identidad personal, RUC con dígito verificador, cuentas bancarias, teléfonos +507. UE y otros países, fuera por ahora.
+- **Idiomas:** interfaz y prompts en español neutro (tuteo) e inglés.
+- **Licencia:** todos los derechos reservados (sin archivo de licencia).
+- **Propósito esencial (palabras del dueño):** «que la IA local revise antes de enviar el prompt a la API para que no haya datos personales». Con el plan gratuito de Gemini (el que se usa ahora; el de pago, «en el futuro») el perfil es Estricto.
+- **Tareas más frecuentes:** imágenes, textos y logos y colores de marca; uso **general**, no atado a una plataforma. La v1.0 recibe y muestra imágenes generadas (a confirmar); las imágenes de entrada se bloquean.
+- Estado de F0 (2026-11-18): F0.1 a F0.5 cerradas; F0.6 (abogado) preparada, falta un profesional; F0.7 con casos redactados, falta la confirmación del dueño.
 
 ## Especialización en marketing (decidida el 2026-11-17)
 

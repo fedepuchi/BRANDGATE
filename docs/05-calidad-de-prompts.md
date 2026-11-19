@@ -10,17 +10,17 @@ Un problema que, con alta probabilidad, hará que la respuesta sea peor de lo ne
 
 | Problema | Señal observable | Ejemplo | Acción |
 |---|---|---|---|
-| **Sin tarea clara** | No hay verbo de pedido; solo un texto pegado | «Acá va el informe: …» | Preguntar qué hacer con él |
-| **Referencia sin antecedente** | «esto», «lo de antes», «el archivo» sin que exista | «Mejorá lo de antes» | Preguntar a qué se refiere |
+| **Sin tarea clara** | No hay verbo de pedido; solo un texto pegado | «Aquí va el informe: …» | Preguntar qué hacer con él |
+| **Referencia sin antecedente** | «esto», «lo de antes», «el archivo» sin que exista | «Mejora lo de antes» | Preguntar a qué se refiere |
 | **Falta de contexto** | El pedido depende de un dato que no está | «¿Conviene esta oferta?» sin la oferta | Preguntar el dato |
-| **Sin formato de salida** | Pide algo extenso o estructurado sin decir cómo | «Compará estas opciones» | Sugerir (tabla, lista, longitud) |
-| **Tareas múltiples mezcladas** | Varios pedidos en una frase | «Resumilo, traducilo y buscá errores» | Proponer separarlos u ordenarlos |
+| **Sin formato de salida** | Pide algo extenso o estructurado sin decir cómo | «Compara estas opciones» | Sugerir (tabla, lista, longitud) |
+| **Tareas múltiples mezcladas** | Varios pedidos en una frase | «Resúmelo, tradúcelo y busca errores» | Proponer separarlos u ordenarlos |
 | **Instrucciones contradictorias** | Pedidos que se excluyen | «En una línea, con todos los detalles» | Señalar y preguntar la prioridad |
-| **Sin criterio de éxito** | No dice cómo saber si salió bien | «Hacelo mejor» | Sugerir un criterio |
-| **Audiencia o tono sin definir** | Texto para terceros sin decir para quién | «Redactá un mail al cliente» | Preguntar destinatario y tono |
+| **Sin criterio de éxito** | No dice cómo saber si salió bien | «Hazlo mejor» | Sugerir un criterio |
+| **Audiencia o tono sin definir** | Texto para terceros sin decir para quién | «Redacta un mail al cliente» | Preguntar destinatario y tono |
 | **Idioma mezclado o ambiguo** | Mezcla sin indicar el idioma de salida | Pregunta en español, texto en inglés | Preguntar el idioma de salida |
 | **Pide inventar** | Solicita datos que el modelo no puede conocer | «Dame el precio actual de X» | Avisar del riesgo de invención |
-| **Datos insuficientes** | Pide un análisis sobre pocos o ningún dato | «Analizá las ventas» sin datos | Preguntar o avisar |
+| **Datos insuficientes** | Pide un análisis sobre pocos o ningún dato | «Analiza las ventas» sin datos | Preguntar o avisar |
 | **Demasiado largo o repetitivo** | Instrucciones duplicadas | Párrafos que dicen lo mismo | Ofrecer condensar |
 
 El catálogo se completa y se valida con ejemplos en F4.1.
