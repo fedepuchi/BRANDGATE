@@ -61,4 +61,4 @@ Todos se evalúan con el **perfil Estricto**, que es el que rige con el plan gra
 - **Sin responder** (rigen los valores por defecto hasta que el dueño decida otra cosa):
   1. **Imágenes de referencia de entrada** (logos propios, fotos de producto): siguen **bloqueadas** en la v1.0 (CU-07).
   2. **Herramienta de imágenes:** se asume la propia de Gemini; otras herramientas no están cubiertas en la v1.0.
-- **Falta confirmar aparte** que la v1.0 reciba y muestre imágenes generadas (RF-34).
+- **Confirmado aparte (2026-11-18):** la v1.0 recibe y muestra imágenes generadas (RF-34).

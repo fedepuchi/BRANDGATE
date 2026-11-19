@@ -171,4 +171,4 @@ Alimentan el catálogo de [docs/05](05-calidad-de-prompts.md).
 4. **Idiomas y variantes:** *decidido el 2026-11-18:* **español neutro e inglés**; no se asume el español rioplatense.
 5. **Mercados:** *decidido el 2026-11-18:* **solo Panamá**. La UE y otros países quedan fuera por ahora.
 6. **Imágenes de entrada:** ¿se necesita adjuntar imágenes de referencia (logos propios, fotos de producto)? Hoy se bloquean en la v1.0 (riesgo de caras, documentos y datos dentro de la imagen) → F2.5 / F7.6.
-7. **Imágenes de salida:** *propuesta:* la v1.0 recibe y muestra imágenes generadas por Gemini, sin analizar los píxeles → F1.4, F6.2. A confirmar.
+7. **Imágenes de salida:** *decidido el 2026-11-18:* la v1.0 recibe y muestra imágenes generadas por Gemini, sin analizar los píxeles → F1.4, F6.2.

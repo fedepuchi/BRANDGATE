@@ -40,7 +40,7 @@
 | RF-31 | Avisar de riesgos legales propios de marketing (consentimiento, publicidad engañosa, testimonios, menores, rubros regulados) | M | F5.2 |
 | RF-32 | Perfil de marca local (voz, glosario, palabras prohibidas) | C | F4.6 |
 | RF-33 | Instrucción de sistema de marketing hacia el proveedor (opcional y visible); **pendiente de decidir** | C | F4.6 |
-| RF-34 | Recibir y mostrar **imágenes generadas** por el proveedor (marcadas como «generadas por IA»), sin análisis de píxeles; **a confirmar por el dueño** | M | F1.4, F6.2 |
+| RF-34 | Recibir y mostrar **imágenes generadas** por el proveedor (marcadas como «generadas por IA»), sin análisis de píxeles; **confirmado por el dueño el 2026-11-18** | M | F1.4, F6.2 |
 | RF-35 | Imágenes **de entrada** bloqueadas por defecto en la v1.0 | M | F2.5 |
 | RF-36 | Prompts de imagen e identidad de marca (logo, paleta de colores): detección de problemas y plantillas propias | M | F4.1, F4.6 |
 | RF-37 | Avisos legales sobre marcas y logos, imagen de personas reales y titularidad del contenido generado | M | F5.2 |

@@ -132,4 +132,4 @@
 
 **Hecho cuando.** Hay al menos 15 casos de uso ficticios etiquetados, y las listas de tareas, datos críticos y temas legales de `docs/14` fueron confirmadas por el dueño.
 
-**Resultado (2026-11-18): hecho.** El dueño confirmó los 20 casos. Lo que `docs/14` lista y los casos no cubren (segmentación, guiones, SEO) se revisa al construir F4 y F5. Quedaron sin responder dos preguntas (imágenes de entrada y herramienta de imágenes): rigen los valores por defecto (imágenes de entrada bloqueadas; solo Gemini). Falta confirmar aparte que la v1.0 reciba y muestre imágenes generadas (RF-34).
+**Resultado (2026-11-18): hecho.** El dueño confirmó los 20 casos. Lo que `docs/14` lista y los casos no cubren (segmentación, guiones, SEO) se revisa al construir F4 y F5. Quedaron sin responder dos preguntas (imágenes de entrada y herramienta de imágenes): rigen los valores por defecto (imágenes de entrada bloqueadas; solo Gemini). Confirmado aparte el 2026-11-18: la v1.0 recibe y muestra imágenes generadas (RF-34).

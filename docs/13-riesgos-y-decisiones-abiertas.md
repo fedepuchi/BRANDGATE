@@ -23,6 +23,7 @@
 | R15 | Las reglas de publicidad y de datos de contacto varían por país y cambian | Media | Medio | Paquetes versionados; revisión con abogado; mercados acotados | F5.1 |
 | R16 | Un copy generado afirma algo falso o ilegal y la app lo da por bueno | Media | Medio | La aduana avisa de promesas comprobables y de testimonios inventados; no valida el contenido de la respuesta y lo dice | F5.2, F6.2 |
 | R17 | El usuario manda una lista de contactos «de a poco» (por partes) y evita la detección de tabla | Media | Alto | Detección por conteo acumulado en la conversación; perfil Estricto; vista de «lo que se enviará» | F2.5 |
+| R18 | Los modelos de imagen de Gemini no están disponibles (o tienen una cuota mínima) en el plan gratuito | Media | Medio | Verificarlo en F1.4; si no hay acceso, el soporte queda listo y la generación de imágenes espera al plan de pago | F1.4 |
 
 ## Decisiones abiertas
 
@@ -36,7 +37,6 @@
 | Instrucción de sistema de marketing hacia Gemini | Sí: opcional, estática y visible | No enviarla | F4.6 |
 | Perfil de marca local | «Podría» (no imprescindible en la v1.0) | Imprescindible; descartarlo | F4.6 |
 | Imágenes **de entrada** (adjuntar logos o fotos de referencia) | Bloqueadas en la v1.0 | Permitir las que no tengan personas ni documentos | F2.5, F7.6 |
-| Imágenes **de salida** (generación) en la v1.0 | Sí: recibir y mostrar imágenes generadas | Dejarlo para después | F1.4, F6.2 |
 | Fecha de paso al plan de pago de Gemini | «En el futuro», sin fecha | Antes de usar datos reales | Cuando el dueño decida |
 | Consulta con un abogado panameño | Documento listo; falta un profesional | — | F0.6 (bloquea F5) |
 
@@ -65,6 +65,7 @@
 | 2026-11-18 | **F0.5:** umbrales de métricas y latencia fijados; criterio A/B: gana ≥ 60 %, pierde ≤ 15 %, tokens ≤ +25 % | Decisión del dueño |
 | 2026-11-18 | **Propósito esencial:** «que la IA local revise antes de enviar el prompt a la API para que no haya datos personales» | Palabras del dueño |
 | 2026-11-18 | **Tareas más frecuentes:** imágenes, textos y logos y colores de marca; uso **general**, no atado a una plataforma | Palabras del dueño |
+| 2026-11-18 | **Imágenes generadas en la v1.0:** el adaptador y la interfaz reciben y muestran imágenes de Gemini (RF-34) | Decisión del dueño; la disponibilidad en el plan gratuito se verifica en F1.4 |
 | 2026-11-18 | **F0.7:** los 20 casos de uso de marketing confirmados | Decisión del dueño; rigen los valores por defecto para lo que quedó sin responder (imágenes de entrada bloqueadas; solo Gemini) |
 | 2026-11-17 | **Especialización:** GatePilot es **solo para marketing**; no promete otros rubros | Decisión del dueño; ver [docs/14](14-especializacion-marketing.md) |
 | 2026-11-17 | **Usuarios:** equipo de marketing de una empresa y freelancer o community manager; agencias y e-commerce, fuera por ahora | Decisión del dueño |

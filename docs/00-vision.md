@@ -96,6 +96,6 @@ Registradas el 2026-11-17 al cerrar [F0.1](../plan/fase-0-fundamentos.md#f01--va
 | Licencia | **Todos los derechos reservados** | Sin archivo de licencia; el contrato de uso se redacta con un abogado antes de distribuir (F5.5) |
 | Nombre | **GatePilot**, confirmado | Si algún día se distribuye, conviene consultar el registro de marcas de Panamá |
 | Propósito esencial | «Que la IA local revise antes de enviar el prompt a la API para que no haya datos personales» (palabras del dueño, 2026-11-18) | Con el plan gratuito, ningún dato personal sale: los identificadores se bloquean y los nombres se sustituyen por marcadores |
-| Tareas más frecuentes | Hacer **imágenes**, **textos** y **logos y colores de marca** | Plantillas, errores de prompt y casos de uso se centran en esas tareas; la v1.0 recibe y muestra imágenes generadas (a confirmar) |
+| Tareas más frecuentes | Hacer **imágenes**, **textos** y **logos y colores de marca** | Plantillas, errores de prompt y casos de uso se centran en esas tareas; la v1.0 recibe y muestra imágenes generadas (confirmado el 2026-11-18) |
 | Uso general | No atado a una plataforma o aplicación concreta | Los detectores y las integraciones específicos de plataformas son de mejor esfuerzo |
 | Plan de Gemini (precisión) | Gratuito ahora; plan de pago «en el futuro», sin fecha | Perfil Estricto y datos sintéticos hasta entonces |
