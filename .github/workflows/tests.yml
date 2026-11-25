@@ -1,0 +1,20 @@
+name: Pruebas
+
+# Linux por defecto: el repo es privado y las cuotas de Actions son limitadas (macOS cuenta x10, Windows x2).
+on:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -e ".[dev]"
+      - run: ruff check gatepilot tests
+      - run: pytest
