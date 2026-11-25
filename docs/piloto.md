@@ -13,7 +13,7 @@ uv venv --python 3.11 .venv && uv pip install --python .venv/bin/python -e ".[de
 Abre el navegador en `http://127.0.0.1:<puerto>/?t=<token>`. Solo escucha en `127.0.0.1`; el token es de cada sesión. Pruebas y revisión de estilo:
 
 ```bash
-.venv/bin/python -m pytest        # 97 pruebas, sin red ni GPU
+.venv/bin/python -m pytest        # 100 pruebas, sin red ni GPU
 .venv/bin/ruff check gatepilot tests
 ```
 
@@ -36,7 +36,7 @@ Abre el navegador en `http://127.0.0.1:<puerto>/?t=<token>`. Solo escucha en `12
 ## Modos de envío
 
 - **Demostración** (por defecto): un proveedor local que responde con plantillas y dibuja logos e imágenes de ejemplo en SVG. No sale nada de la computadora.
-- **Gemini**: se habilita si hay una clave en la variable de entorno `GEMINI_API_KEY` (o `GATEPILOT_GEMINI_API_KEY`) o en el llavero del sistema (`keyring`, servicio `gatepilot`, usuario `gemini`). La clave **nunca** llega al navegador ni se guarda en archivos. El modelo se lista desde la API (no se fija ninguno); en «Automático» se elige el más nuevo de la familia *flash* y, si Google responde que un modelo ya no está disponible, se prueba el siguiente (hasta 4).
+- **Gemini**: se habilita si hay una clave en la variable de entorno `GEMINI_API_KEY` (o `GATEPILOT_GEMINI_API_KEY`) o en el llavero del sistema (`keyring`, servicio `gatepilot`, usuario `gemini`). La clave **nunca** llega al navegador ni se guarda en archivos. El modelo se lista desde la API (no se fija ninguno); en «Automático» se elige el más nuevo de la familia *flash* y, si Google responde que un modelo ya no está disponible o está saturado (error 5xx), se prueba el siguiente (hasta 4); los demás errores se muestran tal cual.
 
 > Con el **plan gratuito** de Gemini, usa solo datos ficticios (decisión de F0.4).
 

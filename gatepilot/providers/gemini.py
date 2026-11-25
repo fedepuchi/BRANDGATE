@@ -2,7 +2,8 @@
 
 * La clave se envía en una cabecera (``x-goog-api-key``), nunca en la URL, y solo al host del proveedor.
 * Ningún modelo se fija en el código: se lista desde la API y, en modo «Automático», se elige el más nuevo
-  de la familia *flash*. Si Google responde que un modelo ya no está disponible, se prueba el siguiente.
+  de la familia *flash*. Si Google responde que un modelo ya no está disponible o está saturado (5xx),
+  se prueba el siguiente.
 * **Probado con un servidor simulado y, por el dueño, con una clave real** (el primer intento reveló que la
   lista incluye modelos retirados para cuentas nuevas: de ahí el reintento).
 """
@@ -72,8 +73,13 @@ def pick_model(models: list[str], want_image: bool) -> str | None:
     return ranked[0] if ranked else None
 
 
-def _is_gone(exc: ProviderError) -> bool:
-    return exc.status == 404 or "no longer available" in str(exc).lower()
+TRANSIENT = (500, 502, 503, 504)  # el modelo está saturado o caído: suele ser temporal
+
+
+def _try_next(exc: ProviderError) -> bool:
+    """En modo automático se pasa al siguiente modelo si este ya no existe (404) o está saturado (5xx).
+    Los demás errores (cuota, bloqueos, claves) no se esconden."""
+    return exc.status == 404 or exc.status in TRANSIENT or "no longer available" in str(exc).lower()
 
 
 class GeminiProvider:
@@ -158,7 +164,7 @@ class GeminiProvider:
                 return self._call(model, prompt, want_image)
             except ProviderError as exc:
                 last = exc
-                if not _is_gone(exc):
+                if not _try_next(exc):
                     raise
         assert last is not None
         raise last

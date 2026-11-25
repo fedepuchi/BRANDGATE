@@ -101,6 +101,33 @@ def test_auto_mode_skips_a_model_that_is_no_longer_available():
     assert tried[0] == "gemini-3.8-flash" and tried[-1] == "gemini-3.5-flash"
 
 
+def test_auto_mode_moves_on_when_the_newest_model_is_overloaded():
+    tried = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.path.endswith("/models"):
+            return httpx.Response(200, json=LIST)
+        model = request.url.path.split("/models/")[1].split(":")[0]
+        tried.append(model)
+        if model == "gemini-3.8-flash":
+            return httpx.Response(503, json={"error": {"message": "This model is currently experiencing high demand."}})
+        return httpx.Response(200, json={"candidates": [{"content": {"parts": [{"text": "ok"}]}}]})
+
+    out = GeminiProvider(KEY, client=client(handler)).generate("hola")
+    assert tried == ["gemini-3.8-flash", "gemini-3.5-flash"] and out.model == "gemini-3.5-flash"
+
+
+def test_if_every_candidate_is_overloaded_the_last_error_is_raised():
+    def handler(request):
+        if request.url.path.endswith("/models"):
+            return httpx.Response(200, json=LIST)
+        return httpx.Response(503, json={"error": {"message": "high demand"}})
+
+    with pytest.raises(ProviderError) as exc:
+        GeminiProvider(KEY, client=client(handler)).generate("hola")
+    assert exc.value.status == 503
+
+
 def test_a_model_chosen_by_the_user_is_never_replaced():
     tried = []
 

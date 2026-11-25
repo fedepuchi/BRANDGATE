@@ -174,6 +174,8 @@ UI_ERRORS: dict[str, tuple[str, str]] = {
     "confirm": ("Falta tu confirmación explícita para enviar.", "Your explicit confirmation to send is missing."),
     "no_key": ("No hay una clave de Gemini configurada en este equipo.", "No Gemini key is configured on this computer."),
     "provider": ("El proveedor no pudo responder: {detail}", "The provider could not answer: {detail}"),
+    "provider_busy": ("Suele ser temporal: vuelve a intentarlo en unos minutos o elige otro modelo en la barra lateral.",
+                      "This is usually temporary: try again in a few minutes or pick another model in the sidebar."),
 }
 
 

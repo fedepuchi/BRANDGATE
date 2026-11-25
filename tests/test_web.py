@@ -133,6 +133,28 @@ def test_gemini_mode_sends_only_sanitized_text(tmp_path, monkeypatch):
     assert c.get("/api/models", headers=H).json()["models"] == ["m1"]
 
 
+def test_overloaded_provider_gets_a_helpful_message(tmp_path, monkeypatch):
+    from gatepilot.providers import ProviderError
+
+    monkeypatch.setenv("GEMINI_API_KEY", "AIza" + "S" * 35)
+
+    class Busy:
+        name = "gemini"
+
+        def __init__(self, key, model=None):
+            pass
+
+        def generate(self, prompt, *, want_image=False, lang="es"):
+            raise ProviderError("HTTP 503: high demand", status=503)
+
+    app = create_app(token=TOKEN, home=tmp_path, port=PORT, provider_factory=Busy)
+    c = TestClient(app, base_url=f"http://127.0.0.1:{PORT}")
+    r = c.post("/api/send", headers=H, json={"text": "Dame ideas de posts para el café", "confirm": True, "mode": "gemini"})
+    assert r.status_code == 502 and r.json()["code"] == "provider"
+    assert "503" in r.json()["message"] and "temporal" in r.json()["message"]
+    assert "AIza" not in r.text
+
+
 def test_reset_clears_the_conversation_vault(client):
     client.post("/api/send", headers=H, json={"text": "Responde a la cliente Ana Pérez", "confirm": True, "conversation_id": "z"})
     assert client.app.state.gp.vaults["z"].values
