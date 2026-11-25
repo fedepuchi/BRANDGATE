@@ -13,7 +13,7 @@ uv venv --python 3.11 .venv && uv pip install --python .venv/bin/python -e ".[de
 Abre el navegador en `http://127.0.0.1:<puerto>/?t=<token>`. Solo escucha en `127.0.0.1`; el token es de cada sesión. Pruebas y revisión de estilo:
 
 ```bash
-.venv/bin/python -m pytest        # 104 pruebas, sin red ni GPU
+.venv/bin/python -m pytest        # 151 pruebas, sin red ni GPU (la IA local se simula)
 .venv/bin/ruff check gatepilot tests
 ```
 
@@ -31,7 +31,25 @@ Abre el navegador en `http://127.0.0.1:<puerto>/?t=<token>`. Solo escucha en `12
 | **Respuesta** | Los datos se restituyen **en local**; se puede ver con marcadores; imágenes generadas, paleta de colores en muestras y aviso de demostración |
 | **Plan y perfil** | Con el plan gratuito el perfil efectivo es **Estricto** (se fuerza); con un plan de pago rigen Personal, Equilibrado o Estricto |
 | **Auditoría** | Registro local de lo enviado, sin valores crudos: categorías, decisión y huella del texto |
+| **IA local y prompt en inglés** | Con un modelo local, los pedidos de **imagen o logo** se reescriben en inglés (los generadores lo entienden mejor) y la tarjeta de revisión muestra **los dos textos**: tu pedido protegido y el prompt en inglés que se enviará, con lo que tardó la IA local. Se apaga con un interruptor en Ajustes. Ver «IA local» abajo |
 | **Español neutro e inglés**, tema claro y oscuro | Alternables desde la barra superior |
+
+## IA local: prompt en inglés para imágenes
+
+Al arrancar, GatePilot carga **en segundo plano** un modelo local con `llama-cpp-python` (la píldora de la barra lateral pasa de «cargando…» a «lista»; en un Mac M1 Pro tarda unos 12 a 15 s). Busca el modelo, en este orden, en `GATEPILOT_MODEL_PATH`, `~/GatePilot/models` y `~/DataPilot/models` (reutiliza el Qwen2.5-7B-Instruct de DATAPILOT, sin duplicar 4,7 GB). `GATEPILOT_LOCAL_AI=off` lo apaga. Para instalarlo en un Mac con Metal:
+
+```bash
+uv pip install --python .venv/bin/python "llama-cpp-python==0.3.19" \
+  --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/metal
+```
+
+Cómo funciona la reescritura (`gatepilot/rewrite.py`):
+
+1. Solo se aplica a pedidos **de imagen o logo** (un texto que apenas menciona «la imagen del banner» no se reescribe).
+2. La IA local ve **solo el texto ya protegido** (con `[PERSONA_1]`…), nunca los valores crudos.
+3. Lo que devuelve **no se cree** ([ADR 0001](adr/0001-reglas-deciden-ia-aconseja.md)): se verifica que conserve los marcadores, los colores hexadecimales y los textos entre comillas (un eslogan no se traduce), que no invente marcadores, que no contenga **ningún valor crudo** y que, al volver a escanearlo, no deje datos que la política ofuscaría o bloquearía. Si falla algo recuperable se reintenta una vez; si no, se **envía el texto protegido en español** con un aviso.
+4. Antes de enviar, el servidor vuelve a verificar el prompt que trae el navegador: un prompt manipulado con un dato crudo nunca sale.
+5. Medido a mano en un M1 Pro (Metal): **2,6 a 5 s** por reescritura. Esto es una impresión, no una evaluación: no hay corpus ni métrica de calidad (F3.1).
 
 ## Modos de envío
 
@@ -51,7 +69,7 @@ Abre el navegador en `http://127.0.0.1:<puerto>/?t=<token>`. Solo escucha en `12
 | F2.2 Seudonimización | Parcial: marcadores consistentes y restitución, sin restituir dentro de URLs ni imágenes; **sin respuestas en streaming** |
 | F2.3 Políticas | Parcial: tabla por perfil en el código; sin YAML ni listas de excepciones |
 | F2.6 Auditoría | Mínima: registro local sin valores crudos |
-| F3 IA local | **No:** los nombres y el contexto se detectan con reglas simples |
+| F3 IA local | **Solo la reescritura en inglés de pedidos de imagen** (motor local con carga en segundo plano). **No** detecta datos: los nombres y el contexto se siguen detectando con reglas simples; sin medición ni elección formal del modelo (F3.1) |
 | F4 Mejora de prompts | Solo avisos y preguntas; **sin reescritura** |
 | F5 Legal | Solo avisos heurísticos; **sin paquetes de reglas** ni revisión de un abogado |
 | F2.5 Adjuntos, F1.6 Empaquetado, F6.x Producto | No |
@@ -60,12 +78,14 @@ Ningún paso del plan se da por cerrado con el piloto: sus criterios de «hecho�
 
 ## Límites que conviene tener presentes
 
-1. **La detección de nombres es provisional.** Solo se detecta un nombre que sigue una palabra clave («cliente», «gerente», «reseña de»…) y sus repeticiones. Un nombre suelto no se detecta. Por eso la interfaz lo advierte. Esto lo resuelve la IA local de la Fase 3.
+1. **La detección de nombres es provisional.** Solo se detecta un nombre que sigue una palabra clave («cliente», «gerente», «reseña de»…) y sus repeticiones. Un nombre suelto no se detecta. Por eso la interfaz lo advierte. Esto lo resolverá la IA local de la Fase 3 (hoy solo reescribe pedidos de imagen).
 2. **Sin medir:** no hay corpus ni números de recall, precisión o latencia. Las pruebas comprueban que los casos documentados se comportan como se espera.
 3. **Los avisos legales son heurísticos** (palabras como «garantizado» o «descuento») y las normas citadas siguen sin validar por un abogado.
 4. **Una base de contactos pegada «de a partes»** no se acumula entre mensajes (riesgo R17).
 5. **Textos en inglés:** las reglas cubren las expresiones más comunes, no todas.
 6. **El proveedor de demostración no es una IA:** sirve para ver el flujo, no la calidad de las respuestas.
+7. **Un modelo de 7B se equivoca:** puede describir mal un color hexadecimal o añadir detalles que no pediste. Por eso la tarjeta muestra el prompt en inglés antes de enviar; si no te gusta, apaga el interruptor o edita tu pedido. El prompt en inglés todavía no se puede editar a mano.
+8. **Si la IA local aún carga** cuando envías, o no hay modelo, se envía tu pedido protegido en español (y se avisa).
 
 ## Seguridad aplicada (de DATAPILOT)
 

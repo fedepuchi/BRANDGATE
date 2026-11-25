@@ -17,6 +17,7 @@ dependencies = [
 
 [project.optional-dependencies]
 keyring = ["keyring>=25"]
+local-ai = ["llama-cpp-python>=0.3.4"]  # IA local; en Mac con Metal ver docs/piloto.md
 dev = ["pytest>=8", "ruff>=0.5"]
 
 [tool.setuptools.packages.find]

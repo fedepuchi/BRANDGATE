@@ -145,7 +145,7 @@ class DemoProvider:
         name = _brand_name(prompt)
         images: list[ImageOut] = []
         is_logo = bool(_LOGO.search(prompt))
-        is_image = (want_image or bool(_IMAGE.search(prompt))) and not _PALETTE.search(prompt)
+        is_image = want_image or (bool(_IMAGE.search(prompt)) and not _PALETTE.search(prompt))  # want_image lo decide el servidor
 
         if is_logo or is_image:
             if not is_logo and _COFFEE.search(prompt):

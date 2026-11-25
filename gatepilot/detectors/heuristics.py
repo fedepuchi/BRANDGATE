@@ -193,6 +193,19 @@ BRAND_COLORS = re.compile(r"(?i)(colores? de (?:la |mi |nuestra )?marca|brand co
 HEX = re.compile(r"#[0-9A-Fa-f]{6}\b")
 
 
+def is_image_request(text: str) -> bool:
+    """¿El pedido es para generar una imagen o un logo? Un logo siempre; una imagen si hay un verbo de
+    generación o si el pedido empieza nombrando la imagen («Banner de…», «Imagen del…»)."""
+    if LOGO_CUE.search(text):
+        return True
+    cue = IMAGE_CUE.search(text)
+    if not cue:
+        return False
+    if GENERATE_VERB.search(text):
+        return True
+    return len(re.findall(r"\w+", text[: cue.start()])) <= 2
+
+
 def _words(text: str) -> int:
     return len(re.findall(r"\w+", text))
 

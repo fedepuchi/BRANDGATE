@@ -9,7 +9,10 @@
       pilot: 'Piloto', new_chat: 'Nueva conversación', hide_sidebar: 'Ocultar barra lateral', show_sidebar: 'Mostrar barra lateral',
       sec_examples: 'Ejemplos', sec_settings: 'Ajustes', plan: 'Plan de Gemini', plan_free: 'Gratuito', plan_paid: 'De pago', profile: 'Perfil',
       p_personal: 'Personal', p_equilibrado: 'Equilibrado', p_estricto: 'Estricto', forced: 'El plan gratuito fuerza el perfil Estricto.',
-      mode: 'Modo de envío', mode_demo: 'Demostración', model: 'Modelo', model_auto: 'Automático', ai_local_off: 'IA local: no conectada',
+      mode: 'Modo de envío', mode_demo: 'Demostración', model: 'Modelo', model_auto: 'Automático',
+      english_prompt: 'Prompt de imágenes en inglés', on: 'Activado', off: 'Apagado',
+      english_note: 'La IA local reescribe en inglés los pedidos de imagen o logo antes de enviarlos: los generadores los entienden mejor.',
+      ai_ready: 'IA local: lista', ai_loading: 'IA local: cargando…', ai_absent: 'IA local: no encontrada', ai_error: 'IA local: con error', ai_off: 'IA local: apagada',
       audit: 'Auditoría', theme: 'Cambiar tema', brief: 'Brief', send: 'Revisar con la aduana',
       g_images: 'Imágenes', g_texts: 'Textos', g_brand: 'Identidad de marca',
       hero_p: 'Escribe tu pedido de marketing. Antes de que salga, la aduana protege los datos personales, te avisa de riesgos y te deja revisar exactamente lo que se envía. El análisis corre en esta computadora.',
@@ -25,11 +28,15 @@
       g_dato: 'Datos', g_legal: 'Avisos legales', g_calidad: 'Calidad del pedido', questions_title: 'Para mejorar tu pedido', questions_hint: 'Elige una pregunta: se agrega a tu pedido para que lo completes.',
       a_bloquear: 'Bloquea el envío', a_ofuscar: 'Se protege', a_confirmar: 'Requiere confirmación', a_avisar: 'Aviso', a_calidad: 'Sugerencia',
       remove: 'Quitar', removed: '[dato quitado]', use_schema: 'Usar el esquema', conf: 'confianza', rows: 'filas',
-      sent_title: 'Texto que se enviará', sent_label: 'texto', copy: 'Copiar', copied: 'Copiado', protected: 'protegidos', blocked: 'bloqueados',
+      sent_title: 'Texto que se enviará', sent_label: 'texto', sent_title_es: 'Tu pedido protegido', sent_title_en: 'Texto que se enviará · prompt en inglés',
+      en_by: 'preparado por la IA local', en_used: 'prompt en inglés',
+      en_loading: 'La IA local está preparando el prompt en inglés…', en_waiting: 'La IA local todavía está cargando (unos segundos). Luego prepara el prompt en inglés.',
+      en_unavailable: 'La IA local no está lista: se enviará tu pedido protegido tal como está.',
+      en_fail: 'La IA local no logró un prompt en inglés que pase la verificación: se enviará tu pedido protegido tal como está.', copy: 'Copiar', copied: 'Copiado', protected: 'protegidos', blocked: 'bloqueados',
       view_markers: 'Ver con marcadores', view_restored: 'Ver con los datos restituidos', demo_note: 'Respuesta de demostración: no viene de Gemini. Sirve para ver cómo se restituyen los datos.',
       no_image: 'Pediste una imagen, pero el modelo respondió solo con texto. Prueba con otro modelo (los de imagen llevan «image» en el nombre) o revisa si tu plan los incluye. Modelo usado:',
       ai_image: 'Imagen generada por IA', demo_image: 'Ilustración de demostración · no es una imagen de Gemini', unresolved: 'Marcadores que no se pudieron restituir: ', restored_note: 'Los datos protegidos se restituyeron en tu equipo.',
-      disclaimer: 'GatePilot reduce riesgos pero no es infalible ni asesoramiento legal. Los nombres se detectan con reglas simples: todavía no hay IA local.',
+      disclaimer: 'GatePilot reduce riesgos pero no es infalible ni asesoramiento legal. Los datos personales se detectan con reglas simples; la IA local solo reescribe pedidos de imagen.',
       audit_title: 'Auditoría local', audit_hint: 'Qué salió de tu computadora y por qué. No se guardan los datos personales, solo categorías y una huella del texto.',
       audit_empty: 'Todavía no hay envíos registrados.', audit_clear: 'Borrar registro', audit_clear_q: '¿Borrar todo el registro de auditoría?', close: 'Cerrar',
       c_when: 'Fecha', c_mode: 'Modo', c_decision: 'Decisión', c_cats: 'Categorías', c_sent: 'Enviado', yes: 'Sí', no: 'No',
@@ -41,7 +48,10 @@
       pilot: 'Pilot', new_chat: 'New conversation', hide_sidebar: 'Hide sidebar', show_sidebar: 'Show sidebar',
       sec_examples: 'Examples', sec_settings: 'Settings', plan: 'Gemini plan', plan_free: 'Free', plan_paid: 'Paid', profile: 'Profile',
       p_personal: 'Personal', p_equilibrado: 'Balanced', p_estricto: 'Strict', forced: 'The free plan forces the Strict profile.',
-      mode: 'Send mode', mode_demo: 'Demo', model: 'Model', model_auto: 'Automatic', ai_local_off: 'Local AI: not connected',
+      mode: 'Send mode', mode_demo: 'Demo', model: 'Model', model_auto: 'Automatic',
+      english_prompt: 'English image prompts', on: 'On', off: 'Off',
+      english_note: 'The local AI rewrites image and logo requests in English before sending them: generators understand them better.',
+      ai_ready: 'Local AI: ready', ai_loading: 'Local AI: loading…', ai_absent: 'Local AI: not found', ai_error: 'Local AI: error', ai_off: 'Local AI: off',
       audit: 'Audit', theme: 'Change theme', brief: 'Brief', send: 'Review with customs',
       g_images: 'Images', g_texts: 'Texts', g_brand: 'Brand identity',
       hero_p: 'Write your marketing request. Before it leaves, customs protects personal data, warns you about risks and lets you review exactly what is sent. The analysis runs on this computer.',
@@ -57,11 +67,15 @@
       g_dato: 'Data', g_legal: 'Legal notices', g_calidad: 'Request quality', questions_title: 'To improve your request', questions_hint: 'Pick a question: it is added to your request for you to complete.',
       a_bloquear: 'Blocks sending', a_ofuscar: 'Protected', a_confirmar: 'Needs confirmation', a_avisar: 'Notice', a_calidad: 'Suggestion',
       remove: 'Remove', removed: '[removed]', use_schema: 'Use the schema', conf: 'confidence', rows: 'rows',
-      sent_title: 'Text that will be sent', sent_label: 'text', copy: 'Copy', copied: 'Copied', protected: 'protected', blocked: 'blocked',
+      sent_title: 'Text that will be sent', sent_label: 'text', sent_title_es: 'Your protected request', sent_title_en: 'Text that will be sent · English prompt',
+      en_by: 'prepared by the local AI', en_used: 'English prompt',
+      en_loading: 'The local AI is preparing the English prompt…', en_waiting: 'The local AI is still loading (a few seconds). Then it prepares the English prompt.',
+      en_unavailable: 'The local AI is not ready: your protected request will be sent as it is.',
+      en_fail: 'The local AI could not produce an English prompt that passes verification: your protected request will be sent as it is.', copy: 'Copy', copied: 'Copied', protected: 'protected', blocked: 'blocked',
       view_markers: 'View with markers', view_restored: 'View with restored data', demo_note: 'Demo response: it does not come from Gemini. It shows how data is restored.',
       no_image: 'You asked for an image, but the model answered with text only. Try another model (image models have “image” in the name) or check whether your plan includes them. Model used:',
       ai_image: 'AI-generated image', demo_image: 'Demo illustration · not a Gemini image', unresolved: 'Markers that could not be restored: ', restored_note: 'Protected data was restored on your computer.',
-      disclaimer: 'GatePilot reduces risk but is not infallible nor legal advice. Names are detected with simple rules: there is no local AI yet.',
+      disclaimer: 'GatePilot reduces risk but is not infallible nor legal advice. Personal data is detected with simple rules; the local AI only rewrites image requests.',
       audit_title: 'Local audit', audit_hint: 'What left your computer and why. Personal data is not stored, only categories and a fingerprint of the text.',
       audit_empty: 'No sends recorded yet.', audit_clear: 'Clear log', audit_clear_q: 'Clear the whole audit log?', close: 'Close',
       c_when: 'Date', c_mode: 'Mode', c_decision: 'Decision', c_cats: 'Categories', c_sent: 'Sent', yes: 'Yes', no: 'No',
@@ -131,7 +145,7 @@
 
   const S = {
     token: null, lang: 'es', theme: 'dark', cfg: null, examples: [], turns: [], conv: uid(), mode: 'demo', model: '',
-    draft: null, draftText: '', draftId: 0,
+    draft: null, draftText: '', draftId: 0, english: store.get('gp-english') !== 'off',
   };
   const L = () => T[S.lang];
 
@@ -237,7 +251,7 @@
     $$('input[data-brief]').forEach((i) => { const l = i.closest('label'); if (l && l.firstChild) l.firstChild.nodeValue = tr['b_' + i.dataset.brief]; });
     $('#lang-btn').textContent = S.lang.toUpperCase();
     put('#new-chat', ico('plus'), h('span', { class: 'label', text: tr.new_chat }));
-    renderForcedNote(); renderSettings(); renderExamples(); renderHero(); renderThread(); renderLive(); renderNote();
+    renderForcedNote(); renderSettings(); renderAi(); renderExamples(); renderHero(); renderThread(); renderLive(); renderNote();
   }
   function applyTheme() {
     document.documentElement.setAttribute('data-theme', S.theme);
@@ -298,6 +312,28 @@
     for (const b of $$('#seg-mode button')) b.setAttribute('aria-checked', String(b.dataset.v === S.mode));
     if (S.cfg) $('#profile').value = S.cfg.profile;
     $('#model-wrap').hidden = S.mode !== 'gemini';
+    for (const b of $$('#seg-english button')) b.setAttribute('aria-checked', String(b.dataset.v === (S.english ? 'on' : 'off')));
+  }
+  function renderAi() {
+    const ai = (S.cfg && S.cfg.ai_local) || { status: 'off' };
+    const map = { ready: ['ok', 'ai_ready'], loading: ['loading', 'ai_loading'], idle: ['loading', 'ai_loading'], absent: ['warn', 'ai_absent'], error: ['err', 'ai_error'], off: ['warn', 'ai_off'] };
+    const [dot, key] = map[ai.status] || map.off;
+    $('#ai-dot').className = 'dot ' + dot;
+    $('#ai-text').textContent = L()[key] + (ai.status === 'ready' && ai.model ? ` · ${ai.model}` : '');
+    $('#status-pill').title = ai.detail || '';
+  }
+  let aiTimer;
+  function pollAi() {
+    clearTimeout(aiTimer);
+    if (!S.cfg || S.cfg.ai_local.status !== 'loading') return;
+    aiTimer = setTimeout(async () => {
+      const st = await api('/api/state');
+      if (st.ok) {
+        S.cfg = st.data; renderAi();
+        if (S.cfg.ai_local.status !== 'loading') for (const t of S.turns) if (t.english && t.english.phase === 'waiting') fetchEnglish(t);
+      }
+      pollAi();
+    }, 1500);
   }
   function renderForcedNote() {
     const n = $('#forced-note');
@@ -349,8 +385,26 @@
     busy(false);
     if (!r.ok) { turn.err = L().error_generic; turn.phase = 'error'; renderThread(); return; }
     turn.analysis = r.data; turn.analysisText = text;
-    if (turn.phase !== 'sent') turn.phase = 'review';
+    if (turn.phase !== 'sent') { turn.phase = 'review'; maybeEnglish(turn); }
     renderThread();
+  }
+  /* El prompt en inglés lo prepara la IA local; el servidor lo vuelve a verificar al enviar. */
+  async function fetchEnglish(turn) {
+    const text = turn.text;
+    const ai = (S.cfg && S.cfg.ai_local) || { status: 'off' };
+    if (ai.status === 'loading' || ai.status === 'idle') { turn.english = { phase: 'waiting' }; renderThread(); return; }
+    if (ai.status !== 'ready') { turn.english = { phase: 'fail', note: 'unavailable' }; renderThread(); return; }
+    turn.english = { phase: 'loading' }; renderThread();
+    const r = await api('/api/rewrite', { method: 'POST', body: { text, conversation_id: S.conv, lang: S.lang } });
+    if (turn.text !== text || !turn.english || turn.english.phase !== 'loading') return; // el pedido cambió mientras tanto
+    const d = r.data || {};
+    turn.english = r.ok && d.applies && d.ok ? { phase: 'ok', prompt: d.prompt, ms: d.ms } : { phase: 'fail', note: (r.ok && d.note) || 'error' };
+    renderThread();
+  }
+  function maybeEnglish(turn) {
+    turn.english = null;
+    const a = turn.analysis;
+    if (S.english && a && a.image_request && a.decision.action !== 'bloquear') fetchEnglish(turn);
   }
   async function submit(text) {
     const turn = newTurn(text);
@@ -380,11 +434,15 @@
   }
   async function approve(turn) {
     if (!turn.analysis || turn.analysis.decision.action === 'bloquear' || turn.phase !== 'review') return;
+    if (turn.english && turn.english.phase === 'loading') return; // espera unos segundos al prompt en inglés
+    const en = turn.english && turn.english.phase === 'ok' ? turn.english : null;
     turn.phase = 'sending'; turn.err = null; renderThread(); scrollEnd(); busy(true);
-    const r = await api('/api/send', { method: 'POST', body: { text: turn.text, conversation_id: S.conv, lang: S.lang, mode: S.mode, model: S.model || null, confirm: true } });
+    const r = await api('/api/send', { method: 'POST', body: { text: turn.text, conversation_id: S.conv, lang: S.lang, mode: S.mode, model: S.model || null, confirm: true,
+      use_english: !!en, english_prompt: en ? en.prompt : null } });
     busy(false);
     if (r.ok) {
       turn.resp = r.data; turn.phase = 'sent'; turn.open = false; turn.markers = false;
+      if (!r.data.english.used) turn.english = r.data.english.requested ? { phase: 'fail', note: r.data.english.note } : null;
       renderThread(); scrollEnd(); toast(L().sent_ok);
     } else {
       const d = r.data || {};
@@ -450,7 +508,7 @@
             h('div', { class: 'txt' }, demo ? L().approve_demo : L().approve_gemini, h('small', {}, L().approve_hint + ' ', h('kbd', { text: 'Ctrl' }), ' + ', h('kbd', { text: 'Enter' }), ' · ', h('kbd', { text: 'Esc' }))),
             h('div', { class: 'actions' },
               h('button', { class: 'btn', type: 'button', text: L().btn_cancel, disabled: turn.phase === 'sending', onclick: () => cancelTurn(turn) }),
-              h('button', { class: 'btn primary', type: 'button', text: L().btn_send, disabled: turn.phase === 'sending', onclick: () => approve(turn) }))));
+              h('button', { class: 'btn primary', type: 'button', text: L().btn_send, disabled: turn.phase === 'sending' || (turn.english && turn.english.phase === 'loading'), onclick: () => approve(turn) }))));
         }
       }
       const rank = { bloquear: 4, confirmar: 3, ofuscar: 2, avisar: 1, permitir: 0 };
@@ -468,10 +526,20 @@
       }
       const pre = h('pre');
       const counts = tokenized(a.sanitized_text, pre);
-      pad.append(h('div', { class: 'sec-title' }, L().sent_title,
+      const en = turn.english;
+      const copyBtn = (txt) => h('button', { class: 'icon-btn', type: 'button', 'aria-label': L().copy, title: L().copy, onclick: async () => { try { await navigator.clipboard.writeText(txt); toast(L().copied); } catch { toast(L().error_generic); } } }, ico('copy', 'sm'));
+      pad.append(h('div', { class: 'sec-title' }, en && en.phase === 'ok' ? L().sent_title_es : L().sent_title,
         counts.prot || counts.blk ? h('span', { class: 'count', text: `${counts.prot} ${L().protected} · ${counts.blk} ${L().blocked}` }) : null),
-      h('div', { class: 'code' }, h('div', { class: 'code-head' }, h('span', { text: L().sent_label }),
-        h('button', { class: 'icon-btn', type: 'button', 'aria-label': L().copy, title: L().copy, onclick: async () => { try { await navigator.clipboard.writeText(a.sanitized_text); toast(L().copied); } catch { toast(L().error_generic); } } }, ico('copy', 'sm'))), pre));
+      h('div', { class: 'code' }, h('div', { class: 'code-head' }, h('span', { text: L().sent_label }), copyBtn(a.sanitized_text)), pre));
+      if (en && en.phase === 'ok') {
+        pad.append(h('div', { class: 'sec-title' }, L().sent_title_en,
+          h('span', { class: 'count', text: L().en_by + (en.ms ? ` · ${(en.ms / 1000).toFixed(1)} s` : '') })),
+        h('div', { class: 'code' }, h('div', { class: 'code-head' }, h('span', { text: 'english' }), copyBtn(en.prompt)), h('pre', { text: en.prompt })));
+      } else if (en && (en.phase === 'loading' || en.phase === 'waiting')) {
+        pad.append(h('div', { class: 'notice violet' }, h('span', { class: 'spinner' }), h('div', { text: en.phase === 'loading' ? L().en_loading : L().en_waiting })));
+      } else if (en && en.phase === 'fail') {
+        pad.append(h('div', { class: 'notice warn' }, ico('alert', 'sm'), h('div', { text: en.note === 'unavailable' ? L().en_unavailable : L().en_fail })));
+      }
     }
     const step = h('div', { class: 'step' + (turn.open ? ' open' : ''), 'data-state': state }, head, h('div', { class: 'step-body' }, h('div', { class: 'inner' }, pad)));
     return step;
@@ -509,7 +577,7 @@
       tools.append(h('button', { class: 'btn sm ghost', type: 'button', text: turn.markers ? L().view_restored : L().view_markers, onclick: () => { turn.markers = !turn.markers; renderThread(); } }));
       if (!turn.markers) tools.append(h('span', { text: L().restored_note }));
     }
-    tools.append(h('span', { class: 'mono', text: `${r.provider} · ${r.model}` }));
+    tools.append(h('span', { class: 'mono', text: `${r.provider} · ${r.model}` + (r.english && r.english.used ? ` · ${L().en_used}` : '') }));
     box.append(tools);
     return box;
   }
@@ -642,6 +710,11 @@
     $('#audit-clear').addEventListener('click', async () => { if (!window.confirm(L().audit_clear_q)) return; await api('/api/audit', { method: 'DELETE' }); openAudit(); });
     for (const b of $$('#seg-plan button')) b.addEventListener('click', () => onConfig({ plan: b.dataset.v }));
     for (const b of $$('#seg-mode button')) b.addEventListener('click', () => setMode(b.dataset.v));
+    for (const b of $$('#seg-english button')) b.addEventListener('click', () => {
+      S.english = b.dataset.v === 'on'; store.set('gp-english', b.dataset.v); renderSettings();
+      for (const t of S.turns.filter((x) => x.phase === 'review')) maybeEnglish(t);
+      renderThread();
+    });
     $('#profile').addEventListener('change', (e) => onConfig({ profile: e.target.value }));
     $('#model').addEventListener('change', (e) => { S.model = e.target.value; });
     $('#brief-btn').addEventListener('click', () => { const b = $('#brief'); b.hidden = !b.hidden; $('#brief-btn').setAttribute('aria-expanded', String(!b.hidden)); });
@@ -663,7 +736,7 @@
     const [st, ex] = await Promise.all([api('/api/state'), api('/api/examples')]);
     if (!st.ok) { applyLang(); put('#hero', h('p', { text: L().no_token })); return; }
     S.cfg = st.data; S.examples = ex.data || [];
-    applyLang();
+    applyLang(); pollAi();
     $('#input').focus();
   }
   init();

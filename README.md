@@ -2,7 +2,7 @@
 
 **Aduana local entre las personas y las IA en la nube, especializada en marketing.** Un modelo de IA que corre en tu propia computadora revisa, protege y mejora cada prompt **antes** de que llegue a una API como la de Gemini.
 
-> **Estado: piloto visual** (rama `piloto-visual`, 2026-11-25). Hay una aplicación local que se puede abrir y probar con datos ficticios; **no es la v0.1** y la IA local todavía no está. Cómo ejecutarlo, qué hace y sus límites: [docs/piloto.md](docs/piloto.md). La Fase 0 está cerrada salvo F0.6 (abogado).
+> **Estado: piloto visual** (rama `piloto-visual`, 2026-11-25). Hay una aplicación local que se puede abrir y probar con datos ficticios; **no es la v0.1** y la IA local por ahora solo reescribe en inglés los pedidos de imagen (la detección de datos sigue siendo por reglas). Cómo ejecutarlo, qué hace y sus límites: [docs/piloto.md](docs/piloto.md). La Fase 0 está cerrada salvo F0.6 (abogado).
 > Repositorio privado. Nombre confirmado: GatePilot.
 
 ```bash

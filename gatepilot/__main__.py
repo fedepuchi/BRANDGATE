@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import os
 import secrets
 import socket
 import threading
@@ -12,6 +13,7 @@ import webbrowser
 import uvicorn
 
 from . import __version__
+from .engine import LlamaLocalAI, find_model
 from .web.app import create_app
 
 
@@ -31,7 +33,8 @@ def main() -> None:
 
     port = _free_port(args.port)
     token = secrets.token_urlsafe(24)
-    app = create_app(token=token, port=port)
+    ai = None if os.environ.get("GATEPILOT_LOCAL_AI", "").lower() in ("off", "0", "no") else LlamaLocalAI(find_model())
+    app = create_app(token=token, port=port, local_ai=ai)
     url = f"http://127.0.0.1:{port}/?t={token}"
     print(f"GatePilot {__version__}\n  Abre: {url}\n  (solo escucha en 127.0.0.1; el token es de esta sesión)")
     if not args.no_browser:

@@ -53,6 +53,14 @@
               <label class="lbl" for="model" data-i18n="model">Modelo</label>
               <select id="model"><option value="" data-i18n="model_auto">Automático</option></select>
             </div>
+            <div class="setting">
+              <span class="lbl" data-i18n="english_prompt">Prompt de imágenes en inglés</span>
+              <div class="seg" id="seg-english" role="radiogroup">
+                <button type="button" role="radio" data-v="on" data-i18n="on">Activado</button>
+                <button type="button" role="radio" data-v="off" data-i18n="off">Apagado</button>
+              </div>
+              <p class="hint" data-i18n="english_note"></p>
+            </div>
           </div>
         </section>
         <section class="section">
@@ -62,7 +70,7 @@
       </div>
 
       <div class="sidebar-foot">
-        <div class="pill" id="status-pill" role="status"><span class="dot warn"></span><span class="txt" data-i18n="ai_local_off">IA local: no conectada</span></div>
+        <div class="pill" id="status-pill" role="status"><span class="dot loading" id="ai-dot"></span><span class="txt" id="ai-text"></span></div>
         <button class="icon-btn" id="audit-btn" type="button" data-i18n-aria="audit" aria-label="Auditoría"></button>
         <button class="icon-btn txt-btn" id="lang-btn" type="button" aria-label="Idioma / Language">ES</button>
         <button class="icon-btn" id="theme-btn" type="button" data-i18n-aria="theme" aria-label="Cambiar tema"></button>

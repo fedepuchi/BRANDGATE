@@ -13,6 +13,7 @@ A diferencia de DATAPILOT (que le pide escribir código), aquí las tareas son m
 | Detectar inyección de instrucciones | texto → JSON | Robustez frente a ataques |
 | Detectar problemas del prompt | texto → JSON | Criterio, no pedantería |
 | Reescribir y preguntar | texto con marcadores → propuesta | Fidelidad; mismo idioma |
+| **Prompt de imagen en inglés** (ya en el piloto) | pedido protegido de imagen o logo → un prompt en inglés | Conservar marcadores, colores y textos entre comillas; no inventar; verificado por reglas |
 
 Son tareas de **clasificación, extracción y reescritura breve**, no de razonamiento largo. Eso abre la puerta a modelos más pequeños y rápidos que el de DATAPILOT, pero hay que medirlo.
 
