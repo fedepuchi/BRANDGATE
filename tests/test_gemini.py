@@ -128,6 +128,56 @@ def test_if_every_candidate_is_overloaded_the_last_error_is_raised():
     assert exc.value.status == 503
 
 
+IMG_LIST = {"models": [
+    {"name": f"models/{n}", "supportedGenerationMethods": ["generateContent"]}
+    for n in ("gemini-3.8-flash", "gemini-3.8-flash-image", "gemini-3.1-flash-image")
+]}
+
+
+def _image_handler(images_by_model):
+    tried = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.path.endswith("/models"):
+            return httpx.Response(200, json=IMG_LIST)
+        model = request.url.path.split("/models/")[1].split(":")[0]
+        tried.append(model)
+        parts = [{"text": f"texto de {model}"}]
+        if images_by_model.get(model):
+            parts.append({"inlineData": {"mimeType": "image/png", "data": "aGVsbG8="}})
+        return httpx.Response(200, json={"candidates": [{"content": {"parts": parts}}]})
+
+    return handler, tried
+
+
+def test_image_request_tries_the_next_image_model_when_no_image_comes_back():
+    handler, tried = _image_handler({"gemini-3.1-flash-image": True})
+    out = GeminiProvider(KEY, client=client(handler)).generate("una taza", want_image=True)
+    assert tried == ["gemini-3.8-flash-image", "gemini-3.1-flash-image"]
+    assert out.model == "gemini-3.1-flash-image" and out.images
+
+
+def test_if_no_model_returns_an_image_the_text_is_delivered_not_an_error():
+    handler, tried = _image_handler({})
+    out = GeminiProvider(KEY, client=client(handler)).generate("una taza", want_image=True)
+    assert out.images == [] and out.text.startswith("texto de gemini-3.8-flash-image")
+    assert len(tried) == 2  # solo hay dos modelos de imagen
+
+
+def test_a_text_only_model_that_rejects_image_output_is_retried_for_text():
+    seen = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        body = json.loads(request.content)
+        seen.append("generationConfig" in body)
+        if "generationConfig" in body:
+            return httpx.Response(400, json={"error": {"message": "response modalities not supported"}})
+        return httpx.Response(200, json={"candidates": [{"content": {"parts": [{"text": "solo texto"}]}}]})
+
+    out = GeminiProvider(KEY, "gemini-3.8-flash", client=client(handler)).generate("una taza", want_image=True)
+    assert seen == [True, False] and out.text == "solo texto"
+
+
 def test_a_model_chosen_by_the_user_is_never_replaced():
     tried = []
 

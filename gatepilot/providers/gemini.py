@@ -126,6 +126,15 @@ class GeminiProvider:
         return sort_models(out)
 
     def _call(self, model: str, prompt: str, want_image: bool) -> ProviderResult:
+        try:
+            return self._call_once(model, prompt, want_image)
+        except ProviderError as exc:
+            # Un modelo de solo texto rechaza pedir imágenes (400): se reintenta pidiendo solo texto.
+            if want_image and exc.status == 400:
+                return self._call_once(model, prompt, False)
+            raise
+
+    def _call_once(self, model: str, prompt: str, want_image: bool) -> ProviderResult:
         body: dict[str, object] = {"contents": [{"role": "user", "parts": [{"text": prompt}]}]}
         if want_image:
             body["generationConfig"] = {"responseModalities": ["TEXT", "IMAGE"]}
@@ -159,12 +168,20 @@ class GeminiProvider:
                 else "No hay un modelo de texto disponible para esta clave."
             )
         last: ProviderError | None = None
+        text_only: ProviderResult | None = None
         for model in candidates[:MAX_TRIES]:
             try:
-                return self._call(model, prompt, want_image)
+                result = self._call(model, prompt, want_image)
             except ProviderError as exc:
                 last = exc
                 if not _try_next(exc):
                     raise
+                continue
+            if want_image and not result.images:
+                text_only = text_only or result  # pidió una imagen y no vino: se prueba el siguiente modelo de imagen
+                continue
+            return result
+        if text_only is not None:
+            return text_only  # ningún modelo devolvió imagen: se entrega el texto y la interfaz lo avisa
         assert last is not None
         raise last

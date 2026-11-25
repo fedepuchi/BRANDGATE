@@ -27,6 +27,7 @@
       remove: 'Quitar', removed: '[dato quitado]', use_schema: 'Usar el esquema', conf: 'confianza', rows: 'filas',
       sent_title: 'Texto que se enviará', sent_label: 'texto', copy: 'Copiar', copied: 'Copiado', protected: 'protegidos', blocked: 'bloqueados',
       view_markers: 'Ver con marcadores', view_restored: 'Ver con los datos restituidos', demo_note: 'Respuesta de demostración: no viene de Gemini. Sirve para ver cómo se restituyen los datos.',
+      no_image: 'Pediste una imagen, pero el modelo respondió solo con texto. Prueba con otro modelo (los de imagen llevan «image» en el nombre) o revisa si tu plan los incluye. Modelo usado:',
       ai_image: 'Imagen generada por IA', demo_image: 'Ilustración de demostración · no es una imagen de Gemini', unresolved: 'Marcadores que no se pudieron restituir: ', restored_note: 'Los datos protegidos se restituyeron en tu equipo.',
       disclaimer: 'GatePilot reduce riesgos pero no es infalible ni asesoramiento legal. Los nombres se detectan con reglas simples: todavía no hay IA local.',
       audit_title: 'Auditoría local', audit_hint: 'Qué salió de tu computadora y por qué. No se guardan los datos personales, solo categorías y una huella del texto.',
@@ -58,6 +59,7 @@
       remove: 'Remove', removed: '[removed]', use_schema: 'Use the schema', conf: 'confidence', rows: 'rows',
       sent_title: 'Text that will be sent', sent_label: 'text', copy: 'Copy', copied: 'Copied', protected: 'protected', blocked: 'blocked',
       view_markers: 'View with markers', view_restored: 'View with restored data', demo_note: 'Demo response: it does not come from Gemini. It shows how data is restored.',
+      no_image: 'You asked for an image, but the model answered with text only. Try another model (image models have “image” in the name) or check whether your plan includes them. Model used:',
       ai_image: 'AI-generated image', demo_image: 'Demo illustration · not a Gemini image', unresolved: 'Markers that could not be restored: ', restored_note: 'Protected data was restored on your computer.',
       disclaimer: 'GatePilot reduces risk but is not infallible nor legal advice. Names are detected with simple rules: there is no local AI yet.',
       audit_title: 'Local audit', audit_hint: 'What left your computer and why. Personal data is not stored, only categories and a fingerprint of the text.',
@@ -479,6 +481,7 @@
     const r = turn.resp;
     const box = h('div', { class: 'assistant' });
     if (r.demo) box.append(h('div', { class: 'notice violet' }, ico('sparkle', 'sm'), h('div', { text: L().demo_note })));
+    if (r.image_missing) box.append(h('div', { class: 'notice warn' }, ico('alert', 'sm'), h('div', { text: L().no_image + ' ' + r.model })));
     if (r.images.length) {
       const files = h('div', { class: 'files' });
       for (const im of r.images) {

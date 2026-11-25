@@ -133,6 +133,26 @@ def test_gemini_mode_sends_only_sanitized_text(tmp_path, monkeypatch):
     assert c.get("/api/models", headers=H).json()["models"] == ["m1"]
 
 
+def test_response_flags_when_an_image_was_requested_but_not_returned(tmp_path, monkeypatch):
+    monkeypatch.setenv("GEMINI_API_KEY", "AIza" + "S" * 35)
+
+    class TextOnly:
+        name = "gemini"
+
+        def __init__(self, key, model=None):
+            pass
+
+        def generate(self, prompt, *, want_image=False, lang="es"):
+            return ProviderResult(text="No puedo generar imágenes", model="gemini-x", provider="gemini")
+
+    app = create_app(token=TOKEN, home=tmp_path, port=PORT, provider_factory=TextOnly)
+    c = TestClient(app, base_url=f"http://127.0.0.1:{PORT}")
+    r = c.post("/api/send", headers=H, json={"text": "Genera una imagen de una taza de café", "confirm": True, "mode": "gemini"}).json()
+    assert r["image_requested"] is True and r["image_missing"] is True and r["images"] == []
+    ok = c.post("/api/send", headers=H, json={"text": "Dame ideas de posts para el café", "confirm": True, "mode": "gemini"}).json()
+    assert ok["image_requested"] is False and ok["image_missing"] is False
+
+
 def test_overloaded_provider_gets_a_helpful_message(tmp_path, monkeypatch):
     from gatepilot.providers import ProviderError
 
