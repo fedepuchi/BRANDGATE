@@ -13,7 +13,7 @@ uv venv --python 3.11 .venv && uv pip install --python .venv/bin/python -e ".[de
 Abre el navegador en `http://127.0.0.1:<puerto>/?t=<token>`. Solo escucha en `127.0.0.1`; el token es de cada sesión. Pruebas y revisión de estilo:
 
 ```bash
-.venv/bin/python -m pytest        # 86 pruebas, sin red ni GPU
+.venv/bin/python -m pytest        # 104 pruebas, sin red ni GPU
 .venv/bin/ruff check gatepilot tests
 ```
 
@@ -36,7 +36,7 @@ Abre el navegador en `http://127.0.0.1:<puerto>/?t=<token>`. Solo escucha en `12
 ## Modos de envío
 
 - **Demostración** (por defecto): un proveedor local que responde con plantillas y dibuja logos e imágenes de ejemplo en SVG. No sale nada de la computadora.
-- **Gemini**: se habilita si hay una clave en la variable de entorno `GEMINI_API_KEY` (o `GATEPILOT_GEMINI_API_KEY`) o en el llavero del sistema (`keyring`, servicio `gatepilot`, usuario `gemini`). La clave **nunca** llega al navegador ni se guarda en archivos. El modelo se lista desde la API (no se fija ninguno) y se puede dejar en «Automático».
+- **Gemini**: se habilita si hay una clave en la variable de entorno `GEMINI_API_KEY` (o `GATEPILOT_GEMINI_API_KEY`) o en el llavero del sistema (`keyring`, servicio `gatepilot`, usuario `gemini`). La clave **nunca** llega al navegador ni se guarda en archivos. El modelo se lista desde la API (no se fija ninguno); en «Automático» se elige el más nuevo de la familia *flash* y, si Google responde que un modelo ya no está disponible o está saturado (error 5xx), se prueba el siguiente (hasta 4); los demás errores se muestran tal cual. Si se pide una imagen y el modelo responde solo con texto, se prueba el siguiente modelo de imagen y, si ninguno devuelve imagen, se muestra el texto con un aviso.
 
 > Con el **plan gratuito** de Gemini, usa solo datos ficticios (decisión de F0.4).
 
@@ -45,7 +45,7 @@ Abre el navegador en `http://127.0.0.1:<puerto>/?t=<token>`. Solo escucha en `12
 | Paso | Estado en el piloto |
 |---|---|
 | F1.3 Modelos de datos | Parcial: modelos de hallazgo, decisión y análisis; sin JSON Schema versionado |
-| F1.4 Adaptador de Gemini | Parcial: texto e imágenes, cabecera de clave, errores sin filtrar la clave. **Probado solo con un servidor simulado, no con una clave real** |
+| F1.4 Adaptador de Gemini | Parcial: texto e imágenes, cabecera de clave, errores sin filtrar la clave. **Probado con un servidor simulado y, por el dueño, con una clave real:** el primer intento mostró que el modo «Automático» elegía un modelo retirado para cuentas nuevas; ya elige el más nuevo y reintenta con el siguiente. **Según lo que pegó el dueño, ya llegó una respuesta de texto de Gemini; una imagen real generada por Gemini todavía no se confirmó** |
 | F1.5 Pipeline y UI mínima | Hecho (y más): ver arriba |
 | F2.1 Detectores por reglas | Parcial: tarjetas (Luhn), IBAN, cédula y RUC de Panamá, teléfonos +507, cuentas por contexto, correos, IP, claves y tokens, contraseñas, bases de contactos. **Los formatos de Panamá siguen por confirmar** |
 | F2.2 Seudonimización | Parcial: marcadores consistentes y restitución, sin restituir dentro de URLs ni imágenes; **sin respuestas en streaming** |

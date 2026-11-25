@@ -214,9 +214,10 @@ def create_app(*, token: str, home: Path | None = None, port: int = 8765,
             reply = provider.generate(result.sanitized_text, want_image=want_image, lang=lang)
         except ProviderError as exc:
             audit(False)
-            return JSONResponse(  # type: ignore[return-value]
-                {"code": "provider", "message": i18n.ui_error("provider", lang, detail=str(exc))}, status_code=502
-            )
+            message = i18n.ui_error("provider", lang, detail=str(exc))
+            if exc.status in (429, 500, 502, 503, 504):
+                message += " " + i18n.ui_error("provider_busy", lang)
+            return JSONResponse({"code": "provider", "message": message}, status_code=502)  # type: ignore[return-value]
 
         vault.commit(scratch)
         audit(True, reply.model)
@@ -230,6 +231,8 @@ def create_app(*, token: str, home: Path | None = None, port: int = 8765,
             "segments": segments,
             "unresolved": unresolved,
             "images": [i.model_dump() for i in reply.images],
+            "image_requested": want_image,
+            "image_missing": want_image and not reply.images and not reply.demo,
             "model": reply.model,
             "provider": reply.provider,
             "demo": reply.demo,
