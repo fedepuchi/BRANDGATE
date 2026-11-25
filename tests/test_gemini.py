@@ -61,6 +61,69 @@ def test_models_are_listed_not_pinned():
     assert pick_model(["embed-x"], want_image=False) is None
 
 
+LIST = {"models": [
+    {"name": f"models/{n}", "supportedGenerationMethods": ["generateContent"]}
+    for n in ("gemini-2.5-flash", "gemini-3.8-flash-lite", "gemini-3.5-flash", "gemini-3.8-flash", "gemini-3.8-pro", "gemini-3.8-flash-image")
+] + [{"name": "models/embed-x", "supportedGenerationMethods": ["embedContent"]}]}
+
+
+def test_auto_model_prefers_the_newest_flash_not_the_oldest():
+    from gatepilot.providers import rank_models
+
+    names = [m["name"].removeprefix("models/") for m in LIST["models"]]
+    ranked = rank_models(names, want_image=False)
+    # flash (el más nuevo primero), luego flash-lite, luego el resto; sin modelos de imagen ni de embeddings
+    assert ranked == ["gemini-3.8-flash", "gemini-3.5-flash", "gemini-2.5-flash", "gemini-3.8-flash-lite", "gemini-3.8-pro"]
+    assert rank_models(names, want_image=True) == ["gemini-3.8-flash-image"]
+
+
+def test_model_list_is_sorted_newest_first():
+    def handler(request):
+        return httpx.Response(200, json=LIST)
+
+    assert GeminiProvider(KEY, client=client(handler)).list_models()[0].startswith("gemini-3.8")
+
+
+def test_auto_mode_skips_a_model_that_is_no_longer_available():
+    tried = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.path.endswith("/models"):
+            return httpx.Response(200, json=LIST)
+        model = request.url.path.split("/models/")[1].split(":")[0]
+        tried.append(model)
+        if model != "gemini-3.5-flash":
+            return httpx.Response(404, json={"error": {"message": f"This model models/{model} is no longer available to new users."}})
+        return httpx.Response(200, json={"candidates": [{"content": {"parts": [{"text": "ok"}]}}]})
+
+    out = GeminiProvider(KEY, client=client(handler)).generate("hola")
+    assert out.model == "gemini-3.5-flash" and out.text == "ok"
+    assert tried[0] == "gemini-3.8-flash" and tried[-1] == "gemini-3.5-flash"
+
+
+def test_a_model_chosen_by_the_user_is_never_replaced():
+    tried = []
+
+    def handler(request):
+        tried.append(request.url.path)
+        return httpx.Response(404, json={"error": {"message": "no longer available"}})
+
+    with pytest.raises(ProviderError):
+        GeminiProvider(KEY, "elegido", client=client(handler)).generate("hola")
+    assert len(tried) == 1
+
+
+def test_auto_mode_does_not_hide_real_errors():
+    def handler(request):
+        if request.url.path.endswith("/models"):
+            return httpx.Response(200, json=LIST)
+        return httpx.Response(429, json={"error": {"message": "quota"}})
+
+    with pytest.raises(ProviderError) as exc:
+        GeminiProvider(KEY, client=client(handler)).generate("hola")
+    assert exc.value.status == 429
+
+
 def test_errors_never_leak_the_key():
     def handler(request):
         return httpx.Response(429, json={"error": {"message": f"quota exceeded for {KEY}"}})

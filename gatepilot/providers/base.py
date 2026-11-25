@@ -24,6 +24,10 @@ class ProviderResult(BaseModel):
 class ProviderError(Exception):
     """Error del proveedor con un mensaje seguro (nunca incluye la clave)."""
 
+    def __init__(self, message: str, status: int | None = None) -> None:
+        super().__init__(message)
+        self.status = status
+
 
 class Provider(Protocol):
     name: str
