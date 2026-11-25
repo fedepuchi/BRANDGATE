@@ -1,172 +1,135 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="dark light">
 <title>GatePilot</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3 4 8v8c0 7 5 11.5 12 13 7-1.5 12-6 12-13V8z' fill='%231f6f5b'/%3E%3Cpath d='M10.5 16.5l4 4 7-8' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%231e3a8a'/%3E%3Cpath d='M12 5.5 6.8 7.8v4.1c0 3.2 2.2 5.3 5.2 6.6 3-1.3 5.2-3.4 5.2-6.6V7.8z' fill='none' stroke='white' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpath d='m9.6 12 1.8 1.8 3.1-3.5' fill='none' stroke='white' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script src="/static/theme.js"></script>
 <link rel="stylesheet" href="/static/app.css">
 </head>
 <body>
-<header class="topbar">
-  <div class="brand">
-    <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 4 8v8c0 7 5 11.5 12 13 7-1.5 12-6 12-13V8z" class="logo-shield"/><path d="M10.5 16.5l4 4 7-8" class="logo-check"/></svg>
-    <div class="brand-text"><strong>GatePilot</strong><span class="tagline" data-i18n="tagline">Aduana local para tus prompts de marketing</span></div>
-    <span class="pill pill-pilot" data-i18n="pilot">Piloto</span>
-  </div>
+<div id="app" class="app">
 
-  <div class="controls">
-    <label class="ctl"><span data-i18n="plan">Plan de Gemini</span>
-      <select id="plan"><option value="gratuito" data-i18n="plan_free">Gratuito</option><option value="pago" data-i18n="plan_paid">De pago</option></select>
-    </label>
-    <label class="ctl"><span data-i18n="profile">Perfil</span>
-      <select id="profile">
-        <option value="personal" data-i18n="p_personal">Personal</option>
-        <option value="equilibrado" data-i18n="p_equilibrado">Equilibrado</option>
-        <option value="estricto" data-i18n="p_estricto">Estricto</option>
-      </select>
-    </label>
-    <span class="chip chip-neutral" id="forced" hidden></span>
-    <span class="chip chip-off" id="ai-local"><span class="dot"></span><span data-i18n="ai_local_off">IA local: no conectada</span></span>
-    <label class="ctl"><span data-i18n="mode">Modo</span>
-      <select id="mode"><option value="demo" data-i18n="mode_demo">Demostración</option><option value="gemini">Gemini</option></select>
-    </label>
-    <label class="ctl" id="model-wrap" hidden><span data-i18n="model">Modelo</span>
-      <select id="model"><option value="" data-i18n="model_auto">Automático</option></select>
-    </label>
-  </div>
+  <aside id="sidebar" class="sidebar" aria-label="Barra lateral">
+    <div class="sidebar-inner">
+      <div class="brand">
+        <span class="mark" id="brand-mark"></span>
+        <span class="name">GatePilot</span>
+        <span class="tag" data-i18n="pilot">Piloto</span>
+        <button class="icon-btn" id="sb-close" type="button" data-i18n-aria="hide_sidebar" aria-label="Ocultar barra lateral"></button>
+      </div>
+      <nav class="nav"><button class="nav-item new" id="new-chat" type="button"></button></nav>
 
-  <div class="tools">
-    <button class="btn btn-ghost" id="btn-audit" type="button" data-i18n="audit">Auditoría</button>
-    <button class="btn btn-ghost" id="btn-lang" type="button" aria-label="Idioma / Language">ES</button>
-    <button class="btn btn-ghost" id="btn-theme" type="button" data-i18n-aria="theme" aria-label="Tema">◐</button>
-  </div>
-</header>
-
-<noscript><p class="notice">GatePilot necesita JavaScript.</p></noscript>
-<div id="no-token" class="notice" hidden></div>
-
-<main class="layout">
-  <section class="col-main">
-
-    <article class="card" id="composer">
-      <header class="card-head">
-        <h2 data-i18n="your_request">Tu pedido</h2>
-        <div class="card-tools">
-          <select id="examples" aria-label="Ejemplos"><option value="" data-i18n="load_example">Cargar un ejemplo…</option></select>
-          <button class="btn btn-ghost" id="btn-brief" type="button" aria-expanded="false" aria-controls="brief" data-i18n="brief">Brief</button>
-          <button class="btn btn-ghost" id="btn-new" type="button" data-i18n="new_chat">Nueva conversación</button>
-        </div>
-      </header>
-
-      <div id="brief" class="brief" hidden>
-        <p class="hint" data-i18n="brief_hint">Opcional. Completa lo que sepas y se agrega a tu pedido. No pongas datos personales.</p>
-        <div class="brief-grid">
-          <label>Objetivo<input data-brief="goal" type="text" autocomplete="off"></label>
-          <label>Audiencia<input data-brief="audience" type="text" autocomplete="off"></label>
-          <label>Producto / servicio<input data-brief="product" type="text" autocomplete="off"></label>
-          <label>Canal y formato<input data-brief="channel" type="text" autocomplete="off"></label>
-          <label>Tono<input data-brief="tone" type="text" autocomplete="off"></label>
-          <label>Llamado a la acción<input data-brief="cta" type="text" autocomplete="off"></label>
-          <label>Restricciones<input data-brief="limits" type="text" autocomplete="off"></label>
-          <label>Idioma<input data-brief="language" type="text" autocomplete="off"></label>
-        </div>
-        <button class="btn btn-secondary" id="btn-brief-apply" type="button" data-i18n="brief_apply">Agregar al pedido</button>
+      <div class="scroll-area">
+        <section class="section">
+          <div class="section-head"><span data-i18n="sec_settings">Ajustes</span></div>
+          <div class="settings">
+            <div class="setting">
+              <span class="lbl" data-i18n="plan">Plan de Gemini</span>
+              <div class="seg" id="seg-plan" role="radiogroup">
+                <button type="button" role="radio" data-v="gratuito" data-i18n="plan_free">Gratuito</button>
+                <button type="button" role="radio" data-v="pago" data-i18n="plan_paid">De pago</button>
+              </div>
+            </div>
+            <div class="setting">
+              <label class="lbl" for="profile" data-i18n="profile">Perfil</label>
+              <select id="profile">
+                <option value="personal" data-i18n="p_personal">Personal</option>
+                <option value="equilibrado" data-i18n="p_equilibrado">Equilibrado</option>
+                <option value="estricto" data-i18n="p_estricto">Estricto</option>
+              </select>
+              <p class="note" id="forced-note" hidden></p>
+            </div>
+            <div class="setting">
+              <span class="lbl" data-i18n="mode">Modo de envío</span>
+              <div class="seg" id="seg-mode" role="radiogroup">
+                <button type="button" role="radio" data-v="demo" data-i18n="mode_demo">Demostración</button>
+                <button type="button" role="radio" data-v="gemini">Gemini</button>
+              </div>
+            </div>
+            <div class="setting" id="model-wrap" hidden>
+              <label class="lbl" for="model" data-i18n="model">Modelo</label>
+              <select id="model"><option value="" data-i18n="model_auto">Automático</option></select>
+            </div>
+          </div>
+        </section>
+        <section class="section">
+          <div class="section-head"><span data-i18n="sec_examples">Ejemplos</span></div>
+          <div id="examples"></div>
+        </section>
       </div>
 
-      <div class="editor">
-        <div class="backdrop" id="backdrop" aria-hidden="true"></div>
-        <textarea id="prompt" rows="7" spellcheck="false" autocomplete="off" data-i18n-ph="placeholder" placeholder="Escribe aquí lo que quieres pedirle a la IA…"></textarea>
+      <div class="sidebar-foot">
+        <div class="pill" id="status-pill" role="status"><span class="dot warn"></span><span class="txt" data-i18n="ai_local_off">IA local: no conectada</span></div>
+        <button class="icon-btn" id="audit-btn" type="button" data-i18n-aria="audit" aria-label="Auditoría"></button>
+        <button class="icon-btn txt-btn" id="lang-btn" type="button" aria-label="Idioma / Language">ES</button>
+        <button class="icon-btn" id="theme-btn" type="button" data-i18n-aria="theme" aria-label="Cambiar tema"></button>
       </div>
-      <div class="editor-foot">
-        <span class="hint" id="counter"></span>
-        <span class="hint analyzing" id="analyzing" hidden data-i18n="analyzing">Analizando…</span>
-        <span class="spacer"></span>
-        <button class="btn btn-secondary" id="btn-preview" type="button" data-i18n="see_sent">Ver lo que se enviará</button>
-        <button class="btn btn-primary" id="btn-send" type="button" disabled><span id="send-label">Enviar</span></button>
-      </div>
-    </article>
-
-    <article class="card" id="preview-card">
-      <header class="card-head">
-        <h2 data-i18n="preview_title">Qué se enviará</h2>
-        <div class="card-tools"><span class="hint mono" id="preview-hash"></span><button class="btn btn-ghost" id="btn-copy" type="button" data-i18n="copy">Copiar</button></div>
-      </header>
-      <p class="hint" id="preview-note" data-i18n="preview_note">Este es exactamente el texto que saldría hacia el proveedor.</p>
-      <pre class="sent" id="preview" data-empty="true"></pre>
-    </article>
-
-    <article class="card" id="response-card" hidden>
-      <header class="card-head">
-        <h2 data-i18n="response_title">Respuesta</h2>
-        <div class="card-tools">
-          <span class="chip chip-neutral" id="resp-meta"></span>
-          <button class="btn btn-ghost" id="btn-markers" type="button" data-i18n="view_markers">Ver con marcadores</button>
-        </div>
-      </header>
-      <div id="resp-demo" class="demo-note" hidden data-i18n="demo_note">Respuesta de demostración: no viene de Gemini. Sirve para ver cómo se restituyen los datos.</div>
-      <div id="resp-images" class="images"></div>
-      <div id="resp-swatches" class="swatches"></div>
-      <div class="response" id="resp-text"></div>
-      <p class="warn-line" id="resp-unresolved" hidden></p>
-    </article>
-
-  </section>
-
-  <aside class="col-aduana" aria-label="Aduana">
-    <div class="aduana-sticky">
-      <section class="status status-idle" id="status" role="status" aria-live="polite">
-        <div class="status-icon" id="status-icon" aria-hidden="true"></div>
-        <div>
-          <h2 id="status-title">Aduana</h2>
-          <p id="status-text"></p>
-        </div>
-      </section>
-
-      <section class="card flat" id="findings-card">
-        <div id="findings-empty" class="empty" data-i18n="no_text">Escribe tu pedido o carga un ejemplo para ver cómo reacciona la aduana.</div>
-        <div id="findings"></div>
-        <div id="questions-wrap" hidden>
-          <h3 data-i18n="questions_title">Para mejorar tu pedido</h3>
-          <p class="hint" data-i18n="questions_hint">Haz clic en una pregunta para agregarla al pedido.</p>
-          <ul class="questions" id="questions"></ul>
-        </div>
-      </section>
-
-      <p class="disclaimer" data-i18n="disclaimer">GatePilot reduce riesgos pero no es infalible ni asesoramiento legal. En este piloto, los nombres se detectan con reglas simples: todavía no hay IA local.</p>
     </div>
   </aside>
-</main>
 
-<dialog id="dlg-confirm" aria-labelledby="confirm-title">
-  <form method="dialog" class="dlg">
-    <h2 id="confirm-title" data-i18n="confirm_title">Confirmar el envío</h2>
-    <p class="hint" id="confirm-intro"></p>
-    <pre class="sent" id="confirm-text"></pre>
-    <label class="check"><input type="checkbox" id="confirm-check"><span data-i18n="confirm_check">Revisé el texto y quiero enviarlo tal cual.</span></label>
-    <div class="dlg-actions">
-      <button class="btn btn-ghost" value="cancel" data-i18n="cancel">Cancelar</button>
-      <button class="btn btn-primary" id="confirm-send" value="ok" disabled data-i18n="send_now">Enviar ahora</button>
+  <main class="main">
+    <div class="progress" id="progress" aria-hidden="true"></div>
+    <header class="topbar">
+      <button class="icon-btn" id="sb-open" type="button" data-i18n-aria="show_sidebar" aria-label="Mostrar barra lateral"></button>
+      <div class="title" id="title">Nueva conversación</div>
+    </header>
+
+    <div class="scroll" id="scroll">
+      <section class="hero" id="hero"></section>
+      <div class="thread" id="thread" role="log" aria-live="polite"></div>
     </div>
-  </form>
-</dialog>
+
+    <div class="composer-wrap">
+      <div class="composer-col">
+        <div class="brief" id="brief" hidden>
+          <p class="hint" data-i18n="brief_hint">Opcional. Completa lo que sepas y se agrega a tu pedido. No pongas datos personales.</p>
+          <div class="brief-grid">
+            <label>Objetivo<input data-brief="goal" type="text" autocomplete="off"></label>
+            <label>Audiencia<input data-brief="audience" type="text" autocomplete="off"></label>
+            <label>Producto / servicio<input data-brief="product" type="text" autocomplete="off"></label>
+            <label>Canal y formato<input data-brief="channel" type="text" autocomplete="off"></label>
+            <label>Tono<input data-brief="tone" type="text" autocomplete="off"></label>
+            <label>Llamado a la acción<input data-brief="cta" type="text" autocomplete="off"></label>
+            <label>Restricciones<input data-brief="limits" type="text" autocomplete="off"></label>
+            <label>Idioma<input data-brief="language" type="text" autocomplete="off"></label>
+          </div>
+          <button class="btn" id="brief-apply" type="button" data-i18n="brief_apply">Agregar al pedido</button>
+        </div>
+        <form class="composer" id="composer" autocomplete="off">
+          <textarea id="input" rows="1" spellcheck="false" data-i18n-ph="placeholder" placeholder="Escribe tu pedido de marketing…" aria-label="Tu pedido"></textarea>
+          <div class="composer-row">
+            <button type="button" class="icon-btn" id="brief-btn" data-i18n-aria="brief" aria-label="Brief" aria-expanded="false" aria-controls="brief"></button>
+            <span class="spacer"></span>
+            <button type="submit" class="send" id="send" data-i18n-aria="send" aria-label="Revisar" disabled></button>
+          </div>
+        </form>
+        <div class="composer-foot">
+          <span class="pill live" id="live-pill"><span class="dot" id="live-dot"></span><span class="txt" id="live-text"></span></span>
+          <span class="grow"></span>
+          <span id="model-note"></span>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
 
 <dialog id="dlg-audit" aria-labelledby="audit-title">
-  <form method="dialog" class="dlg dlg-wide">
+  <form method="dialog" class="dlg">
     <h2 id="audit-title" data-i18n="audit_title">Auditoría local</h2>
     <p class="hint" data-i18n="audit_hint">Qué salió de tu computadora y por qué. No se guardan los datos personales, solo categorías y una huella del texto.</p>
     <div id="audit-totals" class="audit-totals"></div>
     <div class="table-wrap"><table id="audit-table"><thead></thead><tbody></tbody></table></div>
-    <p class="empty" id="audit-empty" hidden data-i18n="audit_empty">Todavía no hay envíos registrados.</p>
+    <p class="empty-hint" id="audit-empty" hidden data-i18n="audit_empty">Todavía no hay envíos registrados.</p>
     <div class="dlg-actions">
-      <button class="btn btn-ghost danger" id="audit-clear" type="button" data-i18n="audit_clear">Borrar registro</button>
-      <button class="btn btn-primary" value="close" data-i18n="close">Cerrar</button>
+      <button class="btn danger" id="audit-clear" type="button" data-i18n="audit_clear">Borrar registro</button>
+      <button class="btn primary" value="close" data-i18n="close">Cerrar</button>
     </div>
   </form>
 </dialog>
-
-<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<div id="toasts" aria-live="polite"></div>
 <script src="/static/app.js"></script>
 </body>
 </html>

@@ -21,12 +21,13 @@ Abre el navegador en `http://127.0.0.1:<puerto>/?t=<token>`. Solo escucha en `12
 
 | Pieza | Qué hace |
 |---|---|
-| **Panel «Aduana»** | Estado del pedido (limpio, con avisos, protegido, requiere decisión, bloqueado), con la lista de hallazgos agrupados en datos, avisos legales y calidad del pedido |
-| **Resaltado sobre tu texto** | Cada dato o aviso se marca en el propio texto, con color según la acción |
-| **«Qué se enviará»** | El texto ya protegido, con los marcadores (`[PERSONA_1]`) y los datos bloqueados a la vista |
-| **Ejemplos** | Los casos de [casos-de-uso-marketing.md](casos-de-uso-marketing.md), en español y en inglés (19 de 20: falta el CU-07, que necesita adjuntos) |
+| **Diseño** | Mismo lenguaje visual que DATAPILOT: chat cálido y minimalista, barra lateral, saludo con letra serif, tarjetas de «pasos» plegables y aprobación en línea |
+| **Chat de revisión** | Escribes tu pedido y aparece como mensaje, con cada dato o aviso resaltado. Debajo, una tarjeta **«Revisión de la aduana»** con el estado (limpio, con avisos, protegido, requiere decisión, bloqueado), los hallazgos agrupados en datos, avisos legales y calidad del pedido, y el texto que se enviará |
+| **Aprobación en línea** | Como el código en DATAPILOT: «GatePilot quiere enviar este texto…» con **Cancelar** / **Enviar** (`Ctrl+Enter` envía, `Esc` cancela). Sin IA local, cada envío pide aprobar el texto exacto ([decisión de F0.1](00-vision.md#decisiones-de-la-validación)) |
+| **Texto que se enviará** | El texto ya protegido, con los marcadores (`[PERSONA_1]`) y los datos bloqueados a la vista |
+| **Vista en vivo** | Mientras escribes, una píldora bajo el cuadro indica el estado del borrador |
+| **Ejemplos** | Los casos de [casos-de-uso-marketing.md](casos-de-uso-marketing.md), en español y en inglés (19 de 20: falta el CU-07, que necesita adjuntos), en la barra lateral y como sugerencias de la portada |
 | **Acciones** | «Quitar» el dato bloqueante; «Usar el esquema» en una base de contactos; preguntas de aclaración que se agregan al pedido; brief opcional |
-| **Envío con confirmación** | Sin IA local, cada envío pide confirmar el texto exacto ([decisión de F0.1](00-vision.md#decisiones-de-la-validación)) |
 | **Respuesta** | Los datos se restituyen **en local**; se puede ver con marcadores; imágenes generadas, paleta de colores en muestras y aviso de demostración |
 | **Plan y perfil** | Con el plan gratuito el perfil efectivo es **Estricto** (se fuerza); con un plan de pago rigen Personal, Equilibrado o Estricto |
 | **Auditoría** | Registro local de lo enviado, sin valores crudos: categorías, decisión y huella del texto |
