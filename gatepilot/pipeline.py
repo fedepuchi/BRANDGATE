@@ -15,8 +15,8 @@ from .vault import MARKER_NAMES, Vault
 
 AI_LOCAL = {
     "available": False,
-    "note_es": "IA local no conectada (piloto): solo reglas. Cada envío pide confirmación explícita.",
-    "note_en": "Local AI not connected (pilot): rules only. Every send needs explicit confirmation.",
+    "note_es": "Los datos personales se detectan solo con reglas (piloto). Cada envío pide confirmación explícita.",
+    "note_en": "Personal data is detected with rules only (pilot). Every send needs explicit confirmation.",
 }
 
 
@@ -54,6 +54,14 @@ def _to_finding(hit: Hit, idx: int, lang: str, text: str) -> Finding:
         reason=i18n.reason(hit.category, lang, **detail),
         suggestion=suggestion,
     )
+
+
+def leftover_data(text: str, *, profile: str = "estricto", plan: str = "gratuito") -> list[str]:
+    """Categorías de datos que la política ofuscaría o bloquearía y que siguen visibles en ``text``."""
+    eff, _ = effective_profile(profile, plan)
+    probe = [_to_finding(h, 0, "es", text) for h in _collect(text)[0] if h.kind == "dato"]
+    assign_actions(probe, eff)
+    return [p.category for p in probe if p.action in ("ofuscar", "bloquear")]
 
 
 def analyze_with_vault(
@@ -94,10 +102,7 @@ def analyze_with_vault(
     rescan_failed = False
     if action != "bloquear":
         # Re-escaneo del texto final: nada que la política ofuscaría o bloquearía debe quedar a la vista.
-        remaining = _collect(sanitized)[0]
-        probe = [_to_finding(h, 0, lang, sanitized) for h in remaining if h.kind == "dato"]
-        assign_actions(probe, eff)
-        if any(p.action in ("ofuscar", "bloquear") for p in probe):
+        if leftover_data(sanitized, profile=profile, plan=plan):
             rescan_failed = True
             action = "bloquear"
 

@@ -20,10 +20,12 @@ from pydantic import BaseModel
 from .. import __version__
 from ..audit import AuditLog
 from ..core import i18n
-from ..detectors.heuristics import IMAGE_CUE, LOGO_CUE
+from ..detectors.heuristics import is_image_request
+from ..engine import LocalAI
 from ..pipeline import analyze_with_vault
 from ..policy import PLANS, PROFILES, effective_profile
 from ..providers import DemoProvider, GeminiProvider, Provider, ProviderError, load_api_key
+from ..rewrite import RewriteResult, rewrite_for_image, verify
 from ..vault import Vault
 from .examples import EXAMPLES
 
@@ -44,6 +46,8 @@ class SendRequest(AnalyzeRequest):
     mode: str = "demo"  # demo | gemini
     model: str | None = None
     confirm: bool = False
+    use_english: bool = True  # pedidos de imagen o logo: la IA local los reescribe en inglés si puede
+    english_prompt: str | None = None  # el que el navegador ya mostró; el servidor lo vuelve a verificar
 
 
 class ConfigRequest(BaseModel):
@@ -57,7 +61,8 @@ class ResetRequest(BaseModel):
 
 
 class AppState:
-    def __init__(self, home: Path | None, provider_factory: Callable[..., Provider] | None) -> None:
+    def __init__(self, home: Path | None, provider_factory: Callable[..., Provider] | None,
+                 ai: LocalAI | None = None) -> None:
         self.plan = "gratuito"
         self.profile = "estricto"
         self.lang = "es"
@@ -65,6 +70,7 @@ class AppState:
         self.audit = AuditLog(home)
         self.provider_factory = provider_factory
         self.demo = DemoProvider()
+        self.ai = ai
 
     def vault(self, conversation_id: str) -> Vault:
         return self.vaults.setdefault(conversation_id, Vault())
@@ -85,13 +91,16 @@ def _serialize(result, text: str) -> dict[str, object]:
     to16 = _utf16_index_map(text)
     for f in data["findings"]:
         f["start"], f["end"] = to16(f["start"]), to16(f["end"])
+    data["image_request"] = is_image_request(text)
     return data
 
 
 def create_app(*, token: str, home: Path | None = None, port: int = 8765,
-               provider_factory: Callable[..., Provider] | None = None) -> FastAPI:
+               provider_factory: Callable[..., Provider] | None = None, local_ai: LocalAI | None = None) -> FastAPI:
     app = FastAPI(title="GatePilot", docs_url=None, redoc_url=None, openapi_url=None)
-    state = AppState(home, provider_factory)
+    state = AppState(home, provider_factory, local_ai)
+    if local_ai is not None:
+        local_ai.start()  # carga el modelo en segundo plano: el servidor responde desde el primer segundo
     app.state.gp = state
     allowed_hosts = {f"127.0.0.1:{port}", f"localhost:{port}"}
 
@@ -131,7 +140,12 @@ def create_app(*, token: str, home: Path | None = None, port: int = 8765,
             "plan": state.plan, "profile": state.profile, "effective_profile": eff, "forced_by_plan": forced,
             "plans": list(PLANS), "profiles": list(PROFILES),
             "gemini_key_present": load_api_key() is not None,
-            "ai_local": {"available": False},
+            "ai_local": {
+                "available": state.ai is not None and state.ai.status == "ready",
+                "status": state.ai.status if state.ai is not None else "off",
+                "model": state.ai.model_name if state.ai is not None else "",
+                "detail": state.ai.detail if state.ai is not None else "",
+            },
         }
 
     @app.get("/api/state", dependencies=auth)
@@ -161,6 +175,23 @@ def create_app(*, token: str, home: Path | None = None, port: int = 8765,
         )
         return _serialize(result, req.text)
 
+    @app.post("/api/rewrite", dependencies=auth)
+    def rewrite(req: AnalyzeRequest) -> dict[str, object]:
+        """Vista previa del prompt en inglés (solo pedidos de imagen o logo). No envía nada a ningún proveedor."""
+        lang = req.lang if req.lang in i18n.LANGS else "es"
+        result, scratch = analyze_with_vault(
+            req.text, profile=state.profile, plan=state.plan, lang=lang, vault=state.vault(req.conversation_id)
+        )
+        if result.decision.action == "bloquear":
+            return JSONResponse(  # type: ignore[return-value]
+                {"code": "blocked", "message": i18n.ui_error("blocked", lang), "analysis": _serialize(result, req.text)},
+                status_code=409,
+            )
+        if not is_image_request(req.text):
+            return {"applies": False}
+        rr = rewrite_for_image(state.ai, result.sanitized_text, vault=scratch, profile=state.profile, plan=state.plan)
+        return {"applies": True, "ok": rr.ok, "prompt": rr.prompt, "note": rr.note, "model": rr.model, "ms": rr.ms}
+
     @app.get("/api/models", dependencies=auth)
     def models() -> dict[str, object]:
         key = load_api_key()
@@ -183,9 +214,9 @@ def create_app(*, token: str, home: Path | None = None, port: int = 8765,
         decision = result.decision
         categories = [f.category for f in result.findings if f.action != "permitir"]
 
-        def audit(sent: bool, model: str = "") -> None:
+        def audit(sent: bool, model: str = "", text: str | None = None) -> None:
             state.audit.record(mode=req.mode, model=model, profile=decision.profile, plan=state.plan,
-                               decision=decision.action, sanitized_text=result.sanitized_text,
+                               decision=decision.action, sanitized_text=result.sanitized_text if text is None else text,
                                categories=categories, confirmed=req.confirm, sent=sent)
 
         if decision.action == "bloquear":
@@ -200,7 +231,20 @@ def create_app(*, token: str, home: Path | None = None, port: int = 8765,
                 status_code=428,
             )
 
-        want_image = bool(IMAGE_CUE.search(req.text) or LOGO_CUE.search(req.text))
+        want_image = is_image_request(req.text)
+        prompt = result.sanitized_text
+        english: dict[str, object] = {"requested": False, "used": False, "note": "", "model": "", "ms": 0}
+        if want_image and req.use_english:
+            # Lo que devuelva la IA local (o lo que traiga el navegador) se verifica aquí, nunca se da por bueno.
+            if req.english_prompt:
+                cand = req.english_prompt.strip()
+                note = verify(cand, sanitized=result.sanitized_text, vault=scratch, profile=state.profile, plan=state.plan)
+                rr = RewriteResult(note == "ok", cand if note == "ok" else "", note)
+            else:
+                rr = rewrite_for_image(state.ai, result.sanitized_text, vault=scratch, profile=state.profile, plan=state.plan)
+            english.update(requested=True, used=rr.ok, note=rr.note, model=rr.model, ms=rr.ms)
+            if rr.ok:
+                prompt = rr.prompt
         provider: Provider
         if req.mode == "gemini":
             key = load_api_key()
@@ -211,21 +255,22 @@ def create_app(*, token: str, home: Path | None = None, port: int = 8765,
         else:
             provider = state.demo
         try:
-            reply = provider.generate(result.sanitized_text, want_image=want_image, lang=lang)
+            reply = provider.generate(prompt, want_image=want_image, lang=lang)
         except ProviderError as exc:
-            audit(False)
+            audit(False, text=prompt)
             message = i18n.ui_error("provider", lang, detail=str(exc))
             if exc.status in (429, 500, 502, 503, 504):
                 message += " " + i18n.ui_error("provider_busy", lang)
             return JSONResponse({"code": "provider", "message": message}, status_code=502)  # type: ignore[return-value]
 
         vault.commit(scratch)
-        audit(True, reply.model)
+        audit(True, reply.model, text=prompt)
         with_markers = reply.text
         segments, unresolved = vault.segments(reply.text)
         restored = "".join(p["v"] for p in segments)
         return {
-            "sent_text": result.sanitized_text,
+            "sent_text": prompt,
+            "english": english,
             "response_markers": with_markers,
             "response": restored,
             "segments": segments,
@@ -237,7 +282,7 @@ def create_app(*, token: str, home: Path | None = None, port: int = 8765,
             "provider": reply.provider,
             "demo": reply.demo,
             "analysis": _serialize(result, req.text),
-            "sha256": hashlib.sha256(result.sanitized_text.encode()).hexdigest()[:16],
+            "sha256": hashlib.sha256(prompt.encode()).hexdigest()[:16],
         }
 
     @app.post("/api/reset", dependencies=auth)
