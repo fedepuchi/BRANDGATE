@@ -2,7 +2,7 @@
 
 **Qué es:** aduana local entre las personas y las IA en la nube (Gemini primero). Un modelo local revisa cada prompt antes de enviarlo: protege datos sensibles, mejora el prompt y avisa de temas legales. Misma filosofía que DATAPILOT (`fedepuchi/DATAPILOT`, privado), problema distinto. **Especializado en marketing** (ver `docs/14`).
 
-**Estado (2026-11-25):** el usuario pidió empezar el código hasta tener un **piloto visual**; está en la rama `piloto-visual` (paquete `gatepilot/`, 86 pruebas). Ver `docs/piloto.md` para lo que hace, lo que cubre del plan y sus límites. Ejecutar: `.venv/bin/python -m gatepilot`; probar: `.venv/bin/python -m pytest`. **Ningún paso del plan se da por cerrado con el piloto.** La rama no se empujó a GitHub todavía.
+**Estado (2026-11-25):** el usuario pidió empezar el código hasta tener un **piloto visual**; ya está fusionado en `main` (PR #52; paquete `gatepilot/`, 92 pruebas; interfaz con el lenguaje visual de DATAPILOT). Ver `docs/piloto.md` para lo que hace, lo que cubre del plan y sus límites. Ejecutar: `.venv/bin/python -m gatepilot`; probar: `.venv/bin/python -m pytest`. **Ningún paso del plan se da por cerrado con el piloto.** Las imágenes del modo demostración son dibujos locales en SVG, nunca «generadas por IA».
 
 ## Dónde está todo
 

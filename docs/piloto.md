@@ -13,7 +13,7 @@ uv venv --python 3.11 .venv && uv pip install --python .venv/bin/python -e ".[de
 Abre el navegador en `http://127.0.0.1:<puerto>/?t=<token>`. Solo escucha en `127.0.0.1`; el token es de cada sesión. Pruebas y revisión de estilo:
 
 ```bash
-.venv/bin/python -m pytest        # 86 pruebas, sin red ni GPU
+.venv/bin/python -m pytest        # 92 pruebas, sin red ni GPU
 .venv/bin/ruff check gatepilot tests
 ```
 

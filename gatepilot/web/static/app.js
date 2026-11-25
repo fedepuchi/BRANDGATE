@@ -27,7 +27,7 @@
       remove: 'Quitar', removed: '[dato quitado]', use_schema: 'Usar el esquema', conf: 'confianza', rows: 'filas',
       sent_title: 'Texto que se enviará', sent_label: 'texto', copy: 'Copiar', copied: 'Copiado', protected: 'protegidos', blocked: 'bloqueados',
       view_markers: 'Ver con marcadores', view_restored: 'Ver con los datos restituidos', demo_note: 'Respuesta de demostración: no viene de Gemini. Sirve para ver cómo se restituyen los datos.',
-      ai_image: 'Imagen generada por IA', unresolved: 'Marcadores que no se pudieron restituir: ', restored_note: 'Los datos protegidos se restituyeron en tu equipo.',
+      ai_image: 'Imagen generada por IA', demo_image: 'Ilustración de demostración · no es una imagen de Gemini', unresolved: 'Marcadores que no se pudieron restituir: ', restored_note: 'Los datos protegidos se restituyeron en tu equipo.',
       disclaimer: 'GatePilot reduce riesgos pero no es infalible ni asesoramiento legal. Los nombres se detectan con reglas simples: todavía no hay IA local.',
       audit_title: 'Auditoría local', audit_hint: 'Qué salió de tu computadora y por qué. No se guardan los datos personales, solo categorías y una huella del texto.',
       audit_empty: 'Todavía no hay envíos registrados.', audit_clear: 'Borrar registro', audit_clear_q: '¿Borrar todo el registro de auditoría?', close: 'Cerrar',
@@ -58,7 +58,7 @@
       remove: 'Remove', removed: '[removed]', use_schema: 'Use the schema', conf: 'confidence', rows: 'rows',
       sent_title: 'Text that will be sent', sent_label: 'text', copy: 'Copy', copied: 'Copied', protected: 'protected', blocked: 'blocked',
       view_markers: 'View with markers', view_restored: 'View with restored data', demo_note: 'Demo response: it does not come from Gemini. It shows how data is restored.',
-      ai_image: 'AI-generated image', unresolved: 'Markers that could not be restored: ', restored_note: 'Protected data was restored on your computer.',
+      ai_image: 'AI-generated image', demo_image: 'Demo illustration · not a Gemini image', unresolved: 'Markers that could not be restored: ', restored_note: 'Protected data was restored on your computer.',
       disclaimer: 'GatePilot reduces risk but is not infallible nor legal advice. Names are detected with simple rules: there is no local AI yet.',
       audit_title: 'Local audit', audit_hint: 'What left your computer and why. Personal data is not stored, only categories and a fingerprint of the text.',
       audit_empty: 'No sends recorded yet.', audit_clear: 'Clear log', audit_clear_q: 'Clear the whole audit log?', close: 'Close',
@@ -483,7 +483,7 @@
       const files = h('div', { class: 'files' });
       for (const im of r.images) {
         files.append(h('div', { class: 'file-card' }, h('img', { src: `data:${im.mime};base64,${im.data_b64}`, alt: im.alt || L().ai_image }),
-          h('div', { class: 'cap' }, ico('image', 'sm'), L().ai_image)));
+          h('div', { class: 'cap' }, ico('image', 'sm'), r.demo ? L().demo_image : L().ai_image)));
       }
       box.append(files);
     }
