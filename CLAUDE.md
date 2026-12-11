@@ -1,8 +1,10 @@
-# GatePilot — guía para sesiones de Claude Code
+# BrandGate (repo GatePilot) — guía para sesiones de Claude Code
+
+**Nombre del producto:** BrandGate (2026-12-02). El repositorio de GitHub es `fedepuchi/BRANDGATE` (antes GATEPILOT; GitHub redirige el nombre viejo); el paquete `gatepilot/` y las variables `GATEPILOT_*` conservan el nombre interno. Apps instalables: `packaging/README.md`.
 
 **Qué es:** aduana local entre las personas y las IA en la nube (Gemini primero). Un modelo local revisa cada prompt antes de enviarlo: protege datos sensibles, mejora el prompt y avisa de temas legales. Misma filosofía que DATAPILOT (`fedepuchi/DATAPILOT`, privado), problema distinto. **Especializado en marketing** (ver `docs/14`).
 
-**Estado (2026-11-25):** el usuario pidió empezar el código hasta tener un **piloto visual**; ya está fusionado en `main` (PR #52; paquete `gatepilot/`; la rama `feat/prompt-ingles-imagenes` suma la IA local que reescribe en inglés los pedidos de imagen, 151 pruebas; interfaz con el lenguaje visual de DATAPILOT). Ver `docs/piloto.md` para lo que hace, lo que cubre del plan y sus límites. Ejecutar: `.venv/bin/python -m gatepilot`; probar: `.venv/bin/python -m pytest`. **Ningún paso del plan se da por cerrado con el piloto.** Las imágenes del modo demostración son dibujos locales en SVG, nunca «generadas por IA».
+**Estado (2026-11-25):** el usuario pidió empezar el código hasta tener un **piloto visual**; ya está fusionado en `main` (PR #52; paquete `gatepilot/`; PR #54: IA local que reescribe en inglés los pedidos de imagen; la rama `feat/brandgate-instaladores` suma nombre BrandGate, acceso por wifi y apps `.dmg`/`.exe`, 210 pruebas; interfaz con el lenguaje visual de DATAPILOT). Ver `docs/piloto.md` para lo que hace, lo que cubre del plan y sus límites. Ejecutar: `.venv/bin/python -m gatepilot`; probar: `.venv/bin/python -m pytest`. **Ningún paso del plan se da por cerrado con el piloto.** Las imágenes del modo demostración son dibujos locales en SVG, nunca «generadas por IA».
 
 ## Dónde está todo
 

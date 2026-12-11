@@ -1,0 +1,43 @@
+# Construye BrandGate-Setup-<versión>.exe en un runner de Windows (no necesita GPU: arma y verifica el paquete).
+# Se ejecuta solo a pedido, porque gasta minutos del plan (Windows cuenta el doble en un repositorio privado):
+#   - subiendo una rama build/** o una etiqueta v*, o con «Run workflow» desde Actions.
+name: Build Windows
+on:
+  workflow_dispatch:
+  push:
+    branches: ["build/**"]
+    tags: ["v*"]
+permissions:
+  contents: write  # con una etiqueta v*, adjunta el instalador a la release
+concurrency:
+  group: build-windows-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Instalar Inno Setup
+        run: choco install innosetup --no-progress -y
+      - name: Construir el instalador
+        env:
+          PYTHONUTF8: "1"  # acentos y símbolos en la consola de Windows
+        run: python packaging/build_windows.py --skip-llama-check  # sin placa NVIDIA: la GPU se comprueba en tu PC
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BrandGate-windows
+          retention-days: 7  # pesa cientos de MB: cuenta contra la cuota de almacenamiento del plan
+          compression-level: 0  # el instalador ya viene comprimido
+          path: dist/BrandGate-Setup-*.exe
+      - name: Adjuntar a la release
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" --title "BrandGate $GITHUB_REF_NAME" --generate-notes || true
+          gh release upload "$GITHUB_REF_NAME" dist/BrandGate-Setup-*.exe --clobber

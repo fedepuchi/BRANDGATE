@@ -13,9 +13,7 @@ from collections import Counter
 from datetime import UTC, datetime
 from pathlib import Path
 
-
-def default_home() -> Path:
-    return Path(os.environ.get("GATEPILOT_HOME", Path.home() / "GatePilot"))
+from .paths import default_home
 
 
 class AuditLog:

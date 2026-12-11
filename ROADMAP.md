@@ -1,6 +1,6 @@
 # Roadmap de GatePilot
 
-Estado al 17-nov-2026: **planificación. Sin código.** Producto **especializado en marketing** ([docs/14](docs/14-especializacion-marketing.md)). El detalle paso a paso está en [`plan/`](plan/00-indice.md); el seguimiento, en los [milestones](https://github.com/fedepuchi/GATEPILOT/milestones) de GitHub.
+Estado al 17-nov-2026: **planificación. Sin código.** Producto **especializado en marketing** ([docs/14](docs/14-especializacion-marketing.md)). El detalle paso a paso está en [`plan/`](plan/00-indice.md); el seguimiento, en los [milestones](https://github.com/fedepuchi/BRANDGATE/milestones) de GitHub.
 
 ## Versiones
 

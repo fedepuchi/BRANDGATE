@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark light">
-<title>GatePilot</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%231e3a8a'/%3E%3Cpath d='M12 5.5 6.8 7.8v4.1c0 3.2 2.2 5.3 5.2 6.6 3-1.3 5.2-3.4 5.2-6.6V7.8z' fill='none' stroke='white' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpath d='m9.6 12 1.8 1.8 3.1-3.5' fill='none' stroke='white' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<title>BrandGate</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%20160%20160%27%3E%3Crect%20width=%27160%27%20height=%27160%27%20rx=%2736%27%20fill=%27%231e3a8a%27/%3E%3Cg%20fill=%27none%27%20stroke-width=%2711%27%20stroke-linecap=%27round%27%20stroke-linejoin=%27round%27%3E%3Cpath%20d=%27M42%20110V72a19%2019%200%200%201%2038%200V110%27%20stroke=%27white%27/%3E%3Cpath%20d=%27M80%2072a19%2019%200%200%201%2038%200V110%27%20stroke=%27%23f5a524%27/%3E%3C/g%3E%3C/svg%3E">
 <script src="/static/theme.js"></script>
 <link rel="stylesheet" href="/static/app.css">
 </head>
@@ -16,7 +16,7 @@
     <div class="sidebar-inner">
       <div class="brand">
         <span class="mark" id="brand-mark"></span>
-        <span class="name">GatePilot</span>
+        <span class="name">BrandGate</span>
         <span class="tag" data-i18n="pilot">Piloto</span>
         <button class="icon-btn" id="sb-close" type="button" data-i18n-aria="hide_sidebar" aria-label="Ocultar barra lateral"></button>
       </div>
@@ -70,7 +70,8 @@
       </div>
 
       <div class="sidebar-foot">
-        <div class="pill" id="status-pill" role="status"><span class="dot loading" id="ai-dot"></span><span class="txt" id="ai-text"></span></div>
+        <button class="pill" id="status-pill" type="button" aria-live="polite"><span class="dot loading" id="ai-dot"></span><span class="txt" id="ai-text"></span></button>
+        <button class="icon-btn" id="device-btn" type="button" data-i18n-aria="device" aria-label="Este equipo"></button>
         <button class="icon-btn" id="audit-btn" type="button" data-i18n-aria="audit" aria-label="Auditoría"></button>
         <button class="icon-btn txt-btn" id="lang-btn" type="button" aria-label="Idioma / Language">ES</button>
         <button class="icon-btn" id="theme-btn" type="button" data-i18n-aria="theme" aria-label="Cambiar tema"></button>
@@ -135,6 +136,49 @@
       <button class="btn danger" id="audit-clear" type="button" data-i18n="audit_clear">Borrar registro</button>
       <button class="btn primary" value="close" data-i18n="close">Cerrar</button>
     </div>
+  </form>
+</dialog>
+<dialog id="dlg-device" aria-labelledby="device-title">
+  <form method="dialog" class="dlg">
+    <h2 id="device-title" data-i18n="device">Este equipo</h2>
+    <p class="hint" id="device-remote" hidden data-i18n="remote_note"></p>
+    <div id="device-body" class="dev-body">
+      <section class="dev">
+        <h3 data-i18n="key_title">Clave de Gemini</h3>
+        <p class="hint" data-i18n="key_hint"></p>
+        <p class="dev-state" id="key-state"></p>
+        <div class="dev-row" id="gem-row" hidden>
+          <button class="btn" id="gem-check" type="button" data-i18n="gem_check">Probar conexión</button>
+          <button class="btn ghost" id="gem-check-img" type="button" data-i18n="gem_check_img">Probar también una imagen</button>
+        </div>
+        <div id="gem-result" class="dev-body" hidden></div>
+        <div class="dev-row" id="key-row">
+          <input id="key-input" type="password" autocomplete="off" spellcheck="false" data-i18n-ph="key_ph" data-i18n-aria="key_title">
+          <button class="btn primary" id="key-save" type="button" data-i18n="key_save">Guardar</button>
+          <button class="btn danger" id="key-remove" type="button" data-i18n="key_remove">Quitar</button>
+        </div>
+      </section>
+      <section class="dev">
+        <h3 data-i18n="ai_title">IA local</h3>
+        <p class="dev-state" id="dev-ai-state"></p>
+        <progress id="dl-bar" max="1" value="0" hidden></progress>
+        <div class="dev-row">
+          <button class="btn primary" id="dl-start" type="button" data-i18n="ai_download" hidden></button>
+          <button class="btn" id="dl-cancel" type="button" data-i18n="ai_cancel" hidden></button>
+        </div>
+      </section>
+      <section class="dev">
+        <h3 data-i18n="wifi_title">Acceso por wifi</h3>
+        <p class="hint" data-i18n="wifi_hint"></p>
+        <div class="seg dev-seg" id="seg-lan" role="radiogroup">
+          <button type="button" role="radio" data-v="on" data-i18n="on">Activado</button>
+          <button type="button" role="radio" data-v="off" data-i18n="off">Apagado</button>
+        </div>
+        <p class="note" id="lan-restart" hidden data-i18n="wifi_restart"></p>
+        <div id="lan-links" class="dev-body"></div>
+      </section>
+    </div>
+    <div class="dlg-actions"><button class="btn primary" value="close" data-i18n="close">Cerrar</button></div>
   </form>
 </dialog>
 <div id="toasts" aria-live="polite"></div>

@@ -1,4 +1,4 @@
-// GatePilot (piloto): interfaz local con el lenguaje visual de DataPilot.
+// BrandGate (piloto): interfaz local con el lenguaje visual de DataPilot.
 // Sin dependencias ni recursos externos (CSP estricta). Todo texto dinámico entra con textContent / nodos DOM.
 (() => {
   'use strict';
@@ -22,7 +22,7 @@
       st_permitir: 'Limpio', st_avisar: 'Con avisos', st_ofuscar: 'Protegido', st_confirmar: 'Requiere tu decisión', st_bloquear: 'Bloqueado',
       step_title: 'Revisión de la aduana', chip_analyzing: 'Revisando…', chip_waiting: 'Esperando tu aprobación', chip_blocked: 'Bloqueado', chip_sending: 'Enviando…',
       chip_sent: 'Enviado', chip_cancel: 'Cancelado', chip_error: 'Con error',
-      approve_demo: 'GatePilot quiere enviar este texto al proveedor de demostración.', approve_gemini: 'GatePilot quiere enviar este texto a Gemini.',
+      approve_demo: 'BrandGate quiere enviar este texto al proveedor de demostración.', approve_gemini: 'BrandGate quiere enviar este texto a Gemini.',
       approve_hint: 'Revísalo antes de aceptar.', blocked_hint: 'Quita o reemplaza los datos marcados y vuelve a revisar.',
       btn_cancel: 'Cancelar', btn_send: 'Enviar', btn_edit: 'Editar pedido', sent_ok: 'Enviado y respuesta recibida', cancelled: 'Cancelaste este envío. Nada salió de tu equipo.',
       g_dato: 'Datos', g_legal: 'Avisos legales', g_calidad: 'Calidad del pedido', questions_title: 'Para mejorar tu pedido', questions_hint: 'Elige una pregunta: se agrega a tu pedido para que lo completes.',
@@ -36,11 +36,27 @@
       view_markers: 'Ver con marcadores', view_restored: 'Ver con los datos restituidos', demo_note: 'Respuesta de demostración: no viene de Gemini. Sirve para ver cómo se restituyen los datos.',
       no_image: 'Pediste una imagen, pero el modelo respondió solo con texto. Prueba con otro modelo (los de imagen llevan «image» en el nombre) o revisa si tu plan los incluye. Modelo usado:',
       ai_image: 'Imagen generada por IA', demo_image: 'Ilustración de demostración · no es una imagen de Gemini', unresolved: 'Marcadores que no se pudieron restituir: ', restored_note: 'Los datos protegidos se restituyeron en tu equipo.',
-      disclaimer: 'GatePilot reduce riesgos pero no es infalible ni asesoramiento legal. Los datos personales se detectan con reglas simples; la IA local solo reescribe pedidos de imagen.',
+      disclaimer: 'BrandGate reduce riesgos pero no es infalible ni asesoramiento legal. Los datos personales se detectan con reglas simples; la IA local solo reescribe pedidos de imagen.',
       audit_title: 'Auditoría local', audit_hint: 'Qué salió de tu computadora y por qué. No se guardan los datos personales, solo categorías y una huella del texto.',
       audit_empty: 'Todavía no hay envíos registrados.', audit_clear: 'Borrar registro', audit_clear_q: '¿Borrar todo el registro de auditoría?', close: 'Cerrar',
       c_when: 'Fecha', c_mode: 'Modo', c_decision: 'Decisión', c_cats: 'Categorías', c_sent: 'Enviado', yes: 'Sí', no: 'No',
-      error_generic: 'No se pudo completar la operación.', no_key_hint: 'No hay clave de Gemini en este equipo (configura GEMINI_API_KEY y reinicia).', no_token: 'Falta el token de sesión. Abre la dirección completa que mostró el programa al arrancar.',
+      error_generic: 'No se pudo completar la operación.', no_key_hint: 'Todavía no hay clave de Gemini: agrégala en «Este equipo».',
+      device: 'Este equipo', remote_note: 'Estos ajustes solo se cambian desde la computadora donde corre BrandGate.',
+      gem_check: 'Probar conexión', gem_check_img: 'Probar también una imagen', gem_checking: 'Probando… (los modelos nuevos pueden tardar hasta un minuto)',
+      gc_no_key: 'No hay clave guardada.', gc_models: 'Clave aceptada: {n} modelos disponibles.', gc_models_fail: 'La clave no obtuvo la lista de modelos: {e}',
+      gc_text_ok: 'Texto: respondió {m} en {s} s.', gc_text_fail: 'Texto: {e}', gc_img_models: 'Modelos de imagen en tu lista: {m}.', gc_img_none: 'Tu clave no lista modelos de imagen.',
+      gc_img_ok: 'Imagen: la generó {m} en {s} s.', gc_img_text: 'Imagen: {m} respondió solo con texto.', gc_img_fail: 'Imagen: {e}',
+      gc_plan: 'Según la documentación de Google, las imágenes de Gemini no están en el plan gratuito.',
+      key_title: 'Clave de Gemini', key_hint: 'Se guarda en el llavero de tu sistema, nunca en archivos. Se consigue gratis en Google AI Studio.', key_ph: 'Pega aquí tu clave',
+      key_save: 'Guardar', key_remove: 'Quitar', key_saved: 'Hay una clave guardada en el llavero.', key_env: 'Se usa la clave definida en el sistema.', key_dotenv: 'Se usa la clave del archivo .env.', key_none: 'Todavía no hay clave: solo funciona el modo Demostración.',
+      key_bad: 'Eso no parece una clave válida.', key_fail: 'No pude usar el llavero del sistema.', key_ok: 'Clave guardada', key_remove_q: '¿Quitar la clave de Gemini de este equipo?',
+      ai_title: 'IA local', ai_download: 'Descargar el modelo (4,7 GB)', ai_download_q: '¿Descargar el modelo de la IA local (4,7 GB) desde Hugging Face? Después funciona sin conexión.', ai_cancel: 'Cancelar descarga',
+      dl_downloading: 'Descargando el modelo', dl_verifying: 'Comprobando el archivo', dl_cancelled: 'Descarga cancelada: se retoma donde quedó.', dl_done: 'Modelo descargado',
+      wifi_title: 'Acceso por wifi', wifi_hint: 'Para abrir BrandGate desde tu teléfono u otra computadora del mismo wifi. Quien tenga el enlace puede usar BrandGate y tu clave de Gemini, y el enlace viaja sin cifrar: úsalo solo en una red de confianza.',
+      wifi_restart: 'Se aplica cuando cierres y vuelvas a abrir BrandGate.', wifi_links: 'Abre este enlace en el otro dispositivo. Cambia cada vez que abres BrandGate.', wifi_none: 'No encontré una red wifi en esta computadora.',
+      conn_pill_badlink: 'Enlace vencido', conn_pill_offline: 'Sin conexión con BrandGate',
+      conn_badlink: 'Este enlace ya no sirve: BrandGate crea uno nuevo cada vez que se abre. Copia el enlace actual en la computadora principal, en «Este equipo» → «Acceso por wifi».',
+      conn_offline: 'No hay conexión con BrandGate. Comprueba que siga abierto en la computadora principal y que estés en el mismo wifi.',
       b_goal: 'Objetivo', b_audience: 'Audiencia', b_product: 'Producto / servicio', b_channel: 'Canal y formato', b_tone: 'Tono', b_cta: 'Llamado a la acción', b_limits: 'Restricciones', b_language: 'Idioma',
       morning: 'Buenos días', afternoon: 'Buenas tardes', evening: 'Buenas noches', hero_q: '¿Qué le pedimos hoy a la IA?', chars_note: 'líneas',
     },
@@ -61,7 +77,7 @@
       st_permitir: 'Clean', st_avisar: 'With notices', st_ofuscar: 'Protected', st_confirmar: 'Needs your decision', st_bloquear: 'Blocked',
       step_title: 'Customs review', chip_analyzing: 'Checking…', chip_waiting: 'Waiting for your approval', chip_blocked: 'Blocked', chip_sending: 'Sending…',
       chip_sent: 'Sent', chip_cancel: 'Cancelled', chip_error: 'Error',
-      approve_demo: 'GatePilot wants to send this text to the demo provider.', approve_gemini: 'GatePilot wants to send this text to Gemini.',
+      approve_demo: 'BrandGate wants to send this text to the demo provider.', approve_gemini: 'BrandGate wants to send this text to Gemini.',
       approve_hint: 'Review it before accepting.', blocked_hint: 'Remove or replace the flagged data and review again.',
       btn_cancel: 'Cancel', btn_send: 'Send', btn_edit: 'Edit request', sent_ok: 'Sent and response received', cancelled: 'You cancelled this send. Nothing left your computer.',
       g_dato: 'Data', g_legal: 'Legal notices', g_calidad: 'Request quality', questions_title: 'To improve your request', questions_hint: 'Pick a question: it is added to your request for you to complete.',
@@ -75,11 +91,27 @@
       view_markers: 'View with markers', view_restored: 'View with restored data', demo_note: 'Demo response: it does not come from Gemini. It shows how data is restored.',
       no_image: 'You asked for an image, but the model answered with text only. Try another model (image models have “image” in the name) or check whether your plan includes them. Model used:',
       ai_image: 'AI-generated image', demo_image: 'Demo illustration · not a Gemini image', unresolved: 'Markers that could not be restored: ', restored_note: 'Protected data was restored on your computer.',
-      disclaimer: 'GatePilot reduces risk but is not infallible nor legal advice. Personal data is detected with simple rules; the local AI only rewrites image requests.',
+      disclaimer: 'BrandGate reduces risk but is not infallible nor legal advice. Personal data is detected with simple rules; the local AI only rewrites image requests.',
       audit_title: 'Local audit', audit_hint: 'What left your computer and why. Personal data is not stored, only categories and a fingerprint of the text.',
       audit_empty: 'No sends recorded yet.', audit_clear: 'Clear log', audit_clear_q: 'Clear the whole audit log?', close: 'Close',
       c_when: 'Date', c_mode: 'Mode', c_decision: 'Decision', c_cats: 'Categories', c_sent: 'Sent', yes: 'Yes', no: 'No',
-      error_generic: 'The operation could not be completed.', no_key_hint: 'There is no Gemini key on this computer (set GEMINI_API_KEY and restart).', no_token: 'The session token is missing. Open the full address shown when the program started.',
+      error_generic: 'The operation could not be completed.', no_key_hint: 'There is no Gemini key yet: add it under “This computer”.',
+      device: 'This computer', remote_note: 'These settings can only be changed on the computer running BrandGate.',
+      gem_check: 'Test connection', gem_check_img: 'Also test an image', gem_checking: 'Testing… (the newest models can take up to a minute)',
+      gc_no_key: 'No key saved.', gc_models: 'Key accepted: {n} models available.', gc_models_fail: 'The key could not list models: {e}',
+      gc_text_ok: 'Text: {m} answered in {s} s.', gc_text_fail: 'Text: {e}', gc_img_models: 'Image models in your list: {m}.', gc_img_none: 'Your key lists no image models.',
+      gc_img_ok: 'Image: {m} generated it in {s} s.', gc_img_text: 'Image: {m} answered with text only.', gc_img_fail: 'Image: {e}',
+      gc_plan: "According to Google's documentation, Gemini images are not in the free plan.",
+      key_title: 'Gemini key', key_hint: 'Stored in your system keychain, never in files. You can get one for free in Google AI Studio.', key_ph: 'Paste your key here',
+      key_save: 'Save', key_remove: 'Remove', key_saved: 'A key is saved in the keychain.', key_env: 'Using the key defined in the system environment.', key_dotenv: 'Using the key from the .env file.', key_none: 'No key yet: only Demo mode works.',
+      key_bad: 'That does not look like a valid key.', key_fail: 'I could not use the system keychain.', key_ok: 'Key saved', key_remove_q: 'Remove the Gemini key from this computer?',
+      ai_title: 'Local AI', ai_download: 'Download the model (4.7 GB)', ai_download_q: 'Download the local AI model (4.7 GB) from Hugging Face? Afterwards it works offline.', ai_cancel: 'Cancel download',
+      dl_downloading: 'Downloading the model', dl_verifying: 'Checking the file', dl_cancelled: 'Download cancelled: it resumes where it stopped.', dl_done: 'Model downloaded',
+      wifi_title: 'Wi-Fi access', wifi_hint: 'Open BrandGate from your phone or another computer on the same Wi-Fi. Anyone with the link can use BrandGate and your Gemini key, and the link travels unencrypted: use it only on a trusted network.',
+      wifi_restart: 'It applies after you close and reopen BrandGate.', wifi_links: 'Open this link on the other device. It changes every time you open BrandGate.', wifi_none: 'I found no Wi-Fi network on this computer.',
+      conn_pill_badlink: 'Link expired', conn_pill_offline: 'No connection to BrandGate',
+      conn_badlink: 'This link no longer works: BrandGate creates a new one every time it opens. Copy the current link on the main computer, under “This computer” → “Wi-Fi access”.',
+      conn_offline: 'No connection to BrandGate. Check that it is still open on the main computer and that you are on the same Wi-Fi.',
       b_goal: 'Goal', b_audience: 'Audience', b_product: 'Product / service', b_channel: 'Channel and format', b_tone: 'Tone', b_cta: 'Call to action', b_limits: 'Restrictions', b_language: 'Language',
       morning: 'Good morning', afternoon: 'Good afternoon', evening: 'Good evening', hero_q: 'What do we ask the AI today?', chars_note: 'lines',
     },
@@ -109,6 +141,8 @@
 
   const ICONS = {
     shield: ['M12 3 4.5 6v5.5c0 4.6 3.2 7.6 7.5 9.5 4.3-1.9 7.5-4.9 7.5-9.5V6z'],
+    // BrandGate: una M hecha con dos arcos (dos puertas); el segundo, en ámbar. Cuadrícula de 160, recortada alrededor de la M.
+    logo: { box: '30 31.5 100 100', w: 9, paths: [{ d: 'M42 110V72a19 19 0 0 1 38 0V110' }, { d: 'M80 72a19 19 0 0 1 38 0V110', c: '#F5A524' }] },
     shieldcheck: ['M12 3 4.5 6v5.5c0 4.6 3.2 7.6 7.5 9.5 4.3-1.9 7.5-4.9 7.5-9.5V6z', 'm8.8 12 2.4 2.4 4.2-4.8'],
     plus: ['M12 5v14M5 12h14'],
     sidebar: ['M4 5h16v14H4zM9 5v14'],
@@ -127,16 +161,20 @@
     pencil: ['M4 20h4l10.5-10.5a2.8 2.8 0 0 0-4-4L4 16z'],
     sparkle: ['M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z'],
     sliders: ['M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1', 'M15 5v4M9 10v4M17 15v4'],
+    device: ['M3 5h18v11H3z', 'M8 20h8M12 16v4'],
   };
   function ico(name, cls = '') {
     const ns = 'http://www.w3.org/2000/svg';
     const svg = document.createElementNS(ns, 'svg');
-    svg.setAttribute('viewBox', '0 0 24 24');
+    const def = ICONS[name] || [];
+    const custom = !Array.isArray(def); // los iconos de marca traen su propia cuadrícula, trazo y colores
+    svg.setAttribute('viewBox', custom ? def.box : '0 0 24 24');
     svg.setAttribute('class', 'ico ' + cls);
     svg.setAttribute('aria-hidden', 'true');
-    for (const d of ICONS[name] || []) {
+    for (const item of custom ? def.paths : def) {
       const p = document.createElementNS(ns, 'path');
-      p.setAttribute('d', d);
+      p.setAttribute('d', custom ? item.d : item);
+      if (custom) { p.setAttribute('stroke-width', String(def.w)); if (item.c) p.setAttribute('stroke', item.c); }
       svg.append(p);
     }
     return svg;
@@ -145,20 +183,43 @@
 
   const S = {
     token: null, lang: 'es', theme: 'dark', cfg: null, examples: [], turns: [], conv: uid(), mode: 'demo', model: '',
-    draft: null, draftText: '', draftId: 0, english: store.get('gp-english') !== 'off',
+    draft: null, draftText: '', draftId: 0, english: store.get('gp-english') !== 'off', conn: null,
   };
   const L = () => T[S.lang];
 
   /* ------------------------------------------------------------------ API */
   async function api(path, { method = 'GET', body } = {}) {
-    const res = await fetch(path, {
-      method,
-      headers: { 'x-gatepilot-token': S.token, ...(body ? { 'Content-Type': 'application/json' } : {}) },
-      body: body ? JSON.stringify(body) : undefined,
-    });
+    let res;
+    try {
+      res = await fetch(path, {
+        method,
+        headers: { 'x-gatepilot-token': S.token, ...(body ? { 'Content-Type': 'application/json' } : {}) },
+        body: body ? JSON.stringify(body) : undefined,
+      });
+    } catch { setConn('offline'); return { ok: false, status: 0, data: null }; }
+    setConn(res.status === 401 ? 'badlink' : null);
     let data = null;
     try { data = await res.json(); } catch { /* sin cuerpo */ }
     return { ok: res.ok, status: res.status, data };
+  }
+  /* Si el enlace venció o el programa no responde, se dice claro (antes parecía que la IA local estaba apagada). */
+  function setConn(c) {
+    if (S.conn === c) return;
+    S.conn = c;
+    renderAi(); renderHero(); updateSend();
+    if (c && S.turns.length) toast(L()['conn_' + c]);
+  }
+  async function copyText(txt) {
+    try {
+      if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(txt);
+      else { // por wifi (http) el navegador no entrega el portapapeles
+        const ta = h('textarea', { class: 'offscreen', 'aria-hidden': 'true' });
+        ta.value = txt; (document.querySelector('dialog[open]') || document.body).append(ta); ta.select();
+        const ok = document.execCommand('copy'); ta.remove();
+        if (!ok) throw new Error('copy');
+      }
+      toast(L().copied);
+    } catch { toast(L().error_generic); }
   }
   function toast(msg) {
     const box = $('#toasts');
@@ -293,10 +354,11 @@
     const hero = $('#hero');
     hero.hidden = S.turns.length > 0;
     if (S.turns.length) return;
+    if (S.conn) { put(hero, h('span', { class: 'mark' }, ico('alert')), h('h1', { text: L()['conn_pill_' + S.conn] }), h('p', { text: L()['conn_' + S.conn] })); return; }
     const hr = new Date().getHours();
     const greet = hr < 12 ? L().morning : hr < 20 ? L().afternoon : L().evening;
     hero.textContent = '';
-    hero.append(h('span', { class: 'mark' }, ico('shieldcheck')), h('h1', { text: `${greet}. ${L().hero_q}` }), h('p', { text: L().hero_p }));
+    hero.append(h('span', { class: 'mark' }, ico('logo')), h('h1', { text: `${greet}. ${L().hero_q}` }), h('p', { text: L().hero_p }));
     const grid = h('div', { class: 'suggestions' });
     for (const id of FEATURED) {
       const ex = S.examples.find((e) => e.id === id);
@@ -315,6 +377,7 @@
     for (const b of $$('#seg-english button')) b.setAttribute('aria-checked', String(b.dataset.v === (S.english ? 'on' : 'off')));
   }
   function renderAi() {
+    if (S.conn) { $('#ai-dot').className = 'dot err'; $('#ai-text').textContent = L()['conn_pill_' + S.conn]; $('#status-pill').title = L()['conn_' + S.conn]; return; }
     const ai = (S.cfg && S.cfg.ai_local) || { status: 'off' };
     const map = { ready: ['ok', 'ai_ready'], loading: ['loading', 'ai_loading'], idle: ['loading', 'ai_loading'], absent: ['warn', 'ai_absent'], error: ['err', 'ai_error'], off: ['warn', 'ai_off'] };
     const [dot, key] = map[ai.status] || map.off;
@@ -527,7 +590,7 @@
       const pre = h('pre');
       const counts = tokenized(a.sanitized_text, pre);
       const en = turn.english;
-      const copyBtn = (txt) => h('button', { class: 'icon-btn', type: 'button', 'aria-label': L().copy, title: L().copy, onclick: async () => { try { await navigator.clipboard.writeText(txt); toast(L().copied); } catch { toast(L().error_generic); } } }, ico('copy', 'sm'));
+      const copyBtn = (txt) => h('button', { class: 'icon-btn', type: 'button', 'aria-label': L().copy, title: L().copy, onclick: () => copyText(txt) }, ico('copy', 'sm'));
       pad.append(h('div', { class: 'sec-title' }, en && en.phase === 'ok' ? L().sent_title_es : L().sent_title,
         counts.prot || counts.blk ? h('span', { class: 'count', text: `${counts.prot} ${L().protected} · ${counts.blk} ${L().blocked}` }) : null),
       h('div', { class: 'code' }, h('div', { class: 'code-head' }, h('span', { text: L().sent_label }), copyBtn(a.sanitized_text)), pre));
@@ -572,7 +635,7 @@
     if (r.unresolved.length) box.append(h('div', { class: 'notice warn' }, ico('alert', 'sm'), h('div', { text: L().unresolved + r.unresolved.join(', ') })));
     const hasRestored = r.segments.some((p) => p.t === 'restored');
     const tools = h('div', { class: 'assist-tools' });
-    tools.append(h('button', { class: 'btn sm ghost', type: 'button', onclick: async () => { try { await navigator.clipboard.writeText(r.response); toast(L().copied); } catch { toast(L().error_generic); } } }, ico('copy', 'sm'), L().copy));
+    tools.append(h('button', { class: 'btn sm ghost', type: 'button', onclick: () => copyText(r.response) }, ico('copy', 'sm'), L().copy));
     if (hasRestored) {
       tools.append(h('button', { class: 'btn sm ghost', type: 'button', text: turn.markers ? L().view_restored : L().view_markers, onclick: () => { turn.markers = !turn.markers; renderThread(); } }));
       if (!turn.markers) tools.append(h('span', { text: L().restored_note }));
@@ -624,7 +687,7 @@
     ta.style.height = 'auto';
     ta.style.height = Math.min(ta.scrollHeight, 220) + 'px';
   }
-  function updateSend() { $('#send').disabled = !$('#input').value.trim(); }
+  function updateSend() { $('#send').disabled = !$('#input').value.trim() || !!S.conn; }
   const lastReview = () => [...S.turns].reverse().find((t) => t.phase === 'review');
 
   async function openAudit() {
@@ -657,7 +720,7 @@
   }
   async function setMode(mode) {
     if (mode === 'gemini') {
-      if (!S.cfg.gemini_key_present) { toast(L().no_key_hint); return; }
+      if (!S.cfg.gemini_key_present) { toast(L().no_key_hint); openDevice(); return; }
       const r = await api('/api/models');
       const msel = $('#model');
       msel.textContent = '';
@@ -684,6 +747,112 @@
     renderHero(); renderThread(); renderLive(); $('#input').focus();
   }
 
+  /* ------------------------------------------------------------------ este equipo: clave, IA local y wifi */
+  let dl = null, dlTimer;
+  const dlRunning = () => !!dl && (dl.state === 'downloading' || dl.state === 'verifying');
+  function renderDevice() {
+    const c = S.cfg;
+    if (!c) return;
+    $('#device-remote').hidden = c.local_client; $('#device-body').hidden = !c.local_client;
+    const src = c.gemini_key_source;
+    $('#key-state').textContent = src === 'env' ? L().key_env : src === 'dotenv' ? L().key_dotenv : src === 'keyring' ? L().key_saved : L().key_none;
+    $('#key-row').hidden = src === 'env' || src === 'dotenv'; $('#key-remove').hidden = src !== 'keyring'; $('#gem-row').hidden = !src;
+    const ai = c.ai_local;
+    const names = { ready: 'ai_ready', loading: 'ai_loading', idle: 'ai_loading', absent: 'ai_absent', error: 'ai_error', off: 'ai_off' };
+    let text = L()[names[ai.status] || 'ai_off'] + (ai.model ? ` · ${ai.model}` : '') + (ai.detail ? `. ${ai.detail}` : '');
+    if (dlRunning()) text = `${L()['dl_' + dl.state]} · ${(dl.done / 1e9).toFixed(2)} / ${(dl.total / 1e9).toFixed(2)} GB`;
+    else if (dl && dl.state === 'error') text = dl.error;
+    else if (dl && dl.state === 'cancelled') text = L().dl_cancelled;
+    $('#dev-ai-state').textContent = text;
+    $('#dl-bar').hidden = !dlRunning(); if (dlRunning()) $('#dl-bar').value = dl.done / dl.total;
+    $('#dl-start').hidden = !ai.can_download || dlRunning(); $('#dl-cancel').hidden = !dlRunning();
+    for (const b of $$('#seg-lan button')) b.setAttribute('aria-checked', String(b.dataset.v === (c.lan.enabled ? 'on' : 'off')));
+    $('#lan-restart').hidden = c.lan.enabled === c.lan.active;
+    const links = $('#lan-links');
+    links.textContent = '';
+    if (c.lan.active) {
+      links.append(h('p', { class: 'hint', text: c.lan.urls.length ? L().wifi_links : L().wifi_none }));
+      for (const u of c.lan.urls) links.append(h('div', { class: 'dev-row' }, h('code', { text: u }), h('button', { class: 'btn sm', type: 'button', text: L().copy, onclick: () => copyText(u) })));
+    }
+  }
+  async function refreshState() {
+    const st = await api('/api/state');
+    if (st.ok) { S.cfg = st.data; renderSettings(); renderForcedNote(); renderAi(); renderDevice(); pollAi(); }
+    return st.ok;
+  }
+  async function openDevice() {
+    if (!(await refreshState())) return;
+    if (S.cfg.local_client) { const r = await api('/api/model'); if (r.ok) dl = r.data.state === 'idle' ? null : r.data; }
+    renderDevice(); pollDownload();
+    if (!$('#dlg-device').open) $('#dlg-device').showModal();
+  }
+  function pollDownload() {
+    clearTimeout(dlTimer);
+    if (!dlRunning()) return;
+    dlTimer = setTimeout(async () => {
+      const r = await api('/api/model');
+      if (r.ok) { dl = r.data; renderDevice(); if (dl.state === 'done') { toast(L().dl_done); await refreshState(); } }
+      pollDownload();
+    }, 1000);
+  }
+  async function startDownload() {
+    if (!window.confirm(L().ai_download_q)) return;
+    const r = await api('/api/model/download', { method: 'POST' });
+    if (!r.ok) { toast(L().error_generic); return; }
+    dl = r.data; renderDevice(); pollDownload();
+  }
+  async function saveKey(method) {
+    const input = $('#key-input');
+    if (method === 'POST' && !input.value.trim()) return;
+    if (method === 'DELETE' && !window.confirm(L().key_remove_q)) return;
+    const r = await api('/api/key', { method, body: method === 'POST' ? { key: input.value } : undefined });
+    if (!r.ok) { toast(r.data && r.data.code === 'bad_key' ? L().key_bad : L().key_fail); return; }
+    input.value = ''; S.cfg = r.data; renderDevice(); renderSettings();
+    if (method === 'POST') toast(L().key_ok); else if (S.mode === 'gemini') setMode('demo');
+  }
+  const fill = (t, v) => t.replace(/\{(\w)\}/g, (_, k) => v[k]);
+  async function checkGemini(image) {
+    const box = $('#gem-result'), buttons = [$('#gem-check'), $('#gem-check-img')];
+    buttons.forEach((b) => { b.disabled = true; });
+    box.hidden = false; put(box, h('div', { class: 'dev-state', text: L().gem_checking }));
+    const r = await api('/api/gemini/check', { method: 'POST', body: { image } });
+    buttons.forEach((b) => { b.disabled = false; });
+    if (!r.ok) { put(box, h('div', { class: 'dev-state', text: L().error_generic })); return; }
+    const d = r.data, rows = [];
+    const row = (ok, text) => rows.push(h('div', { class: 'dev-state' }, h('b', { text: ok === null ? '' : ok ? '✓ ' : '✗ ' }), text));
+    if (d.error === 'no_key') row(false, L().gc_no_key);
+    else if (d.stage === 'models') row(false, fill(L().gc_models_fail, { e: d.error }));
+    else {
+      row(true, fill(L().gc_models, { n: d.models }));
+      row(d.text.ok, d.text.ok ? fill(L().gc_text_ok, { m: d.text.model, s: (d.text.ms / 1000).toFixed(1) }) : fill(L().gc_text_fail, { e: d.text.error }));
+      row(null, d.image_models.length ? fill(L().gc_img_models, { m: d.image_models.join(', ') }) : L().gc_img_none);
+      if (d.image) {
+        const i = d.image;
+        row(i.ok, i.ok ? fill(L().gc_img_ok, { m: i.model, s: (i.ms / 1000).toFixed(1) }) : i.text_only ? fill(L().gc_img_text, { m: i.model }) : fill(L().gc_img_fail, { e: i.error }));
+        if (!i.ok && (i.status === 429 || i.status === 403)) row(null, L().gc_plan);
+      }
+    }
+    put(box, ...rows);
+  }
+  async function setLan(on) {
+    const r = await api('/api/settings', { method: 'POST', body: { lan: on } });
+    if (!r.ok) { toast(L().error_generic); return; }
+    S.cfg = r.data; renderDevice();
+  }
+  function wireDevice() {
+    $('#device-btn').addEventListener('click', openDevice);
+    $('#status-pill').addEventListener('click', openDevice);
+    $('#key-save').addEventListener('click', () => saveKey('POST'));
+    $('#key-remove').addEventListener('click', () => saveKey('DELETE'));
+    $('#gem-check').addEventListener('click', () => checkGemini(false));
+    $('#gem-check-img').addEventListener('click', () => checkGemini(true));
+    $('#key-input').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); saveKey('POST'); } });
+    $('#dl-start').addEventListener('click', startDownload);
+    $('#dl-cancel').addEventListener('click', async () => { const r = await api('/api/model/cancel', { method: 'POST' }); if (r.ok) { dl = r.data; renderDevice(); pollDownload(); } });
+    for (const b of $$('#seg-lan button')) b.addEventListener('click', () => setLan(b.dataset.v === 'on'));
+    $('#dlg-device').addEventListener('close', () => { $('#key-input').value = ''; });
+  }
+
   /* ------------------------------------------------------------------ arranque */
   function wire() {
     const ta = $('#input');
@@ -694,7 +863,7 @@
     $('#composer').addEventListener('submit', (e) => { e.preventDefault(); const t = ta.value.trim(); if (t) submit(ta.value); });
     document.addEventListener('keydown', (e) => {
       const turn = lastReview();
-      if (!turn) return;
+      if (!turn || $('#dlg-device').open) return;
       if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') { e.preventDefault(); approve(turn); }
       else if (e.key === 'Escape' && !$('#dlg-audit').open) { cancelTurn(turn); }
     });
@@ -723,18 +892,18 @@
   }
 
   async function init() {
-    put('#brand-mark', ico('shieldcheck'));
-    put('#sb-open', ico('sidebar')); put('#sb-close', ico('sidebar')); put('#audit-btn', ico('list')); put('#brief-btn', ico('sliders')); put('#send', ico('arrowup'));
+    put('#brand-mark', ico('logo'));
+    put('#sb-open', ico('sidebar')); put('#sb-close', ico('sidebar')); put('#audit-btn', ico('list')); put('#brief-btn', ico('sliders')); put('#send', ico('arrowup')); put('#device-btn', ico('device'));
     const fromUrl = new URLSearchParams(location.search).get('t');
     if (fromUrl) { store.set('gp-token', fromUrl, true); history.replaceState(null, '', location.pathname); }
     S.token = fromUrl || store.get('gp-token', true);
     S.lang = store.get('gp-lang') || ((navigator.language || 'es').toLowerCase().startsWith('en') ? 'en' : 'es');
     S.theme = document.documentElement.getAttribute('data-theme') || 'dark';
     setSidebar(!narrow());
-    applyTheme(); wire();
-    if (!S.token) { applyLang(); toast(L().no_token); put('#hero', h('p', { text: L().no_token })); return; }
+    applyTheme(); wire(); wireDevice();
+    if (!S.token) { applyLang(); setConn('badlink'); return; }
     const [st, ex] = await Promise.all([api('/api/state'), api('/api/examples')]);
-    if (!st.ok) { applyLang(); put('#hero', h('p', { text: L().no_token })); return; }
+    if (!st.ok) { applyLang(); setConn(st.status === 0 ? 'offline' : 'badlink'); return; }
     S.cfg = st.data; S.examples = ex.data || [];
     applyLang(); pollAi();
     $('#input').focus();
