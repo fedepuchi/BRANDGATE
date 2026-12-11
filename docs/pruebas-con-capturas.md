@@ -110,7 +110,7 @@ Un pedido con un token falso queda «Bloqueado»: el dato se reemplaza por [BLOQ
 
 ## Windows
 
-El instalador de Windows se está construyendo en GitHub Actions; el resultado va aparte.
+El instalador de Windows (BrandGate-Setup-0.0.2.exe, 442 MB) se construyó en GitHub Actions el 11 de diciembre de 2026 (ejecución 48850111338, unos 12 minutos) y salió bien al primer intento, con el autodiagnóstico del paquete sin GPU. SHA-256: f8659da6b3da1442836093c77ba0963f09a0594c5fd506cd49b77586a5707b02. Está sin firmar: SmartScreen puede avisar. Todavía no se instaló en una PC con Windows: falta esa prueba y la de «Diagnóstico».
 
 ## Pendiente
 
