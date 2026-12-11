@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "gatepilot"
-version = "0.0.1"
-description = "Aduana local entre las personas y las IA en la nube (piloto visual)"
+version = "0.0.2"
+description = "BrandGate: aduana local entre un equipo de marketing y las IA en la nube (piloto)"
 requires-python = ">=3.11"
 readme = "README.md"
 dependencies = [
@@ -17,6 +17,7 @@ dependencies = [
 
 [project.optional-dependencies]
 keyring = ["keyring>=25"]
+desktop = ["keyring>=25", "pywebview>=5.3"]  # ventana propia y llavero (apps instaladas)
 local-ai = ["llama-cpp-python>=0.3.4"]  # IA local; en Mac con Metal ver docs/piloto.md
 dev = ["pytest>=8", "ruff>=0.5"]
 

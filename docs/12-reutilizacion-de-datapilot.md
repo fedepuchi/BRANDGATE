@@ -3,6 +3,8 @@
 > **Estado:** **confirmado el 2026-11-18** ([F0.3](../plan/fase-0-fundamentos.md#f03--decidir-cómo-se-reutiliza-datapilot)) contra el código de DATAPILOT en el commit `527fb06` (2026-10-31, v0.3.0). Decisión: copiar ([ADR 0003](adr/0003-reutilizar-datapilot-por-copia.md), aceptado)
 > Referencia: repositorio privado `fedepuchi/DATAPILOT`.
 
+> **Copiado para las apps instalables (2026-12-02), desde el commit `1ac1acc` de DATAPILOT:** `model_download.py`, `instance.py`, el registro de las DLL de CUDA y el esquema de `packaging/` (Python incluido, lanzador de Windows, Inno Setup, `.app` y `.dmg`).
+
 ## Qué comparten y qué no
 
 |  | DATAPILOT | GatePilot |

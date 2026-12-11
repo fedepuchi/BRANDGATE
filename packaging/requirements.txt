@@ -1,0 +1,8 @@
+# Lo que va dentro de las apps instaladas (versiones fijadas: las que se probaron).
+# llama-cpp-python NO va acá: cada sistema usa su rueda con aceleración (ver build_macos.py y build_windows.py).
+fastapi==0.165.0
+uvicorn==0.54.0
+httpx==0.28.1
+pydantic==2.14.4
+keyring==25.7.0
+pywebview==6.2.1

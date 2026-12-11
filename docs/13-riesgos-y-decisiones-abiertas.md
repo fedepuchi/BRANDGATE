@@ -23,7 +23,7 @@
 | R15 | Las reglas de publicidad y de datos de contacto varían por país y cambian | Media | Medio | Paquetes versionados; revisión con abogado; mercados acotados | F5.1 |
 | R16 | Un copy generado afirma algo falso o ilegal y la app lo da por bueno | Media | Medio | La aduana avisa de promesas comprobables y de testimonios inventados; no valida el contenido de la respuesta y lo dice | F5.2, F6.2 |
 | R17 | El usuario manda una lista de contactos «de a poco» (por partes) y evita la detección de tabla | Media | Alto | Detección por conteo acumulado en la conversación; perfil Estricto; vista de «lo que se enviará» | F2.5 |
-| R18 | Los modelos de imagen de Gemini no están disponibles (o tienen una cuota mínima) en el plan gratuito | Media | Medio | Verificarlo en F1.4; si no hay acceso, el soporte queda listo y la generación de imágenes espera al plan de pago | F1.4 |
+| R18 | Los modelos de imagen de Gemini no están disponibles (o tienen una cuota mínima) en el plan gratuito | Media | Medio | **Según la documentación (2026-12-07) no hay modelos de imagen en el plan gratuito.** El soporte queda listo (dos APIs) y la app explica el error de cuota; la generación real espera al plan de pago. Falta confirmarlo con una clave real (`--check-gemini --image`) | F1.4 |
 | R19 | El modelo local reescribe un pedido de imagen y cambia el sentido (color mal descrito, detalle inventado) o deja pasar un dato | Media | Medio | La IA solo ve texto ya protegido; verificación por reglas (marcadores, hex, comillas, valores crudos, re-escaneo) con retorno al texto protegido; el usuario ve el prompt en inglés antes de enviar y puede apagar la función | F3.1, F3.4 |
 
 ## Decisiones abiertas

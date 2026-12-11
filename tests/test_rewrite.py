@@ -150,3 +150,51 @@ def test_rewrite_retries_when_the_slogan_was_translated():
     ai = FakeAI([bad, good])
     out = rewrite_for_image(ai, sanitized, vault=scratch, **ARGS)
     assert out.ok and out.prompt == good and len(ai.calls) == 2
+
+
+def test_verify_rejects_hex_colors_the_user_never_gave():
+    sanitized, scratch = prepared('Diseña un logo para "Heladería Polar", colores azul y blanco')
+    invented = 'A minimalist logo for "Heladería Polar" in the color #1E3A8A on white, clean flat vector shapes.'
+    assert verify(invented, sanitized=sanitized, vault=scratch, **ARGS) == "hex_invented"
+    named = 'A minimalist logo for "Heladería Polar" in blue and white, clean flat vector shapes.'
+    assert verify(named, sanitized=sanitized, vault=scratch, **ARGS) == "ok"
+
+
+def test_the_system_prompt_contains_no_concrete_hex_color_the_model_could_copy():
+    from gatepilot.rewrite import HEX_RX, SYSTEM
+
+    assert HEX_RX.findall(SYSTEM) == []
+
+
+def test_hex_codes_are_only_mentioned_to_the_model_when_the_user_gave_them():
+    ai = FakeAI(CUP_EN)
+    sanitized, scratch = prepared(CUP_ES)
+    rewrite_for_image(ai, sanitized, vault=scratch, **ARGS)
+    assert "hex" not in " ".join(ai.calls[0]).lower()
+    ai = FakeAI("A banner in the color #1E3A8A, clean layout, bold shapes, bright mood.")
+    sanitized, scratch = prepared("Crea un banner de verano, color #1E3A8A")
+    assert rewrite_for_image(ai, sanitized, vault=scratch, **ARGS).ok and "#1E3A8A" in ai.calls[0][1]
+
+
+def test_the_system_prompt_forbids_inventing_lettering_inside_the_image():
+    from gatepilot.rewrite import SYSTEM
+
+    assert "ONLY if the user wrote that exact text between double quotes" in SYSTEM and "text overlays" in SYSTEM
+
+
+def test_verify_rejects_lettering_the_user_never_asked_for():
+    sanitized, scratch = prepared("Genera una imagen de una taza de café, para un post de Café Cerro Verde")
+    invented = 'A steaming cup of coffee on a wooden table, the text "Café Cerro Verde" in script at the bottom, warm light.'
+    assert verify(invented, sanitized=sanitized, vault=scratch, **ARGS) == "quotes_invented"
+    plain = "A steaming cup of coffee on a wooden table, warm morning light, cozy mood, clean composition without any text."
+    assert verify(plain, sanitized=sanitized, vault=scratch, **ARGS) == "ok"
+
+
+def test_rewrite_retries_asking_for_no_text_when_lettering_was_invented():
+    sanitized, scratch = prepared("Genera una imagen de una taza de café, para un post de Café Cerro Verde")
+    bad = 'A cup of coffee on a table, the text "Café Cerro Verde" at the bottom, soft light, cozy mood, clean layout.'
+    good = "A cup of coffee on a wooden table, soft light, cozy mood, clean layout, no text anywhere in the image."
+    ai = FakeAI([bad, good])
+    out = rewrite_for_image(ai, sanitized, vault=scratch, **ARGS)
+    assert out.ok and out.prompt == good and len(ai.calls) == 2
+    assert "NO text" in ai.calls[1][1] and "NO text" not in ai.calls[0][1]

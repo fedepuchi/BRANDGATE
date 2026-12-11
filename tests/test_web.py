@@ -21,7 +21,7 @@ def client(tmp_path, monkeypatch):
 
 def test_index_and_static_are_served_with_strict_csp(client):
     r = client.get("/")
-    assert r.status_code == 200 and "GatePilot" in r.text
+    assert r.status_code == 200 and "BrandGate" in r.text
     assert "default-src 'self'" in r.headers["content-security-policy"]
     assert "unsafe-inline" not in r.headers["content-security-policy"]
     assert client.get("/static/app.js").status_code == 200
@@ -199,7 +199,8 @@ def ai_client(tmp_path, monkeypatch, ai):
 
 
 def test_state_reports_the_local_ai(tmp_path, monkeypatch, client):
-    assert client.get("/api/state", headers=H).json()["ai_local"] == {"available": False, "status": "off", "model": "", "detail": ""}
+    assert client.get("/api/state", headers=H).json()["ai_local"] == {
+        "available": False, "status": "off", "model": "", "detail": "", "can_download": False}
     c = ai_client(tmp_path, monkeypatch, FakeAI(CUP_EN))
     st = c.get("/api/state", headers=H).json()["ai_local"]
     assert st["available"] is True and st["status"] == "ready" and st["model"] == "fake-qwen"
@@ -283,3 +284,35 @@ def test_audit_fingerprint_is_of_the_text_that_actually_left(tmp_path, monkeypat
     c.post("/api/send", headers=H, json={"text": CUP_ES, "confirm": True})
     entry = c.get("/api/audit", headers=H).json()["entries"][0]
     assert entry["sha256"] == hashlib.sha256(CUP_EN.encode()).hexdigest()[:16] and entry["chars"] == len(CUP_EN)
+
+
+# --- acceso desde la red wifi (--lan) -----------------------------------------------------------------------
+
+def lan_client(tmp_path, hosts=("192.168.129.75", "Federico.local")):
+    app = create_app(token=TOKEN, home=tmp_path, port=PORT, extra_hosts=hosts)
+    return app
+
+
+def test_lan_hosts_are_allowed_only_when_listed(tmp_path):
+    app = lan_client(tmp_path)
+    for host in ("192.168.129.75", "federico.local", "FEDERICO.LOCAL"):
+        c = TestClient(app, base_url=f"http://{host}:{PORT}")
+        assert c.get("/api/state", headers=H).status_code == 200
+    for host in ("192.168.129.76", "evil.example", "10.0.0.5"):
+        c = TestClient(app, base_url=f"http://{host}:{PORT}")
+        assert c.get("/api/state", headers=H).status_code == 403
+    assert TestClient(app, base_url="http://192.168.129.75:9999").get("/api/state", headers=H).status_code == 403
+
+
+def test_lan_access_still_needs_the_token_and_a_matching_origin(tmp_path):
+    c = TestClient(lan_client(tmp_path), base_url=f"http://192.168.129.75:{PORT}")
+    assert c.get("/api/state").status_code == 401
+    assert c.get("/api/state", headers={"x-gatepilot-token": "mal"}).status_code == 401
+    assert c.get("/api/state", headers={**H, "origin": f"http://192.168.129.75:{PORT}"}).status_code == 200
+    assert c.get("/api/state", headers={**H, "origin": "http://evil.example"}).status_code == 403
+
+
+def test_without_lan_a_network_address_is_refused(tmp_path):
+    app = create_app(token=TOKEN, home=tmp_path, port=PORT)
+    c = TestClient(app, base_url=f"http://192.168.129.75:{PORT}")
+    assert c.get("/api/state", headers=H).status_code == 403

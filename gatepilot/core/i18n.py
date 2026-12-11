@@ -28,8 +28,8 @@ CATEGORIES: dict[str, tuple[str, str, str, str]] = {
     ),
     "identificador.nombre": (
         "Nombre de una persona", "Person name",
-        "Parece el nombre de una persona. Detección provisional: todavía no hay IA local.",
-        "Looks like a person's name. Provisional detection: there is no local AI yet.",
+        "Parece el nombre de una persona. Detección provisional: los nombres se detectan con reglas simples (la IA local aún no los revisa).",
+        "Looks like a person's name. Provisional detection: names are found with simple rules (the local AI does not check them yet).",
     ),
     "tecnico.ip": (
         "Dirección IP", "IP address",
@@ -174,6 +174,8 @@ UI_ERRORS: dict[str, tuple[str, str]] = {
     "confirm": ("Falta tu confirmación explícita para enviar.", "Your explicit confirmation to send is missing."),
     "no_key": ("No hay una clave de Gemini configurada en este equipo.", "No Gemini key is configured on this computer."),
     "provider": ("El proveedor no pudo responder: {detail}", "The provider could not answer: {detail}"),
+    "provider_image_plan": ("Puede que tu plan no incluya imágenes: según la documentación de Google, la generación de imágenes de Gemini no está en el plan gratuito. Pide el texto o la descripción, o pasa a un plan de pago.",
+                            "Your plan may not include images: according to Google's documentation, Gemini image generation is not in the free plan. Ask for the text or a description, or move to a paid plan."),
     "provider_busy": ("Suele ser temporal: vuelve a intentarlo en unos minutos o elige otro modelo en la barra lateral.",
                       "This is usually temporary: try again in a few minutes or pick another model in the sidebar."),
 }

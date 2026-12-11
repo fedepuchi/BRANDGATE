@@ -10,10 +10,16 @@ uv venv --python 3.11 .venv && uv pip install --python .venv/bin/python -e ".[de
 .venv/bin/python -m gatepilot
 ```
 
-Abre el navegador en `http://127.0.0.1:<puerto>/?t=<token>`. Solo escucha en `127.0.0.1`; el token es de cada sesión. Pruebas y revisión de estilo:
+Abre el navegador en `http://127.0.0.1:<puerto>/?t=<token>`. Por defecto solo escucha en `127.0.0.1`; el token es de cada sesión. Para abrirlo desde el teléfono u otra computadora de tu **red wifi**:
 
 ```bash
-.venv/bin/python -m pytest        # 151 pruebas, sin red ni GPU (la IA local se simula)
+.venv/bin/python -m gatepilot --lan
+```
+
+Imprime un enlace por cada dirección de tu red (por ejemplo `http://192.168.1.20:8765/?t=…`) y lo abres desde el otro dispositivo, conectado al mismo wifi. Detalles en «Acceso por wifi». Pruebas y revisión de estilo:
+
+```bash
+.venv/bin/python -m pytest        # 210 pruebas, sin red ni GPU (la IA local se simula)
 .venv/bin/ruff check gatepilot tests
 ```
 
@@ -33,6 +39,18 @@ Abre el navegador en `http://127.0.0.1:<puerto>/?t=<token>`. Solo escucha en `12
 | **Auditoría** | Registro local de lo enviado, sin valores crudos: categorías, decisión y huella del texto |
 | **IA local y prompt en inglés** | Con un modelo local, los pedidos de **imagen o logo** se reescriben en inglés (los generadores lo entienden mejor) y la tarjeta de revisión muestra **los dos textos**: tu pedido protegido y el prompt en inglés que se enviará, con lo que tardó la IA local. Se apaga con un interruptor en Ajustes. Ver «IA local» abajo |
 | **Español neutro e inglés**, tema claro y oscuro | Alternables desde la barra superior |
+
+## Apps instaladas (Mac y Windows)
+
+El producto se llama **BrandGate**. Las apps (`.dmg` y `Setup.exe`, ver [packaging/README.md](../packaging/README.md)) abren una **ventana propia** (también se puede con `python -m gatepilot --window`). En el botón **«Este equipo»** de la barra lateral:
+
+- **Clave de Gemini:** se pega ahí y se guarda en el Llavero de macOS o el Administrador de credenciales de Windows; nunca en archivos ni en el registro, y la página no puede volver a leerla.
+- **IA local:** estado y, si no hay modelo, botón para descargarlo (4,7 GB, con reanudación y huella SHA-256; copiado de DATAPILOT).
+- **Acceso por wifi:** interruptor (apagado por defecto) que se aplica al volver a abrir la app, y el enlace para el otro dispositivo.
+
+Estos ajustes (y borrar la auditoría) **solo se aceptan desde la propia computadora**: se mira la dirección real de quien pide, no el `Host`. Si el enlace venció (cada arranque crea uno nuevo) o el programa no responde, la página lo dice con claridad; antes parecía que la IA local estaba apagada.
+
+Datos: `~/BrandGate` (si ya existía `~/GatePilot`, se sigue usando).
 
 ## IA local: prompt en inglés para imágenes
 
@@ -54,9 +72,11 @@ Cómo funciona la reescritura (`gatepilot/rewrite.py`):
 ## Modos de envío
 
 - **Demostración** (por defecto): un proveedor local que responde con plantillas y dibuja logos e imágenes de ejemplo en SVG. No sale nada de la computadora.
-- **Gemini**: se habilita si hay una clave en la variable de entorno `GEMINI_API_KEY` (o `GATEPILOT_GEMINI_API_KEY`) o en el llavero del sistema (`keyring`, servicio `gatepilot`, usuario `gemini`). La clave **nunca** llega al navegador ni se guarda en archivos. El modelo se lista desde la API (no se fija ninguno); en «Automático» se elige el más nuevo de la familia *flash* y, si Google responde que un modelo ya no está disponible o está saturado (error 5xx), se prueba el siguiente (hasta 4); los demás errores se muestran tal cual. Si se pide una imagen y el modelo responde solo con texto, se prueba el siguiente modelo de imagen y, si ninguno devuelve imagen, se muestra el texto con un aviso.
+- **Gemini**: se habilita si hay una clave en la variable de entorno `GEMINI_API_KEY` (o `GATEPILOT_GEMINI_API_KEY` o `GOOGLE_API_KEY`), en un archivo `.env` (en la carpeta de datos de la app —`~/BrandGate`, o `~/GatePilot` si ya existía—, en la carpeta actual o en la raíz del proyecto; hay un `.env.example`) o en el llavero del sistema (servicio `brandgate`, usuario `gemini`; también el nombre anterior `gatepilot`). **Una app abierta con doble clic no hereda las variables de entorno de una terminal:** ahí hay que usar «Este equipo» o el `.env`. La clave **nunca** llega al navegador ni se guarda en archivos. El modelo se lista desde la API (no se fija ninguno); en «Automático» se elige el más nuevo de la familia *flash* y, si Google responde que un modelo ya no está disponible o está saturado (error 5xx), se prueba el siguiente (hasta 4); ante un error de cuota (429) también se prueba el siguiente; los demás errores se muestran tal cual. Si se pide una imagen y el modelo responde solo con texto, se prueba el siguiente modelo de imagen y, si ninguno devuelve imagen, se muestra el texto con un aviso.
 
 > Con el **plan gratuito** de Gemini, usa solo datos ficticios (decisión de F0.4).
+
+**Probar que la API funciona:** en «Este equipo» → «Probar conexión» (lista de modelos y una respuesta de texto de prueba) y «Probar también una imagen» (puede consumir cuota). Lo mismo desde la terminal: `python -m gatepilot --check-gemini [--image]`. Solo envía textos de prueba fijos y nunca muestra la clave. **Las imágenes de Gemini no están en el plan gratuito** según su documentación (ver [docs/07](07-proveedores-api.md#revisión-de-la-documentación-de-gemini-2026-12-07)).
 
 ## Qué cubre del plan
 
@@ -86,6 +106,13 @@ Ningún paso del plan se da por cerrado con el piloto: sus criterios de «hecho�
 6. **El proveedor de demostración no es una IA:** sirve para ver el flujo, no la calidad de las respuestas.
 7. **Un modelo de 7B se equivoca:** puede describir mal un color hexadecimal o añadir detalles que no pediste. Por eso la tarjeta muestra el prompt en inglés antes de enviar; si no te gusta, apaga el interruptor o edita tu pedido. El prompt en inglés todavía no se puede editar a mano.
 8. **Si la IA local aún carga** cuando envías, o no hay modelo, se envía tu pedido protegido en español (y se avisa).
+
+## Acceso por wifi (`--lan`)
+
+- **Es opt-in.** Sin `--lan` el servidor escucha solo en `127.0.0.1`. Con `--lan` escucha en todas las interfaces, pero **solo atiende** los nombres que coinciden con la IP de tu red y con el nombre de la computadora (`.local`); cualquier otro `Host` recibe 403 (protección contra DNS *rebinding*). El token sigue siendo obligatorio en cada petición.
+- **Qué implica:** quien esté en tu red y tenga el enlace (con el token) puede usar GatePilot **y tu clave de Gemini** mientras esté abierto, y ver el registro de auditoría. El enlace viaja por `http` **sin cifrar**: un tercero en la misma red podría leerlo. Úsalo solo en una red de confianza (no en un wifi público ni de un hotel) y cierra el programa al terminar. El token cambia en cada arranque.
+- **Primera vez en macOS:** el sistema pregunta si Python puede «aceptar conexiones entrantes»; hay que permitirlo. Si el otro dispositivo no conecta, revisa que esté en el mismo wifi y que la red no aísle los dispositivos entre sí (algunos wifi de invitados lo hacen).
+- **Límite conocido:** desde un dispositivo por `http` en la red, el navegador no deja usar el portapapeles, así que el botón «Copiar» no funciona allí (sí en la propia computadora).
 
 ## Seguridad aplicada (de DATAPILOT)
 

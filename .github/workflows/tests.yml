@@ -16,5 +16,5 @@ jobs:
           python-version: "3.11"
           cache: pip
       - run: pip install -e ".[dev]"
-      - run: ruff check gatepilot tests
+      - run: ruff check gatepilot tests packaging
       - run: pytest

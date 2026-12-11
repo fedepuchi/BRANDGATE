@@ -32,7 +32,7 @@ Una prueba automática ([F6.6](../plan/fase-6-producto-instalable.md#f66--audito
 | 4 | **Exfiltración vía la respuesta** | La respuesta trae una imagen o enlace remoto con un marcador en la URL, y la rehidratación lo convierte en el dato real | No cargar recursos remotos de la respuesta; no rehidratar dentro de URLs/imágenes; CSP estricta; prueba con respuesta hostil (F6.2) |
 | 5 | **Robo de la clave de API** | Archivos, logs, malware | Llavero del sistema; nunca en logs ni auditoría; solo al host del proveedor; rotación recomendada |
 | 6 | **Lectura del historial o la bóveda** | Otro proceso o usuario del equipo | Memoria por defecto; cifrado en reposo opcional con clave del llavero; permisos restrictivos; borrado |
-| 7 | **Ataque a la interfaz local desde el navegador** | Una web abierta envía peticiones a `localhost` (CSRF, DNS rebinding) | Token por sesión, validación de `Host` y `Origin`, solo `127.0.0.1`, CSP estricta (como en DATAPILOT) |
+| 7 | **Ataque a la interfaz local desde el navegador** | Una web abierta envía peticiones a `localhost` (CSRF, DNS rebinding) | Token por sesión, validación de `Host` y `Origin`, solo `127.0.0.1` (con `--lan` solo las direcciones propias de tu red; sin cifrar, ver `docs/piloto.md`), CSP estricta (como en DATAPILOT) |
 | 8 | **Actualización maliciosa** | Release comprometida | SHA-256, vuelta atrás automática; firma criptográfica como mejora futura |
 | 9 | **Cadena de suministro** | Modelos y dependencias | Versiones fijas, SHA-256 del modelo, inventario de licencias, revisión de dependencias nuevas |
 | 10 | **Logs que reintroducen datos** | Un `print` de depuración | Logging con redacción; prueba que busca canarios en logs y carpeta de datos |

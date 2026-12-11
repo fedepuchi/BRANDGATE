@@ -1,7 +1,7 @@
 """Motor de IA local con llama.cpp (ADR 0006: Qwen2.5-7B-Instruct como modelo de referencia).
 
 * El modelo se carga **en segundo plano** al arrancar (tarda unos segundos) y se usa en el propio equipo.
-* Reutiliza el modelo que DATAPILOT ya descargó (``~/DataPilot/models``) para no duplicar 4,7 GB.
+* Reutiliza el modelo que DATAPILOT ya descargó (``~/DataPilot/models``) para no duplicar 4,7 GB; el propio va en ``~/BrandGate/models``.
 * ``GATEPILOT_MODEL_PATH`` fija otro archivo ``.gguf``; ``GATEPILOT_LOCAL_AI=off`` apaga la IA local.
 * Estados: ``idle`` (sin arrancar) · ``loading`` · ``ready`` · ``absent`` (no hay modelo o falta
   ``llama-cpp-python``) · ``error``.
@@ -11,10 +11,13 @@ from __future__ import annotations
 
 import os
 import re
+import sys
 import threading
 from collections.abc import Callable
 from pathlib import Path
 from typing import Any, Protocol
+
+from ..paths import default_home
 
 
 class LocalAIUnavailable(RuntimeError):
@@ -45,8 +48,7 @@ def find_model() -> Path | None:
     if env:
         p = Path(env).expanduser()
         return p if p.is_file() else None
-    home = Path(os.environ.get("GATEPILOT_HOME", Path.home() / "GatePilot"))
-    for folder in (home / "models", Path.home() / "DataPilot" / "models"):
+    for folder in (default_home() / "models", Path.home() / "DataPilot" / "models"):
         if folder.is_dir():
             found = _first_shard(sorted(folder.glob("*.gguf")))
             if found is not None:
@@ -54,7 +56,18 @@ def find_model() -> Path | None:
     return None
 
 
+def register_cuda_dlls() -> None:
+    """Windows: registra las DLL de CUDA que traen los paquetes ``nvidia-*-cu12`` de pip (como en DATAPILOT)."""
+    if sys.platform != "win32":
+        return
+    for base in map(Path, sys.path):
+        for bin_dir in (base / "nvidia").glob("*/bin"):
+            os.add_dll_directory(str(bin_dir))  # type: ignore[attr-defined]
+            os.environ["PATH"] = f"{bin_dir}{os.pathsep}{os.environ.get('PATH', '')}"
+
+
 def _default_loader(path: Path, n_ctx: int) -> Any:
+    register_cuda_dlls()
     from llama_cpp import Llama  # import perezoso: solo hace falta si hay un modelo
 
     return Llama(model_path=str(path), n_ctx=n_ctx, n_gpu_layers=-1, verbose=False)
@@ -76,7 +89,7 @@ class LlamaLocalAI:
         if self.status in ("loading", "ready"):
             return
         if self.model_path is None:
-            self.status, self.detail = "absent", "No se encontró un modelo .gguf (ver docs/piloto.md)."
+            self.status, self.detail = "absent", "No se encontró el modelo en esta computadora."
             return
         self.status = "loading"
         threading.Thread(target=self._load, daemon=True, name="gatepilot-local-ai").start()
